@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>共テリスニング 知識カード</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Lexend:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column like an exam booklet. The flashcard is the answer frame, ruled in mark-sheet red. */
+:root{
+  --paper:#f3f4f8; --sheet:#ffffff; --ink:#1b1f2d; --muted:#596074; --line:#dcdfe8; --line-strong:#b8bccb;
+  --mark:#c42f4c; --mark-ink:#ffffff; --mark-soft:#fae8ec;
+  --ok:#17784f; --ok-soft:#e1f2e9; --ng:#9c5400; --ng-soft:#fbeedc;
+  --shadow:0 1px 2px rgba(27,31,45,.06),0 10px 28px rgba(27,31,45,.08);
+  --font-en:"Lexend","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-ja:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10121a; --sheet:#191c27; --ink:#e8eaf2; --muted:#a3a9bb; --line:#2b2f3e; --line-strong:#454b60;
+    --mark:#ff7c94; --mark-ink:#1b0a10; --mark-soft:#3b1a24;
+    --ok:#5ccf9b; --ok-soft:#13301f; --ng:#f1ae52; --ng-soft:#3a2a10;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10121a; --sheet:#191c27; --ink:#e8eaf2; --muted:#a3a9bb; --line:#2b2f3e; --line-strong:#454b60;
+  --mark:#ff7c94; --mark-ink:#1b0a10; --mark-soft:#3b1a24;
+  --ok:#5ccf9b; --ok-soft:#13301f; --ng:#f1ae52; --ng-soft:#3a2a10;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ja);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.app{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 40px;display:flex;flex-direction:column;gap:14px}
+
+/* header */
+.top{display:grid;gap:6px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.08em;color:var(--mark);font-weight:700}
+h1{margin:0;font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.25;text-wrap:balance;letter-spacing:.02em}
+.lede{margin:0;color:var(--muted);max-width:62ch;font-size:14px}
+.overall{display:grid;gap:6px;margin-top:4px}
+.nums{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink);font-family:var(--font-en);font-weight:600}
+.nums .k-ok b{color:var(--ok)} .nums .k-ng b{color:var(--ng)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.bar .b-ok{background:var(--ok)} .bar .b-ng{background:var(--ng)}
+
+/* category picker */
+.picker{background:var(--sheet);border:1px solid var(--line);border-radius:14px}
+.picker>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;min-height:52px;border-radius:14px}
+.picker>summary::-webkit-details-marker{display:none}
+.picker-label{font-size:12px;color:var(--muted);letter-spacing:.06em;flex:none}
+.picker-current{font-weight:700;flex:1;min-width:0}
+.chev{flex:none;transition:transform .2s;color:var(--muted)}
+.picker[open] .chev{transform:rotate(180deg)}
+.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0 12px 12px}
+.cat-btn{display:grid;gap:5px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.cat-btn:hover{border-color:var(--line-strong)}
+.cat-btn[aria-pressed="true"]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--mark-soft)}
+.cat-name{font-weight:700;font-size:14px;line-height:1.35}
+.cat-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cat-count{flex:none;font-family:var(--font-en);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat-meta{font-size:11.5px;color:var(--muted);line-height:1.4}
+.cat-btn .bar{height:5px}
+.cat-desc{margin:0;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.q{flex:none;font-size:11.5px;font-weight:700;color:var(--mark);border:1px solid var(--mark);border-radius:99px;padding:0 8px;line-height:1.7}
+
+/* mode tabs */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.modes button{border:0;background:transparent;padding:8px 4px;border-radius:9px;font-weight:700;color:var(--muted);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.modes button[aria-selected="true"]{background:var(--sheet);color:var(--ink);box-shadow:var(--shadow)}
+.badge{display:inline-block;min-width:1.7em;padding:0 6px;border-radius:99px;background:var(--ng-soft);color:var(--ng);font-size:12px;font-family:var(--font-en);font-variant-numeric:tabular-nums;line-height:1.6}
+
+/* settings */
+.settings{border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+.settings>summary{padding:10px 14px;cursor:pointer;font-size:13.5px;color:var(--muted);border-radius:14px}
+.set-grid{display:grid;gap:14px;padding:4px 14px 16px}
+.set-row{display:grid;gap:6px}
+.set-label{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:99px;cursor:pointer;font-size:14px;background:var(--paper)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.seg label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-height:38px}
+.check input{width:20px;height:20px;accent-color:var(--mark);flex:none}
+.select{width:100%;max-width:420px;min-height:40px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--paper)}
+.reset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:99px;border:1px solid var(--line-strong);background:var(--paper);font-weight:700;font-size:14px}
+.btn.primary{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.btn.danger{border-color:var(--mark);color:var(--mark)}
+.voice-note{margin:0;font-size:12.5px;color:var(--muted)}
+
+/* card */
+.deck-bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck-bar b{font-family:var(--font-en);color:var(--ink);font-weight:600}
+.progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:-6px}
+.progress span{display:block;height:100%;width:0;background:var(--mark);transition:width .25s}
+.card{position:relative;background:var(--sheet);border:1px solid var(--line-strong);border-radius:18px;box-shadow:var(--shadow);min-height:min(360px,58vh);padding:14px 18px 14px 30px;display:flex;flex-direction:column;gap:12px;cursor:pointer;outline:none}
+/* timing marks down the left edge, as on an answer sheet */
+.card::before{content:"";position:absolute;left:12px;top:22px;bottom:22px;width:6px;background:repeating-linear-gradient(to bottom,var(--line-strong) 0 4px,transparent 4px 14px);border-radius:1px}
+.card:focus-visible{box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--mark)}
+.card-head{display:flex;align-items:center;gap:10px;font-size:12px;min-height:22px}
+.card-no{font-family:var(--font-en);color:var(--mark);font-weight:600;letter-spacing:.06em}
+.card-cat{color:var(--muted);flex:1;min-width:0}
+.tag{border:1px solid var(--mark);color:var(--mark);border-radius:99px;padding:0 8px;font-size:11px;line-height:1.7;flex:none}
+.face{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding-block:6px}
+.en{font-family:var(--font-en);font-weight:500;font-size:clamp(1.7rem,7.2vw,2.5rem);line-height:1.2;margin:0;overflow-wrap:anywhere;text-wrap:balance;max-width:100%}
+.en.long{font-size:clamp(1.25rem,5.2vw,1.75rem);line-height:1.3}
+.audio-prompt{margin:0;color:var(--muted);font-size:14px}
+.speak{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-strong);background:var(--paper);border-radius:99px;padding:6px 18px;font-weight:700;font-size:14px;min-height:44px}
+.speak svg{width:20px;height:20px;flex:none}
+.speak.round{width:92px;height:92px;padding:0;border-radius:50%;background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.speak.round svg{width:36px;height:36px}
+.speak.round .speak-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.speak.speaking{border-color:var(--mark);color:var(--mark);box-shadow:0 0 0 3px var(--mark-soft)}
+.speak.round.speaking{color:var(--mark-ink);box-shadow:0 0 0 6px var(--mark-soft)}
+.answer{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;border-top:1px dashed var(--line-strong);padding-top:14px}
+.ja{font-size:clamp(1.45rem,6vw,1.95rem);font-weight:700;margin:0;line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+.note{margin:0;font-size:14px;color:var(--ink);max-width:46ch;background:var(--paper);border-radius:10px;padding:8px 12px;text-align:left}
+.ex{display:flex;gap:10px;align-items:center;text-align:left;width:100%;max-width:520px}
+.ex .speak{min-height:40px;padding:4px 12px;font-size:13px;flex:none}
+.ex-text{min-width:0}
+.ex-en{font-family:var(--font-en);margin:0;font-size:15px;line-height:1.45}
+.ex-ja{margin:0;color:var(--muted);font-size:13px}
+.flip-hint{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.judge button{min-height:58px;border-radius:14px;font-size:17px;font-weight:700;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.judge .ng{background:var(--ng-soft);color:var(--ng);border-color:var(--ng)}
+.judge .ok{background:var(--ok);color:var(--sheet);border-color:var(--ok)}
+.kbd{font-size:11px;font-weight:400;opacity:.8;font-family:var(--font-en)}
+@media (hover:none){.kbd{display:none}}
+.tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tools .btn{font-weight:400;font-size:13.5px;min-height:38px}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:28px 20px;display:grid;gap:14px;justify-items:center;text-align:center}
+.panel h2{margin:0;font-size:1.25rem}
+.panel p{margin:0;color:var(--muted);max-width:44ch}
+.panel .row-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.big-num{font-family:var(--font-en);font-size:2.2rem;font-weight:600;color:var(--ink);line-height:1}
+
+/* list */
+.list-tools{display:grid;gap:10px}
+.search{width:100%;padding:10px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sheet);min-height:46px;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.list-count{margin:0;font-size:12.5px;color:var(--muted)}
+.group h3{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:18px 0 4px;letter-spacing:.04em;padding-bottom:6px;border-bottom:2px solid var(--line-strong)}
+.group h3 span{font-family:var(--font-en);font-weight:400}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row-text{min-width:0;display:grid;gap:1px}
+.row-en{font-family:var(--font-en);font-weight:500;overflow-wrap:anywhere;font-size:15.5px}
+.row-ja{overflow-wrap:anywhere;font-size:14.5px;border-radius:6px}
+.row-note{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.mini-tag{display:inline-block;margin-left:6px;font-family:var(--font-ja);font-size:10.5px;font-weight:400;color:var(--mark);border:1px solid var(--mark);border-radius:99px;padding:0 6px;line-height:1.6;vertical-align:2px}
+.hide-ja .row:not(.shown) .row-ja{background:var(--line);color:transparent;cursor:pointer;user-select:none}
+.hide-ja .row:not(.shown) .row-note{display:none}
+.speak.mini{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}
+.speak.mini svg{width:18px;height:18px}
+.st{min-width:68px;min-height:36px;border-radius:99px;border:1px dashed var(--line-strong);background:transparent;font-size:12.5px;font-weight:700;color:var(--muted);padding:0 10px}
+.st.ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.st.ng{background:var(--ng-soft);color:var(--ng);border:1px solid var(--ng)}
+.list-empty{color:var(--muted);text-align:center;padding:30px 0}
+@media (min-width:640px){
+  .row-text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+  .row-note{grid-column:2}
+}
+
+footer{font-size:12.5px;color:var(--muted);display:grid;gap:4px;padding-top:10px;border-top:1px solid var(--line)}
+footer p{margin:0;max-width:70ch}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="eyebrow">大学入学共通テスト 英語リスニング ｜ 2027年1月受験</p>
+    <h1>リスニング知識カード</h1>
+    <p class="lede">英語を聞いて、日本語の意味がすぐ言えるかを確かめます。長文読解ではあまり出ないのに、リスニングでは答えを左右する表現を集めました。</p>
+    <div class="overall" id="overall"></div>
+  </header>
+
+  <details class="picker" id="picker">
+    <summary><span class="picker-label">カテゴリ</span><span class="picker-current" id="pickerCurrent"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="picker-grid" id="pickerGrid"></div>
+  </details>
+  <p class="cat-desc" id="catDesc"></p>
+
+  <div class="modes" role="tablist" aria-label="学習のしかた">
+    <button type="button" role="tab" id="tab-card" data-mode="card">カード</button>
+    <button type="button" role="tab" id="tab-review" data-mode="review">まだを復習 <span class="badge" id="ngBadge">0</span></button>
+    <button type="button" role="tab" id="tab-list" data-mode="list">一覧</button>
+  </div>
+
+  <details class="settings" id="settings">
+    <summary>読み上げと表示の設定</summary>
+    <div class="set-grid">
+      <label class="check" for="setAuto"><input type="checkbox" id="setAuto"> カードを出したら自動で読み上げる</label>
+      <div class="set-row">
+        <span class="set-label" id="rateLabel">読み上げの速さ</span>
+        <div class="seg" role="radiogroup" aria-labelledby="rateLabel">
+          <label for="rate1"><input type="radio" name="rate" id="rate1" value="0.75">ゆっくり</label>
+          <label for="rate2"><input type="radio" name="rate" id="rate2" value="0.95">ふつう</label>
+          <label for="rate3"><input type="radio" name="rate" id="rate3" value="1.1">速め</label>
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="set-label" id="frontLabel">カードの表</span>
+        <div class="seg" role="radiogroup" aria-labelledby="frontLabel">
+          <label for="front1"><input type="radio" name="front" id="front1" value="text">英語を見せる</label>
+          <label for="front2"><input type="radio" name="front" id="front2" value="audio">音だけ（英語はめくると出る）</label>
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="set-label" id="orderLabel">出す順番</span>
+        <div class="seg" role="radiogroup" aria-labelledby="orderLabel">
+          <label for="order1"><input type="radio" name="order" id="order1" value="shuffle">シャッフル</label>
+          <label for="order2"><input type="radio" name="order" id="order2" value="seq">収録順</label>
+        </div>
+      </div>
+      <div class="set-row">
+        <label class="set-label" for="setVoice">声（アメリカ英語）</label>
+        <select class="select" id="setVoice"></select>
+        <p class="voice-note" id="voiceNote"></p>
+      </div>
+      <div class="reset">
+        <button type="button" class="btn danger" id="resetBtn">記録を消す</button>
+        <span id="resetConfirm" hidden>「覚えた／まだ」の記録をすべて消します。
+          <button type="button" class="btn primary" id="resetYes">消す</button>
+          <button type="button" class="btn" id="resetNo">やめる</button>
+        </span>
+      </div>
+    </div>
+  </details>
+
+  <section id="cardView" aria-label="フラッシュカード">
+    <div id="cardWrap" style="display:grid;gap:12px">
+      <div class="deck-bar"><span id="deckPos"></span><span id="deckStat"></span></div>
+      <div class="progress"><span id="deckBar"></span></div>
+      <div class="card" id="card" role="button" tabindex="0" aria-label="タップして答えを見る">
+        <div class="card-head"><span class="card-no" id="cardNo"></span><span class="card-cat" id="cardCat"></span><span class="tag" id="cardTag">授業プリント</span></div>
+        <div class="face">
+          <p class="en" id="cardEn" lang="en"></p>
+          <p class="audio-prompt" id="audioPrompt">英語を聞いて、意味を言ってみよう</p>
+          <button type="button" class="speak" id="speakBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg><span class="speak-text">聞く</span></button>
+          <div class="answer" id="answer" hidden>
+            <p class="ja" id="cardJa"></p>
+            <p class="note" id="cardNote"></p>
+            <div class="ex" id="cardEx">
+              <button type="button" class="speak" id="exBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>例文</button>
+              <div class="ex-text"><p class="ex-en" id="exEn" lang="en"></p><p class="ex-ja" id="exJa"></p></div>
+            </div>
+          </div>
+        </div>
+        <p class="flip-hint" id="flipHint">タップしてめくる</p>
+      </div>
+      <div class="judge">
+        <button type="button" class="ng" id="ngBtn">まだ<span class="kbd">← キー</span></button>
+        <button type="button" class="ok" id="okBtn">覚えた<span class="kbd">→ キー</span></button>
+      </div>
+      <div class="tools">
+        <button type="button" class="btn" id="prevBtn">1つ戻る</button>
+        <button type="button" class="btn" id="restartBtn">最初からやり直す</button>
+      </div>
+    </div>
+    <div class="panel" id="donePanel" hidden>
+      <h2 id="doneTitle">おつかれさま</h2>
+      <p id="doneMsg"></p>
+      <div class="row-btns">
+        <button type="button" class="btn primary" id="doneReview">「まだ」を復習する</button>
+        <button type="button" class="btn" id="doneAgain">もう一度</button>
+        <button type="button" class="btn" id="doneList">一覧で確かめる</button>
+      </div>
+    </div>
+    <div class="panel" id="emptyPanel" hidden>
+      <span class="big-num">0</span>
+      <h2>「まだ」の語はありません</h2>
+      <p>カードで「まだ」を押した語がここに集まります。覚えたら「覚えた」を押すと、この復習から外れます。</p>
+      <div class="row-btns"><button type="button" class="btn primary" id="emptyCard">カードで練習する</button></div>
+    </div>
+  </section>
+
+  <section id="listView" hidden aria-label="一覧">
+    <div class="list-tools">
+      <input type="search" class="search" id="q" placeholder="英語・日本語で探す" aria-label="英語・日本語で探す">
+      <div class="seg filters" role="radiogroup" aria-label="表示する語">
+        <label for="f-all"><input type="radio" name="filter" id="f-all" value="all" checked>すべて</label>
+        <label for="f-none"><input type="radio" name="filter" id="f-none" value="none">未チェック</label>
+        <label for="f-ng"><input type="radio" name="filter" id="f-ng" value="ng">まだ</label>
+        <label for="f-ok"><input type="radio" name="filter" id="f-ok" value="ok">覚えた</label>
+      </div>
+      <label class="check" for="hideJa"><input type="checkbox" id="hideJa"> 日本語を隠す（タップで表示）</label>
+      <p class="list-count" id="listCount"></p>
+    </div>
+    <div id="listBody"></div>
+  </section>
+
+  <footer>
+    <p id="footStats"></p>
+    <p>「授業プリント」の印は、授業のプリントに出てきた語句です。それ以外は、共通テストのリスニングでよく使われる表現を補いました。</p>
+    <p>音声はブラウザの読み上げ機能（アメリカ英語）を使います。音が出ないときは、端末の音量とマナーモードを確かめてください。記録はこの端末のブラウザにだけ保存されます。</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* 共テリスニング 知識カード — 語句データ
+   書式: 英語 | 日本語 | 補足 | 例文 | 例文の訳
+   行頭の * は授業プリントに出てきた語句 */
+const CATS = [
+{id:'num', name:'数・量', q:'第1問・第3問・第4問', desc:'数字そのものより「どの数を表すか」でつまずく。quarter・couple・dozen は聞いた瞬間に数へ置き換える。', data:`
+*one and a half | 1と2分の1（1.5） | one and a half hours＝1時間半 | The movie is one and a half hours long. | その映画は1時間半だ。
+two and a half | 2と2分の1（2.5） | 2.5 は two point five とも読む
+*a quarter | 4分の1 | 時刻では「15分」、アメリカのお金では「25セント硬貨」 | A quarter of the students walk to school. | 生徒の4分の1が歩いて通学している。
+three quarters | 4分の3 | three quarters of an hour＝45分
+*half | 半分・2分の1 | half of ～＝～の半分 | Half of the cake is gone. | ケーキの半分がなくなった。
+half an hour | 30分 | an hour and a half＝1時間半
+one third | 3分の1 | a third とも言う
+two thirds | 3分の2 | 分子が2以上だと分母に -s が付く | Two thirds of the seats were empty. | 席の3分の2が空いていた。
+*a couple of | 2つの・2人の（いくつかの） | 共通テストでは「2」と考えるのが基本 | I'll be back in a couple of minutes. | 2、3分で戻るよ。
+a pair of | 1組の・1足の | a pair of shoes＝靴1足、a pair of glasses＝めがね1つ
+*a dozen | 1ダース（12個） | a dozen eggs＝卵12個
+*half a dozen | 半ダース（6個） | half dozen とも言う | I bought half a dozen donuts. | ドーナツを6個買った。
+two dozen | 2ダース（24個） | dozen に -s は付けない
+*a decade | 10年 | for a decade＝10年間
+a century | 100年・1世紀
+double | 2倍の・2倍になる
+twice | 2回・2倍 | twice as many as ～＝～の2倍の数 | We have twice as many members as last year. | 昨年の2倍の部員がいる。
+triple | 3倍の・3倍になる
+a few | 少しある（2、3の） | few（ほとんどない）と意味が逆
+few | ほとんどない | a が付かないと否定の意味 | Few people came to the meeting. | 会議にはほとんど人が来なかった。
+several | いくつかの | a few より少し多いくらい
+dozens of | 何十もの
+hundreds of | 何百もの
+*millions of | 何百万もの
+*up to | 最大～まで | up to 30 people＝最大30人
+*at least | 少なくとも
+at most | 多くても・せいぜい
+more than ten | 10より多い（11以上） | 「10以上」ではない
+less than | ～より少ない・～未満
+over a hundred | 100を超える
+nearly | ほぼ・もう少しで | nearly 100＝100に少し足りない
+approximately | およそ・約 | about / around と同じ意味
+per person | 1人あたり | ten dollars per person＝1人10ドル
+thirty percent | 30パーセント | アクセントは後ろ（per-CENT）
+one point five million | 150万（1.5 million）
+a hundred and twenty | 120
+thirteen | 13 | 後ろの -teen を強く長く読む。thirty（30）との区別
+thirty | 30 | 前を強く読む。アメリカ英語では「サーディ」に近い
+fifteen | 15 | 後ろを強く読む。fifty（50）との区別
+fifty | 50 | 前を強く読む。fifteen（15）との区別
+oh | ゼロ（0） | 電話番号・部屋番号の0は oh と読む。room two-oh-five＝205号室 | My number is five-five-five, oh-one-two-three. | 私の番号は555-0123です。
+the twenty-first | 21番目・21日 | 日付は序数で読む
+one at a time | 1つずつ・1人ずつ
+*about one meter high | 高さ約1メートル | 波や柵の高さで出る
+a handful of | 少数の・ひと握りの
+`},
+{id:'time', name:'時刻・日付', q:'第3問・第4問', desc:'時刻は数字を並べる以外の言い方に注意。「明後日」「2日後」のように計算させる問題が出る。', data:`
+a quarter past seven | 7時15分 | past＝～を過ぎて
+a quarter to eight | 7時45分 | to＝～の前。8時の15分前
+half past six | 6時30分
+ten to five | 4時50分 | 5時10分と間違えやすい | The train leaves at ten to five. | 電車は4時50分に出る。
+twenty past three | 3時20分
+seven fifteen | 7時15分 | 数字を並べるだけの言い方
+eight forty-five | 8時45分
+noon | 正午（昼の12時）
+midnight | 午前0時（夜中の12時）
+five a.m. | 午前5時 | p.m.＝午後
+in an hour | 1時間後に | in＝今から～後に。「1時間以内に」ではない | The bus will come in an hour. | バスは1時間後に来る。
+in ten minutes | 10分後に
+*in two days | 2日後に
+*the day after tomorrow | 明後日（あさって） | The concert is the day after tomorrow. | コンサートは明後日だ。
+the day before yesterday | 一昨日（おととい）
+a week from today | 来週の今日
+this coming Friday | 今度の金曜日
+next Friday | 次の金曜日 | 「来週の金曜日」を指すことが多い
+last Monday | この前の月曜日
+the other day | 先日
+every other day | 1日おきに
+twice a week | 週に2回
+on weekdays | 平日に
+over the weekend | 週末の間に
+by Friday | 金曜日までに（期限） | until Friday は「金曜日までずっと」 | Please hand it in by Friday. | 金曜日までに提出してください。
+until Friday | 金曜日までずっと | 続いている状態がいつ終わるか
+ahead of schedule | 予定より早く
+behind schedule | 予定より遅れて
+on time | 時間どおりに
+in time | 間に合って | in time for ～＝～に間に合って
+later this afternoon | 今日の午後、もう少し後で
+at the end of the month | 月末に
+at the beginning of April | 4月の初めに
+in the middle of the night | 真夜中に
+in the nineteen nineties | 1990年代に | 年代は -s を付けて読む
+nineteen eighty-five | 1985年 | 年号は2けたずつ読む
+two thousand and five | 2005年 | two thousand five とも読む
+twenty twenty-seven | 2027年
+May twenty-first | 5月21日 | the twenty-first of May とも言う
+since twenty twelve | 2012年から（ずっと）
+lately | 最近（ずっと） | 現在完了形とよく一緒に使う
+these days | 近ごろ・今は
+in advance | 前もって
+for the first time | 初めて
+a fortnight | 2週間 | イギリス英語
+`},
+{id:'money', name:'値段・買い物', q:'第1問A・第3問・第4問', desc:'支払い・割引・おつりの話は計算や言い換えにつながる。bill が「紙幣」になるのはリスニングの定番。', data:`
+*bill | 紙幣（お札） | 「請求書・勘定」の意味もある | This machine doesn't take bills. | この機械はお札が使えない。
+*coin | 硬貨
+change | おつり・小銭 | Keep the change.＝おつりはとっておいて
+cash | 現金
+pay by credit card | クレジットカードで払う
+Do you take credit cards? | クレジットカードは使えますか | take＝（支払い方法を）受け付ける
+*accept | 受け付ける・受け入れる | We don't accept checks. | 小切手はお受けしていません。
+receipt | レシート・領収書 | p は発音しない
+price tag | 値札
+*discount | 割引 | get a discount＝割引を受ける
+thirty percent off | 3割引き | off＝割引
+buy one, get one free | 1つ買うともう1つ無料
+on sale | 特売中で・発売中で
+sold out | 売り切れて
+out of stock | 在庫切れで
+tax included | 税込み
+free of charge | 無料で
+*fare | 運賃 | 乗り物の料金
+fee | 料金（手数料・会費など）
+admission | 入場料・入場
+total | 合計
+*That'll be twelve dollars. | 12ドルになります | 店員がよく使う言い方
+How much is it? | いくらですか
+It costs ten dollars. | 10ドルかかる
+twelve ninety-nine | 12ドル99セント | 値段は dollars と cents を省いて読むことが多い
+five dollars and fifty cents | 5ドル50セント
+reasonable | （値段が）手ごろな
+affordable | 手が届く値段の
+inexpensive | 安い | cheap より上品な言い方
+*a bargain | 掘り出し物・お買い得品
+*second-hand | 中古の | used とも言う
+refund | 返金
+exchange | 交換する
+coupon | クーポン・割引券
+cashier | レジ係
+checkout | （店の）レジ・精算所
+*ticket machine | 券売機
+I'll take it. | それをください（買います）
+split the bill | 割り勘にする
+It's on me. | 私のおごりだよ
+budget | 予算
+membership card | 会員証
+`},
+{id:'pos', name:'位置・道案内', q:'第2問・第3問', desc:'地図・部屋の配置・写真の人物を選ぶ問題。前置詞ひとつで正解が変わる。', data:`
+*next to | ～の隣に | | The bank is next to the post office. | 銀行は郵便局の隣にある。
+*beside | ～のそばに・隣に | besides（～に加えて）と区別
+*by | ～のそばに | by the window＝窓際に
+*near | ～の近くに
+*close to | ～に近い | close は「クロウス」と濁らない
+*far from | ～から遠い
+*in front of | ～の前に
+*behind | ～の後ろに
+*across from | ～の向かいに | 道をはさんだ向かい側 | The bakery is across from the bank. | パン屋は銀行の向かいにある。
+opposite | ～の向かい側に
+between the bank and the bakery | 銀行とパン屋の間に | between A and B＝AとBの間に
+among | （3つ以上のもの）の中に
+*above | ～より上に（離れて）
+*over | ～の真上に・覆って
+*below | ～より下に（離れて）
+*under | ～の真下に | under the desk＝机の下に
+on top of | ～の一番上に
+*at the top | 上の方に・一番上に
+*at the bottom | 下の方に・一番下に
+in the middle | 真ん中に
+in the center of the room | 部屋の中央に
+in the corner | （部屋の）隅に | 内側から見た角
+on the corner | （通りの）角に | 外側から見た角
+*at the end of the hall | 廊下の突き当たりに
+on the left | 左側に
+on your right | 右手に | 道案内でよく使う
+to the left of | ～の左に
+the second from the right | 右から2番目
+on the far left | 一番左に
+turn left | 左に曲がる
+go straight | まっすぐ進む
+go along this street | この通りに沿って行く
+go past the post office | 郵便局を通り過ぎる
+cross the street | 通りを渡る
+at the second traffic light | 2つ目の信号で
+at the intersection | 交差点で
+two blocks down | 2ブロック先に
+upstairs | 上の階へ（で）
+downstairs | 下の階へ（で）
+*one floor below | 1つ下の階
+the first floor | 1階（アメリカ式） | イギリスでは「2階」の意味
+the ground floor | 1階（イギリス式）
+in the front row | 最前列に
+in the back | 後ろに・奥に
+side by side | 並んで
+face each other | 向かい合う
+upside down | 逆さまに
+*backwards | 後ろ向きに | wear a cap backwards＝帽子のつばを後ろにしてかぶる
+inside out | 裏返しに
+diagonally | 斜めに
+around the corner | 角を曲がったところに・すぐ近くに
+on the way | 途中で
+*nearby | 近くの・近くに
+within walking distance | 歩いて行ける距離に
+on the north side | 北側に
+halfway | 途中で・中間に
+You can't miss it. | すぐにわかりますよ | 道案内の決まり文句
+`},
+{id:'shape', name:'形・模様・色', q:'第1問B・第2問', desc:'イラストの4枚は形・柄・色だけが違うことが多い。先読みで違いを見つけ、その英語を待ち構える。', data:`
+*square | 正方形の・四角い
+*round | 丸い
+*circular | 円形の
+*triangular | 三角形の
+*rectangular | 長方形の
+oval | 楕円形の | 「オウヴァル」と読む
+heart-shaped | ハート形の
+star-shaped | 星形の
+diamond | ひし形
+*striped | しま模様の
+*with black stripes | 黒いしまのある
+horizontal stripes | 横じま
+vertical stripes | 縦じま
+polka-dot | 水玉模様の | with dots とも言う
+checked | チェック柄の | checkered とも言う
+plaid | 格子柄（タータンチェック）
+floral | 花柄の | flowered とも言う
+plain | 無地の | 「質素な・わかりやすい」の意味もある
+spotted | 斑点のある・ぶちの
+pattern | 模様・柄
+*with a rainbow design | 虹の絵柄の
+logo | ロゴ（マーク） | 「ロウゴウ」と読む
+light gray | 明るい灰色
+dark blue | 濃い青
+navy | 紺色
+beige | ベージュ | 「ベイジュ」と読む
+pale | 淡い・青白い
+bright | 明るい・鮮やかな
+*slim | 細い・ほっそりした
+thin | 薄い・細い
+*thick | 厚い・太い
+wide | 幅の広い
+narrow | 幅の狭い
+flat | 平らな
+pointed | 先のとがった
+*tip | 先端 | the tip of the tail＝しっぽの先
+edge | ふち・端
+handle | 取っ手・持ち手
+lid | ふた
+label | ラベル | 「レイブル」と読む
+the smaller one | 小さい方 | one は前に出た名詞の代わり
+*tail | しっぽ
+wooden | 木製の
+made of glass | ガラスでできた
+plastic | プラスチック（製の） | 「プラスティック」と読む
+metal | 金属（製の）
+the same size | 同じ大きさ
+medium-sized | 中くらいの大きさの
+`},
+{id:'clothes', name:'服・見た目', q:'第1問B・第2問', desc:'服の名前は和製英語とずれるものが多い。トレーナー＝sweatshirt、パーカー＝hoodie のように覚え直す。', data:`
+*T-shirt | Tシャツ
+*dress shirt | ワイシャツ | white shirt がなまって「ワイシャツ」になった
+*sleeveless shirt | ノースリーブのシャツ | 「ノースリーブ」は和製英語
+*polo shirt | ポロシャツ
+*sweatshirt | トレーナー | 「トレーナー」は和製英語
+*sweats | スウェット（上下） | sweatpants＝スウェットパンツ
+*hoodie | パーカー | 英語の parka は厚手の防寒コート
+sweater | セーター | 「スウェター」と読む
+cardigan | カーディガン
+jacket | ジャケット・上着
+coat | コート | 「コウト」と読む
+raincoat | レインコート
+vest | ベスト | イギリスでは「肌着」の意味
+*suit | スーツ | 「スート」と読む
+blouse | ブラウス
+skirt | スカート
+dress | ワンピース・ドレス | 「ワンピース」は和製英語
+*trousers | ズボン | イギリス英語
+*pants | ズボン | アメリカ英語。イギリスでは「下着のパンツ」
+*slacks | スラックス
+*jeans | ジーンズ
+*shorts | 短パン（半ズボン）
+pajamas | パジャマ
+uniform | 制服
+apron | エプロン | 「エイプロン」と読む
+*gloves | 手袋
+mittens | ミトン（親指だけ分かれた手袋）
+*scarf | マフラー | 複数形は scarves
+*stole | ストール
+*tie | ネクタイ | necktie とも言う
+cap | （前だけにつばのある）帽子
+*hat | （周りにつばのある）帽子
+sneakers | スニーカー・運動靴
+boots | ブーツ
+sandals | サンダル
+*glasses | めがね
+sunglasses | サングラス
+earrings | イヤリング・ピアス
+necklace | ネックレス
+bracelet | ブレスレット
+wristwatch | 腕時計
+backpack | リュック
+purse | ハンドバッグ | イギリスでは「小銭入れ」
+*wallet | 財布（札入れ）
+umbrella | 傘
+*collar | 襟 | a shirt with a collar＝襟付きのシャツ
+sleeve | 袖
+short-sleeved | 半袖の
+long-sleeved | 長袖の
+*pocket | ポケット
+button | ボタン
+zipper | ファスナー
+hood | フード
+wear | 着ている（状態） | put on は「着る（動作）」
+put on | 身につける（動作）
+take off | 脱ぐ・外す
+try on | 試着する | Can I try this on?＝試着してもいいですか
+*go well with | ～によく合う | | This tie goes well with your suit. | このネクタイはあなたのスーツによく合う。
+ponytail | ポニーテール
+braid | 三つ編み
+curly hair | 巻き毛・くせ毛
+beard | あごひげ
+mustache | 口ひげ
+*the girl holding a book | 本を持っている女の子 | 名詞の後ろの -ing が説明している
+the man in the black jacket | 黒いジャケットを着た男性 | in＝～を着た
+*the one with glasses | めがねをかけている人 | with＝～を身につけた・～のある
+`},
+{id:'weather', name:'天気・季節', q:'第4問A', desc:'天気予報は曜日と天気の組み合わせを表に書き込む。午前と午後で変わる天気に注意。', data:`
+*sunny | 晴れた
+*clear | 晴れ渡った（快晴の）
+*fine | 晴れた・天気がよい
+*It's nice out today. | 今日は外はいい天気だ | nice＝天気がよい
+*cloudy | 曇った
+partly cloudy | 晴れ時々曇り（ところにより曇り）
+*overcast | どんより曇った | 空一面が雲におおわれた状態
+*gloomy | どんよりした・薄暗い | 気分が沈むような暗さ
+*foggy | 霧の出た
+*thick fog | 濃い霧
+*rainy | 雨の
+*shower | にわか雨 | 「シャワー」だけではない。複数形 showers でよく出る | There will be showers in the afternoon. | 午後はにわか雨があるでしょう。
+drizzle | 霧雨
+heavy rain | 大雨
+downpour | どしゃ降り
+It's pouring. | どしゃ降りだ
+*snowy | 雪の降る
+*breezy | そよ風の吹く
+*windy | 風の強い
+*stormy | 嵐の・荒れ模様の
+thunder | 雷（の音）
+lightning | 稲妻・稲光 | lightening（軽くすること）とは別の語
+thunderstorm | 雷雨
+typhoon | 台風
+humid | じめじめした・湿度の高い
+muggy | 蒸し暑い
+chilly | 肌寒い
+freezing | 凍えるほど寒い
+mild | 穏やかな・暖かい
+temperature | 気温
+thirty degrees | 30度
+below zero | 氷点下
+minus five degrees | マイナス5度
+*a thirty percent chance of rain | 降水確率30パーセント | chance＝可能性
+*weather forecast | 天気予報
+clear up | 晴れ上がる
+*clouds build up | 雲が増えてくる
+The rain has stopped. | 雨がやんだ
+get wet | ぬれる
+the rainy season | 梅雨
+*The leaves are falling. | 葉が落ちている | 季節の変化（秋）を表す
+cherry blossoms | 桜の花
+fall | 秋 | アメリカ英語。autumn とも言う
+*watch out for | ～に注意する | Watch out for thick fog.＝濃い霧に注意
+It's getting colder. | だんだん寒くなっている
+`},
+{id:'graph', name:'グラフ・増減', q:'第4問A・第5問', desc:'グラフの4本のうちどれかを、増え方・減り方の副詞で決める。数字より「どう変わったか」を聞く。', data:`
+*increase | 増える・増加
+*rise | 上がる・増える | 過去形は rose
+*be on the rise | 増えている
+go up | 上がる
+*decrease | 減る・減少
+*decline | 減少する
+*fall | 下がる | 過去形は fell
+*drop | 落ちる・減る
+go down | 下がる
+*dramatically | 劇的に・大きく
+*sharply | 急激に | fall sharply＝急落する
+*significantly | 著しく・大きく
+*gradually | 徐々に
+*steadily | 着実に（一定の調子で）
+*slightly | わずかに
+*remain the same | 同じままだ
+stay the same | 変わらない
+*stable | 安定した
+level off | 横ばいになる
+reach a peak | ピークに達する
+doubled | 2倍になった
+be cut in half | 半分になる
+fluctuate | 上下に変動する
+the highest | 最も高い
+*the lowest throughout | 期間中ずっと最も低い
+the second most popular | 2番目に人気がある
+*compared with | ～と比べて
+*consistently | 一貫して・ずっと
+percentage | 割合（パーセンテージ）
+proportion | 割合・比率
+the majority of | 大多数の
+the minority | 少数派
+respondents | （調査の）回答者
+*survey | （アンケート）調査
+pie chart | 円グラフ
+bar graph | 棒グラフ
+line graph | 折れ線グラフ
+the vertical axis | 縦軸 | the horizontal axis＝横軸
+on average | 平均して
+rank first | 1位になる
+the top three | 上位3つ
+account for | （割合を）占める | account for 20 percent＝20パーセントを占める
+one in five | 5人に1人
+*about the same level | ほぼ同じ水準
+`},
+{id:'transport', name:'交通・移動', q:'第1問A・第3問・第6問', desc:'乗り物の料金・時間・乗り換えの話。「車で送る」「迎えに行く」の言い方を押さえる。', data:`
+*take a taxi | タクシーに乗る | jump in a taxi＝さっとタクシーに乗る
+catch the bus | バスに乗る（間に合う）
+miss the train | 電車に乗り遅れる
+the last train | 終電
+*the next bus | 次のバス
+get off at the next stop | 次の停留所で降りる
+change trains | 電車を乗り換える | trains は複数形
+transfer | 乗り換える
+platform | （駅の）ホーム | platform 3＝3番線
+a one-way ticket | 片道切符
+a round-trip ticket | 往復切符
+a window seat | 窓側の席
+an aisle seat | 通路側の席 | aisle の s は発音しない（アイル）
+delayed | 遅れて
+canceled | 運休の・欠航の・中止になった
+traffic jam | 交通渋滞
+rush hour | ラッシュアワー
+Can you give me a ride? | 車に乗せてくれる？ | ride＝車に乗せること
+*I'll drive you home. | 家まで車で送るよ
+*pick up | 車で迎えに行く・乗せる | I'll pick you up at the station.＝駅に迎えに行くよ
+drop off | 車で送り届ける・降ろす
+*gas station | ガソリンスタンド | 「ガソリンスタンド」は和製英語。We need gas.＝ガソリンを入れないと
+parking lot | 駐車場
+on foot | 歩いて・徒歩で
+by bike | 自転車で
+commute | 通勤（通学）する
+*ferry | フェリー
+*get seasick | 船酔いする
+carsick | 車に酔った
+the third car | 3両目 | 電車の「車両」も car
+boarding pass | 搭乗券
+luggage | 手荷物 | baggage とも言う
+sightseeing | 観光
+a direct flight | 直行便
+How long does it take? | どのくらい時間がかかる？
+a ten-minute walk | 歩いて10分（の距離）
+shortcut | 近道
+*route | 道順・ルート | 「ルート」「ラウト」両方の発音がある
+subway | 地下鉄 | イギリスでは underground / tube
+crowded | 混んでいる
+`},
+{id:'places', name:'店・施設', q:'第2問・第3問', desc:'地図問題や「どこにいるか」を問う問題で出る。日本語のカタカナと違う呼び方に注意。', data:`
+*city hall | 市役所
+post office | 郵便局
+police station | 警察署
+police box | 交番
+*bakery | パン屋
+*flower shop | 花屋 | florist とも言う
+pharmacy | 薬局 | drugstore とも言う
+convenience store | コンビニ
+*grocery store | 食料品店（スーパー） | groceries＝食料品・日用品
+department store | デパート
+*second-hand shop | 中古品店・古着屋 | used-clothing store とも言う
+bookstore | 本屋
+stationery store | 文房具店 | stationery＝文房具
+library | 図書館
+gym | ジム・体育館
+museum | 博物館・美術館
+aquarium | 水族館
+amusement park | 遊園地
+clinic | 診療所
+dentist | 歯医者
+*bank | 銀行
+ATM | 現金自動預け払い機
+*cafeteria | （セルフ式の）食堂 | 学校の食堂も cafeteria
+entrance | 入口
+exit | 出口
+front desk | 受付・フロント
+reception | 受付
+elevator | エレベーター | イギリスでは lift
+*stairs | 階段 | take the stairs＝階段を使う
+*hall | 廊下・ホール | hallway とも言う
+restroom | （公共の）トイレ
+lost and found | 遺失物取扱所
+*waterfront | 水辺（海辺）の地区
+seaside | 海辺の
+downtown | 中心街（へ）・繁華街（へ）
+shopping mall | ショッピングモール
+souvenir shop | おみやげ屋
+box office | （劇場の）チケット売り場
+playground | 遊び場・校庭
+stadium | スタジアム | 「ステイディアム」と読む
+laundromat | コインランドリー
+hair salon | 美容院
+`},
+{id:'home', name:'家・物・食事', q:'第1問・第2問・第3問', desc:'部屋の中の物の位置や、レストラン・カフェでのやりとり。注文と予約の決まった言い方を覚える。', data:`
+*envelope | 封筒
+drawer | 引き出し
+shelf | 棚 | 複数形は shelves
+closet | クローゼット・押し入れ
+couch | ソファー | sofa とも言う
+rug | 敷物・じゅうたん
+curtain | カーテン
+lamp | 電気スタンド・明かり
+*fan | 扇風機 | 「ファン」だけではない
+air conditioner | エアコン
+fridge | 冷蔵庫 | refrigerator の短縮形
+microwave | 電子レンジ
+stove | コンロ
+sink | 流し・洗面台
+laptop | ノートパソコン
+*notebook | ノート | ノートパソコンは laptop
+*screen | 画面
+*app | アプリ
+charger | 充電器
+*headphones | ヘッドホン
+*living room | 居間・リビング
+bedroom | 寝室
+stuffed animal | ぬいぐるみ
+trash can | ごみ箱 | イギリスでは bin
+take out the garbage | ごみを出す
+do the dishes | 皿洗いをする
+do the laundry | 洗濯をする
+*pack up | 荷造りする
+*moving company | 引っ越し業者
+leftovers | 食べ残し・残り物
+*reserve a table | テーブルを予約する | book a table とも言う
+a table for six | 6人用のテーブル
+*a window table | 窓際のテーブル
+*a private room | 個室
+*fully booked | 予約でいっぱい
+*available | 空いている・利用できる | Is this seat available?＝この席は空いていますか
+For here or to go? | 店内でお召し上がりですか、お持ち帰りですか
+takeout | 持ち帰り（の料理）
+*I'll have a large coffee. | ラージサイズのコーヒーをください | I'll have ～＝注文の決まり文句
+refill | おかわり
+Check, please. | お会計をお願いします | イギリスでは Bill, please.
+dish | 料理・皿
+plate | （平らな）皿
+bowl | おわん・どんぶり
+chopsticks | 箸
+napkin | ナプキン
+*vegetarian | 菜食主義の（人）
+*vegan | 完全菜食主義の（人） | 卵・乳製品も食べない
+`},
+{id:'school', name:'学校・日常', q:'第3問・第4問B・第6問', desc:'学生どうしの会話の場面。宿題・部活・体調の言い方が出る。', data:`
+*assignment | 課題・宿題
+homework | 宿題
+hand in | 提出する | submit とも言う
+due | 締め切りの | due tomorrow＝明日が締め切り
+deadline | 締め切り
+*report | レポート
+presentation | 発表
+*experiment | 実験
+quiz | 小テスト
+midterm exam | 中間試験
+final exam | 期末試験
+club activities | 部活動
+*practice | 練習 | at practice＝練習で
+rehearsal | リハーサル
+*field trip | 遠足・校外学習
+school festival | 文化祭
+sports day | 運動会
+*student council | 生徒会
+*election | 選挙
+*candidate | 候補者
+*computer lab | コンピューター室 | lab＝laboratory
+*textbook | 教科書
+take notes | メモを取る・ノートを取る
+semester | 学期（2学期制の）
+graduate | 卒業する
+part-time job | アルバイト | 「アルバイト」はドイツ語から
+volunteer | ボランティア（をする）
+sign up for | ～に申し込む
+register | 登録する
+*put off | 延期する・後回しにする
+*calligraphy | 書道
+exchange student | 交換留学生
+study abroad | 留学する
+staff room | 職員室
+absent | 欠席の
+be late for school | 学校に遅刻する
+*work out | 運動する・トレーニングする
+*workout | トレーニング・運動
+*new year's resolution | 新年の抱負 | resolution＝決意
+*job interview | 就職の面接
+*hurt my leg | 脚をけがする
+see a doctor | 医者に診てもらう
+*rest | 休む・休息
+have a fever | 熱がある
+catch a cold | 風邪をひく
+`},
+{id:'talk', name:'会話の決まり文句', q:'第1問A・第3問・第6問', desc:'依頼・申し出・提案の区別が問われる。Can you ～? は依頼、Shall I ～? は申し出、Why don\'t you ～? は提案。', data:`
+*Can you help me? | 手伝ってくれる？ | Can you ～?＝依頼。選択肢では ask ～ to do に言い換えられる
+*Could you open the window? | 窓を開けていただけますか | Could は Can より丁寧
+*Can I borrow your pen? | ペンを貸してもらえる？ | borrow＝借りる。「貸して」と頼む言い方
+Can I use your phone? | 電話を使ってもいい？
+*Shall I carry your bag? | （私が）カバンを持ちましょうか | Shall I ～?＝申し出。選択肢では offer to do に言い換えられる
+Shall we take a break? | 休憩しましょうか | Shall we ～?＝提案
+*Let's not go out today. | 今日は出かけないでおこう | Let's not ～＝～しないでおこう
+*How about going by bus? | バスで行くのはどう？ | How about ～?＝提案
+*What about Sunday? | 日曜日はどう？ | What about ～?＝提案・「～はどう？」
+*Why don't you ask your teacher? | 先生に聞いてみたら？ | Why don't you ～?＝提案。理由を聞いているのではない
+Why don't we eat out tonight? | 今夜は外食しない？ | Why don't we ～?＝一緒に～しよう
+Would you like some tea? | お茶はいかがですか
+Would you like to come with us? | 一緒に来ませんか
+I'd like a window seat. | 窓側の席がいいです | I'd like ～＝～が欲しい
+Do you mind if I sit here? | ここに座ってもいいですか | 答えの No, not at all.＝どうぞ
+Not at all. | どういたしまして・全然かまいません
+*Here it is. | ここにあるよ・はい、これです | 探していた物が見つかったとき
+Here you are. | はい、どうぞ | 物を渡すとき
+*You're right. | その通りだね
+That's right. | その通り
+*Good idea. | いい考えだね
+*That sounds nice. | それはよさそうだね
+Sounds great. | いいね
+Sure. | いいよ・もちろん
+*Certainly. | かしこまりました
+No problem. | 大丈夫・問題ないよ
+I'm afraid I can't. | 残念ながらできません | I'm afraid＝言いにくいことの前置き
+*I wonder where he went. | 彼はどこに行ったのかな | I wonder ～＝～かなと思う
+*What's wrong? | どうしたの？
+*What's up? | どうしたの？・元気？
+*Good for you. | よかったね・えらいね
+*Hi there! | やあ、こんにちは
+*Anything else? | 他にご注文は？ | 店員の決まり文句
+That'll be all. | 以上です
+Never mind. | 気にしないで
+Go ahead. | どうぞ（お先に）
+Help yourself. | ご自由にどうぞ
+Me, too. | 私も
+Me neither. | 私も（～ない）
+Same here. | 私も同じ
+I'd rather stay home. | （どちらかと言えば）家にいたい
+I'd love to. | ぜひそうしたい
+I'd love to, but I have to work. | そうしたいけど、仕事があるんだ | but の後ろが本音
+Either is fine. | どちらでもいいよ
+*Whichever is cheaper. | どちらでも安い方
+It depends. | 場合によるね
+*You mean the one with glasses? | めがねの人のこと？ | You mean ～?＝確認
+*What do you mean? | どういう意味？
+I'm not sure. | よくわからない
+I guess so. | そうだと思う
+I hope not. | そうでないといいけど
+I don't think so. | そうは思わない
+Let me see. | ええと
+Hold on. | ちょっと待って
+Just a moment. | 少々お待ちください
+Come on. | ねえ・さあ（相手をうながす）
+No way! | まさか・ありえない
+You bet. | もちろん
+Take care. | 気をつけてね
+Sounds like a plan. | それでいこう
+Not really. | そうでもない
+That's too bad. | それは残念
+Thanks anyway. | とにかくありがとう | 断られたときのお礼
+I'll get it. | 私が出ます | 電話や玄関のチャイムに
+*All you have to do is sign here. | ここにサインするだけでいいです | All S have to do is ～＝～しさえすればよい
+I'll pass. | やめておくよ
+Count me in. | 私も入れて
+Why not? | いいね・もちろん
+Could be. | かもね
+*Don't worry. | 心配しないで
+`},
+{id:'hint', name:'答えのカギになる語', q:'全問', desc:'この語の後ろに答えが来やすい。予定の変更・勘違い・過去と現在の対比を表す語。', data:`
+*actually | 実は | この後ろに新しい情報＝答えが来やすい | Actually, that's my sister. | 実は、それは私の妹なんだ。
+but | しかし | 後ろが本音・答えになりやすい
+however | しかしながら
+though | （文末で）でも・～だけど
+instead | その代わりに | 予定変更の合図 | I'll get a keyboard instead. | 代わりにキーボードを買うよ。
+*unfortunately | 残念ながら
+*luckily | 幸い
+*I thought it was today. | 今日だと思っていた | I thought ～＝勘違いの合図（実際は違う）
+*used to | 以前は～していた（今はしていない） | I used to live here. | 以前ここに住んでいた。
+*in the past | 昔は
+*ago | ～前に | three years ago＝3年前
+*now | 今は
+*currently | 現在
+*at present | 現在
+anymore | もはや（～ない）
+still | まだ・今でも
+already | すでに
+yet | （否定文で）まだ・（疑問文で）もう
+first of all | まず第一に
+finally | 最後に・ついに
+both | 両方とも
+neither | どちらも～ない
+either | どちらか（否定文でどちらも）
+*none of | ～のどれも（誰も）…ない | None of them is wearing gloves.＝誰も手袋をしていない
+*We have a lot in common. | 私たちには共通点が多い | in common＝共通して
+Not the red one but the blue one. | 赤いのじゃなくて青いの | not A but B＝AではなくB
+*the other one | もう一方 | 2つのうち残りの1つ
+except | ～を除いて
+unless | ～でない限り
+rather than | ～よりむしろ
+I prefer tea to coffee. | コーヒーより紅茶が好き | prefer A to B＝BよりAが好き
+on the other hand | 一方で
+*while | ～の一方で・～する間
+by the way | ところで | 話題が変わる合図
+anyway | とにかく | 話を戻す・切り上げる合図
+to be honest | 正直に言うと | 後ろに本音
+in fact | 実際は
+at first | 最初は | 後で変わる合図
+after all | 結局
+on second thought | やっぱり（考え直すと） | 意見が変わる合図
+Oh, wait. | あ、待って | 言い直し・訂正の合図
+So, let's take the train. | じゃあ電車にしよう | 会話の最後の決定が答えになる
+The problem is | 問題は～だ | 後ろに反対の理由が来る
+even so | それでも
+otherwise | そうでなければ
+`},
+{id:'sound', name:'音の変化', q:'全問', desc:'知っている語でも、つながったり弱くなったりすると聞き取れない。カタカナは聞こえ方の目安。', data:`
+*When I got home, it was raining. | 家に着いたとき、雨が降っていた | when I →「ウェナイ」
+*Can I sit here? | ここに座ってもいい？ | can I →「キャナイ」
+*I tried, but I couldn't do it. | やってみたけど、できなかった | but I →「バライ」
+*black and white | 黒と白・白黒 | and は「ン」→「ブラッケンワイ（ト）」
+*bread and milk | パンと牛乳 | 「ブレッドゥンミルク」
+*good and evil | 善と悪 | 「グッドゥンイーヴォ」
+*fish and chips | フィッシュ・アンド・チップス | 「フィッシュンチップス」
+rock and roll | ロックンロール | and が「ン」になった例
+salt and pepper | 塩とこしょう | 「ソールトゥンペパ」
+*I don't know whether he'll come. | 彼が来るかどうかわからない | whether は語尾が弱く「ウェザ」
+*She studied while I cooked. | 私が料理する間、彼女は勉強した | while は l がほぼ聞こえず「ワイ」
+I want to go home. | 家に帰りたい | want to →「ワナ」（wanna）
+I'm going to call her. | 彼女に電話するつもりだ | going to →「ガナ」（gonna）
+I have to go now. | もう行かなきゃ | have to →「ハフタ」
+I've got to finish this. | これを終わらせなきゃ | got to →「ガラ」（gotta）
+Let me help you. | 手伝わせて | let me →「レミ」
+Did you see it? | それ見た？ | did you →「ディジュ」
+Would you like some? | 少しいかが？ | would you →「ウッジュ」
+Could you help me? | 手伝っていただけますか | could you →「クッジュ」
+I got it. | わかった | got it →「ガリッ（ト）」
+a lot of people | たくさんの人 | a lot of →「アラロヴ」
+It's kind of hot. | ちょっと暑いね | kind of →「カインダ」
+He ran out of the room. | 彼は部屋から走り出た | out of →「アウロヴ」
+I'm not at all tired. | 全然疲れていない | not at all →「ナラロー」
+Check it out. | 見てみて | 「チェケラウ（ト）」
+Pick it up. | それを拾って | 「ピケラッ（プ）」
+I can do it. | 私はできる | can は弱く短く「クン」
+I can't do it. | 私はできない | can't ははっきり強く「キャーン（ト）」。t はほぼ聞こえない
+What are you doing? | 何してるの？ | what are you →「ワラユ」
+Don't you think so? | そう思わない？ | don't you →「ドンチュ」
+Nice to meet you. | はじめまして | meet you →「ミーチュ」
+last night | 昨夜 | t が消えて「ラスナイ（ト）」
+*next to the door | ドアの隣に | t が1つしか聞こえず「ネクストゥ」
+I'll call you later. | あとで電話するね | I'll は短く「アル」
+You should have told me. | 言ってくれればよかったのに | should have →「シュダヴ」
+a cup of tea | 紅茶1杯 | 「アカッパティー」
+Take it easy. | 気楽にね・無理しないで | 「テイキリーズィー」
+Give me a hand. | 手を貸して | give me →「ギミ」
+`}
+];
+
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---------- data ---------- */
+var ITEMS = [], BY_ID = {};
+CATS.forEach(function(c){
+  c.items = [];
+  c.data.split('\n').forEach(function(line){
+    line = line.trim(); if(!line) return;
+    var p = false;
+    if(line.charAt(0) === '*'){ p = true; line = line.slice(1).trim(); }
+    var f = line.split('|').map(function(s){ return s.trim(); });
+    var it = {id:c.id+':'+f[0], cat:c, e:f[0], j:f[1]||'', n:f[2]||'', x:f[3]||'', xj:f[4]||'', p:p, no:ITEMS.length+1};
+    BY_ID[it.id] = it; c.items.push(it); ITEMS.push(it);
+  });
+});
+var ALL = {id:'all', name:'すべて', q:CATS.length+'カテゴリ', desc:'', items:ITEMS};
+
+/* ---------- storage ---------- */
+var KEY = 'kyotsu-listening-cards-v1';
+function defaults(){ return {st:{}, set:{auto:true, rate:0.95, front:'text', order:'shuffle', voice:''}, cat:'all', mode:'card'}; }
+function load(){
+  var d = defaults(), s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  if(s && typeof s === 'object'){
+    if(s.st && typeof s.st === 'object') d.st = s.st;
+    if(s.set && typeof s.set === 'object') Object.keys(d.set).forEach(function(k){ if(k in s.set) d.set[k] = s.set[k]; });
+    if(s.cat === 'all' || CATS.some(function(c){ return c.id === s.cat; })) d.cat = s.cat;
+    if(['card','review','list'].indexOf(s.mode) >= 0) d.mode = s.mode;
+  }
+  return d;
+}
+var store = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
+
+/* ---------- speech ---------- */
+var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+var voices = [];
+var PREF = ['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Guy','Ava','Allison','Alex','Nicky','Aaron'];
+var NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
+var activated = false, speakToken = 0, speakingBtn = null;
+function loadVoices(){
+  if(!synth) return;
+  var all = synth.getVoices() || [];
+  var real = all.filter(function(v){ return !NOVELTY.test(v.name); });
+  var us = real.filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+  if(!us.length) us = real.filter(function(v){ return /^en/i.test(v.lang); });
+  voices = us;
+  renderVoiceSelect();
+}
+function pickVoice(){
+  if(!voices.length) return null;
+  var i, v;
+  if(store.set.voice){ for(i=0;i<voices.length;i++){ if(voices[i].name === store.set.voice) return voices[i]; } }
+  for(var k=0;k<PREF.length;k++){ for(i=0;i<voices.length;i++){ v = voices[i]; if(v.name.indexOf(PREF[k]) === 0) return v; } }
+  for(i=0;i<voices.length;i++){ if(voices[i].localService) return voices[i]; }
+  return voices[0];
+}
+function sayable(t){ return t.replace(/[～~…]/g,' ').replace(/\s*\/\s*/g, ', ').replace(/\s+/g,' ').trim(); }
+function setSpeaking(btn){ if(speakingBtn && speakingBtn !== btn) speakingBtn.classList.remove('speaking'); speakingBtn = btn; if(btn) btn.classList.add('speaking'); }
+function clearSpeaking(btn){ if(btn) btn.classList.remove('speaking'); if(speakingBtn === btn) speakingBtn = null; }
+function speak(text, btn){
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){ toast('このブラウザは読み上げに対応していません'); return; }
+  var token = ++speakToken;
+  var u = new SpeechSynthesisUtterance(sayable(text));
+  u.lang = 'en-US';
+  var v = pickVoice(); if(v) u.voice = v;
+  u.rate = Number(store.set.rate) || 0.95;
+  u.onstart = function(){ if(token === speakToken) setSpeaking(btn); };
+  u.onend = u.onerror = function(){ clearSpeaking(btn); };
+  try {
+    var busy = synth.speaking || synth.pending;
+    synth.cancel();
+    if(synth.paused) synth.resume();
+    if(busy){ setTimeout(function(){ if(token === speakToken) synth.speak(u); }, 80); }
+    else synth.speak(u);
+  } catch(e) { toast('読み上げを始められませんでした'); }
+}
+function renderVoiceSelect(){
+  var sel = $('setVoice'), note = $('voiceNote');
+  if(!synth){ sel.innerHTML = '<option>読み上げに対応していません</option>'; sel.disabled = true; note.textContent = 'このブラウザでは音声が出ません。Chrome や Safari で開いてください。'; return; }
+  if(!voices.length){ sel.innerHTML = '<option value="">自動</option>'; sel.disabled = true; note.textContent = '英語の声を読み込み中です。出ない場合は端末の設定で英語の音声を追加してください。'; return; }
+  var auto = pickVoiceAuto();
+  var html = '<option value="">自動（' + esc(auto ? auto.name : '標準') + '）</option>';
+  voices.forEach(function(v){ html += '<option value="' + esc(v.name) + '"' + (store.set.voice === v.name ? ' selected' : '') + '>' + esc(v.name) + '</option>'; });
+  sel.innerHTML = html; sel.disabled = false;
+  note.textContent = '使える声：' + voices.length + '種類';
+}
+function pickVoiceAuto(){ var keep = store.set.voice; store.set.voice = ''; var v = pickVoice(); store.set.voice = keep; return v; }
+
+/* ---------- helpers ---------- */
+function currentCat(){ if(store.cat === 'all') return ALL; for(var i=0;i<CATS.length;i++){ if(CATS[i].id === store.cat) return CATS[i]; } return ALL; }
+function pool(){ return currentCat().items; }
+function counts(list){ var ok=0, ng=0; list.forEach(function(it){ var s = store.st[it.id]; if(s === 'ok') ok++; else if(s === 'ng') ng++; }); return {ok:ok, ng:ng, total:list.length, none:list.length-ok-ng}; }
+function barHTML(c){ var a = c.total ? c.ok/c.total*100 : 0, b = c.total ? c.ng/c.total*100 : 0; return '<div class="bar" role="img" aria-label="覚えた' + c.ok + '語・まだ' + c.ng + '語（全' + c.total + '語）"><span class="b-ok" style="width:' + a + '%"></span><span class="b-ng" style="width:' + b + '%"></span></div>'; }
+var toastTimer = null;
+function toast(msg){ var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 2600); }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- header / picker / tabs ---------- */
+function renderOverall(){
+  var c = counts(ITEMS);
+  $('overall').innerHTML = '<div class="nums"><span>全 <b>' + c.total + '</b> 語・' + CATS.length + 'カテゴリ</span><span class="k-ok">覚えた <b>' + c.ok + '</b></span><span class="k-ng">まだ <b>' + c.ng + '</b></span><span>未チェック <b>' + c.none + '</b></span></div>' + barHTML(c);
+}
+function renderPicker(){
+  var html = '';
+  [ALL].concat(CATS).forEach(function(c){
+    var k = counts(c.items);
+    html += '<button type="button" class="cat-btn" data-cat="' + c.id + '" aria-pressed="' + (store.cat === c.id) + '"><span class="cat-top"><span class="cat-name">' + esc(c.name) + '</span><span class="cat-count">' + k.ok + '/' + k.total + '</span></span><span class="cat-meta">' + esc(c.q) + '</span>' + barHTML(k) + '</button>';
+  });
+  $('pickerGrid').innerHTML = html;
+  var cur = currentCat();
+  $('pickerCurrent').textContent = cur.name + '（' + cur.items.length + '語）';
+  $('catDesc').innerHTML = cur === ALL ? '全カテゴリから出します。上の「カテゴリ」から、1つに絞って練習できます。' : '<span class="q">' + esc(cur.q) + '</span><span>' + esc(cur.desc) + '</span>';
+}
+function renderTabs(){
+  ['card','review','list'].forEach(function(m){ var b = $('tab-' + m); b.setAttribute('aria-selected', String(store.mode === m)); b.tabIndex = store.mode === m ? 0 : -1; });
+  $('ngBadge').textContent = counts(pool()).ng;
+}
+function renderCounts(){ renderOverall(); renderPicker(); renderTabs(); $('footStats').textContent = '収録：' + ITEMS.length + '語（' + CATS.map(function(c){ return c.name + ' ' + c.items.length; }).join('・') + '）'; }
+
+/* ---------- cards ---------- */
+var deck = [], pos = 0, flipped = false, session = {ok:0, ng:0};
+function buildDeck(){
+  var list = pool();
+  if(store.mode === 'review') list = list.filter(function(it){ return store.st[it.id] === 'ng'; });
+  deck = list.slice();
+  if(store.set.order === 'shuffle') shuffle(deck);
+  pos = 0; flipped = false; session = {ok:0, ng:0};
+  renderCard(true);
+}
+function renderCard(autoplay){
+  var total = deck.length, empty = total === 0, done = !empty && pos >= total;
+  $('emptyPanel').hidden = !empty;
+  $('donePanel').hidden = !done;
+  $('cardWrap').hidden = empty || done;
+  if(empty){ return; }
+  if(done){
+    var left = counts(pool()).ng;
+    $('doneTitle').textContent = store.mode === 'review' ? '復習が終わりました' : 'おつかれさま';
+    $('doneMsg').innerHTML = '今回の ' + total + ' 語：覚えた <b>' + session.ok + '</b>・まだ <b>' + session.ng + '</b>。このカテゴリの「まだ」は残り <b>' + left + '</b> 語です。';
+    $('doneReview').hidden = left === 0;
+    $('doneAgain').hidden = store.mode === 'review';
+    $('doneReview').textContent = store.mode === 'review' ? '「まだ」をもう一度' : '「まだ」を復習する';
+    return;
+  }
+  var it = deck[pos];
+  var audioOnly = store.set.front === 'audio';
+  var showEn = !audioOnly || flipped;
+  $('deckPos').innerHTML = (store.mode === 'review' ? '復習 ' : '') + '<b>' + (pos+1) + '</b> / ' + total;
+  var st = store.st[it.id];
+  $('deckStat').textContent = st === 'ok' ? '前回：覚えた' : st === 'ng' ? '前回：まだ' : 'はじめて';
+  $('deckBar').style.width = (pos/total*100) + '%';
+  $('cardNo').textContent = 'No.' + ('00' + it.no).slice(-3);
+  $('cardCat').textContent = it.cat.name;
+  $('cardTag').hidden = !it.p;
+  $('cardEn').textContent = it.e;
+  $('cardEn').classList.toggle('long', it.e.length > 22);
+  $('cardEn').hidden = !showEn;
+  $('audioPrompt').hidden = showEn;
+  $('speakBtn').classList.toggle('round', !showEn);
+  $('speakBtn').setAttribute('aria-label', showEn ? it.e + ' を読み上げる' : '英語を聞く');
+  $('answer').hidden = !flipped;
+  $('flipHint').hidden = flipped;
+  if(flipped){
+    $('cardJa').textContent = it.j;
+    $('cardNote').textContent = it.n; $('cardNote').hidden = !it.n;
+    $('cardEx').hidden = !it.x;
+    $('exEn').textContent = it.x; $('exJa').textContent = it.xj;
+  }
+  $('card').setAttribute('aria-label', flipped ? '答えを表示中。タップで表に戻す' : 'タップして答えを見る');
+  if(autoplay && store.set.auto && activated) speak(it.e, $('speakBtn'));
+}
+function flip(){ if(pos >= deck.length) return; flipped = !flipped; renderCard(false); }
+function mark(s){
+  if(pos >= deck.length) return;
+  var it = deck[pos];
+  store.st[it.id] = s; save();
+  session[s]++; pos++; flipped = false;
+  renderCounts(); renderCard(true);
+}
+function prev(){ if(pos > 0){ pos--; flipped = false; renderCard(true); } }
+
+/* ---------- list ---------- */
+var listFilter = 'all';
+function rowHTML(it){
+  var s = store.st[it.id], lab = s === 'ok' ? '覚えた' : s === 'ng' ? 'まだ' : '未チェック';
+  return '<div class="row" data-id="' + esc(it.id) + '">' +
+    '<button type="button" class="speak mini" data-act="say" aria-label="' + esc(it.e) + ' を読み上げる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg></button>' +
+    '<div class="row-text"><span class="row-en" lang="en">' + esc(it.e) + (it.p ? '<span class="mini-tag">プリント</span>' : '') + '</span>' +
+    '<span class="row-ja" data-act="reveal">' + esc(it.j) + '</span>' +
+    (it.n ? '<span class="row-note">' + esc(it.n) + '</span>' : '') + '</div>' +
+    '<button type="button" class="st ' + (s || '') + '" data-act="st" aria-label="記録を切り替える（今は' + lab + '）">' + lab + '</button></div>';
+}
+function renderList(){
+  var q = $('q').value.trim().toLowerCase();
+  var hide = $('hideJa').checked;
+  var cats = store.cat === 'all' ? CATS : [currentCat()];
+  var html = '', n = 0;
+  cats.forEach(function(c){
+    var rows = c.items.filter(function(it){
+      var s = store.st[it.id] || 'none';
+      if(listFilter !== 'all' && s !== listFilter) return false;
+      if(q && it.e.toLowerCase().indexOf(q) < 0 && it.j.indexOf(q) < 0 && it.n.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    if(!rows.length) return;
+    n += rows.length;
+    html += '<section class="group"><h3>' + esc(c.name) + '<span>' + rows.length + '</span></h3>' + rows.map(rowHTML).join('') + '</section>';
+  });
+  $('listBody').innerHTML = html || '<p class="list-empty">条件に合う語がありません。</p>';
+  $('listBody').classList.toggle('hide-ja', hide);
+  $('listCount').textContent = n + '語を表示中';
+}
+
+/* ---------- modes ---------- */
+function setMode(m){
+  store.mode = m; save();
+  $('cardView').hidden = m === 'list';
+  $('listView').hidden = m !== 'list';
+  renderTabs();
+  if(m === 'list') renderList(); else buildDeck();
+}
+function setCat(id){
+  store.cat = id; save();
+  $('picker').open = false;
+  renderPicker(); renderTabs();
+  if(store.mode === 'list') renderList(); else buildDeck();
+}
+
+/* ---------- settings ---------- */
+function applySettingsUI(){
+  $('setAuto').checked = !!store.set.auto;
+  [].forEach.call(document.querySelectorAll('input[name="rate"]'), function(r){ r.checked = Number(r.value) === Number(store.set.rate); });
+  [].forEach.call(document.querySelectorAll('input[name="front"]'), function(r){ r.checked = r.value === store.set.front; });
+  [].forEach.call(document.querySelectorAll('input[name="order"]'), function(r){ r.checked = r.value === store.set.order; });
+}
+
+/* ---------- events ---------- */
+function markActive(){ activated = true; }
+document.addEventListener('pointerdown', markActive, true);
+document.addEventListener('keydown', markActive, true);
+
+$('pickerGrid').addEventListener('click', function(e){ var b = e.target.closest('.cat-btn'); if(b) setCat(b.getAttribute('data-cat')); });
+[].forEach.call(document.querySelectorAll('.modes button'), function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
+$('card').addEventListener('click', function(e){ if(e.target.closest('button')) return; flip(); });
+$('speakBtn').addEventListener('click', function(){ if(deck[pos]) speak(deck[pos].e, $('speakBtn')); });
+$('exBtn').addEventListener('click', function(){ if(deck[pos] && deck[pos].x) speak(deck[pos].x, $('exBtn')); });
+$('okBtn').addEventListener('click', function(){ mark('ok'); });
+$('ngBtn').addEventListener('click', function(){ mark('ng'); });
+$('prevBtn').addEventListener('click', prev);
+$('restartBtn').addEventListener('click', buildDeck);
+$('doneReview').addEventListener('click', function(){ setMode('review'); });
+$('doneAgain').addEventListener('click', buildDeck);
+$('doneList').addEventListener('click', function(){ setMode('list'); });
+$('emptyCard').addEventListener('click', function(){ setMode('card'); });
+
+$('setAuto').addEventListener('change', function(){ store.set.auto = this.checked; save(); });
+document.querySelectorAll('input[name="rate"]').forEach(function(r){ r.addEventListener('change', function(){ store.set.rate = Number(r.value); save(); if(deck[pos] && store.mode !== 'list') speak(deck[pos].e, $('speakBtn')); }); });
+document.querySelectorAll('input[name="front"]').forEach(function(r){ r.addEventListener('change', function(){ store.set.front = r.value; save(); flipped = false; if(store.mode !== 'list') renderCard(false); }); });
+document.querySelectorAll('input[name="order"]').forEach(function(r){ r.addEventListener('change', function(){ store.set.order = r.value; save(); if(store.mode !== 'list') buildDeck(); }); });
+$('setVoice').addEventListener('change', function(){ store.set.voice = this.value; save(); speak('This is how I sound.', null); });
+$('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; $('resetBtn').hidden = true; });
+$('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; $('resetBtn').hidden = false; });
+$('resetYes').addEventListener('click', function(){
+  store.st = {}; save();
+  $('resetConfirm').hidden = true; $('resetBtn').hidden = false;
+  renderCounts(); if(store.mode === 'list') renderList(); else buildDeck();
+  toast('記録を消しました');
+});
+
+$('q').addEventListener('input', renderList);
+document.querySelectorAll('input[name="filter"]').forEach(function(r){ r.addEventListener('change', function(){ listFilter = r.value; renderList(); }); });
+$('hideJa').addEventListener('change', renderList);
+$('listBody').addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if(!el) return;
+  var row = el.closest('.row'); var it = BY_ID[row.getAttribute('data-id')]; if(!it) return;
+  var act = el.getAttribute('data-act');
+  if(act === 'say') speak(it.e, el);
+  else if(act === 'reveal') row.classList.toggle('shown');
+  else if(act === 'st'){
+    var cur = store.st[it.id], next = !cur ? 'ok' : cur === 'ok' ? 'ng' : null;
+    if(next) store.st[it.id] = next; else delete store.st[it.id];
+    save();
+    var lab = next === 'ok' ? '覚えた' : next === 'ng' ? 'まだ' : '未チェック';
+    el.className = 'st ' + (next || ''); el.textContent = lab; el.setAttribute('aria-label', '記録を切り替える（今は' + lab + '）');
+    renderCounts();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(store.mode === 'list' || $('cardWrap').hidden) return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'select' || tag === 'textarea' || tag === 'summary') return;
+  if(e.key === ' ' || e.key === 'Spacebar'){ if(tag === 'button') return; e.preventDefault(); flip(); }
+  else if(e.key === 'Enter' && e.target === $('card')){ e.preventDefault(); flip(); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); mark('ok'); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); mark('ng'); }
+  else if(e.key === 's' || e.key === 'S'){ if(deck[pos]) speak(deck[pos].e, $('speakBtn')); }
+});
+
+/* ---------- start ---------- */
+if(synth){ loadVoices(); if(synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); else synth.onvoiceschanged = loadVoices; }
+else renderVoiceSelect();
+applySettingsUI();
+renderCounts();
+setMode(store.mode);
+})();
+</script>
+</body>
+</html>
