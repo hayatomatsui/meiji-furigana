@@ -72,6 +72,52 @@ h1{margin:0;font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.25;text-wrap:balanc
 .cat-count{flex:none;font-family:var(--font-en);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .cat-meta{font-size:11.5px;color:var(--muted);line-height:1.4}
 .cat-btn .bar{height:5px}
+/* rank badges and selector */
+.rk{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:6px;font-family:var(--font-en);font-style:normal;font-weight:600;font-size:12.5px;line-height:1;border:1.5px solid var(--line-strong);color:var(--muted);background:transparent}
+.rk-A{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.rk-B{border-color:var(--ink);color:var(--ink)}
+.rk-C{border-style:dashed}
+.rk-all{font-family:var(--font-ja);font-size:11px}
+.ranks{display:grid;gap:6px}
+.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rank-grid label{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);cursor:pointer;text-align:center;min-height:44px}
+.rank-grid input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rank-grid label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rank-grid label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.rk-name{font-size:12px;font-weight:700;line-height:1.3}
+.rk-n{font-size:11.5px;color:var(--muted);font-family:var(--font-en);font-variant-numeric:tabular-nums}
+.rank-note{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+.k-rank{display:inline-flex;align-items:center;gap:4px}
+.k-rank .rk{width:18px;height:18px;font-size:11px;border-radius:5px}
+.freq{margin:0;font-size:12.5px;color:var(--muted);text-align:center}
+.row-freq{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row-en{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.row-en .rk{width:20px;height:20px;font-size:11.5px;border-radius:5px}
+.row-en .mini-tag{margin-left:0}
+/* overview table */
+.ov-wrap{overflow-x:auto;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+.ov{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.ov caption{caption-side:top;text-align:left;padding:10px 12px 4px;font-size:12px;color:var(--muted)}
+.ov th,.ov td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:center}
+.ov thead th{padding:6px 4px;font-weight:700}
+.ov thead .rk{margin:0 auto}
+.ov tbody th{text-align:left;padding-left:12px;font-weight:400;white-space:nowrap}
+.ov tr:last-child th,.ov tr:last-child td{border-bottom:0}
+.ov-total th,.ov-total td{background:var(--paper);font-weight:700}
+.ov-btn{display:inline-flex;align-items:baseline;justify-content:center;gap:4px;min-width:52px;min-height:36px;padding:4px 6px;border:1px solid transparent;border-radius:8px;background:transparent}
+.ov-btn b{font-family:var(--font-en);font-weight:600;font-size:14px}
+.ov-btn small{font-size:11px;color:var(--ok);font-family:var(--font-en)}
+.ov-btn:hover{border-color:var(--line-strong)}
+.ov-btn.on{border-color:var(--mark);background:var(--mark-soft)}
+.ov thead th:first-child{text-align:left;padding-left:12px}
+@media (max-width:480px){
+  .ov{font-size:12px}
+  .ov tbody th,.ov thead th:first-child{padding-left:8px;white-space:normal;min-width:5.5em}
+  .ov th,.ov td{padding:2px 1px}
+  .ov-btn{min-width:0;width:100%;padding:4px 2px;gap:2px}
+  .ov-btn b{font-size:13px}
+  .ov-btn small{font-size:10px}
+}
 .cat-desc{margin:0;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .q{flex:none;font-size:11.5px;font-weight:700;color:var(--mark);border:1px solid var(--mark);border-radius:99px;padding:0 8px;line-height:1.7}
 
@@ -172,6 +218,7 @@ h1{margin:0;font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.25;text-wrap:balanc
 @media (min-width:640px){
   .row-text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
   .row-note{grid-column:2}
+  .row-freq{grid-column:1;grid-row:2}
 }
 
 footer{font-size:12.5px;color:var(--muted);display:grid;gap:4px;padding-top:10px;border-top:1px solid var(--line)}
@@ -193,6 +240,16 @@ footer p{margin:0;max-width:70ch}
     <summary><span class="picker-label">カテゴリ</span><span class="picker-current" id="pickerCurrent"></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="picker-grid" id="pickerGrid"></div>
   </details>
+  <div class="ranks" role="radiogroup" aria-labelledby="rankLabel">
+    <span class="set-label" id="rankLabel">重要度</span>
+    <div class="rank-grid">
+      <label for="rk-A"><input type="radio" name="rank" id="rk-A" value="A"><i class="rk rk-A">A</i><span class="rk-name">最重要</span><span class="rk-n" id="rkn-A"></span></label>
+      <label for="rk-B"><input type="radio" name="rank" id="rk-B" value="B"><i class="rk rk-B">B</i><span class="rk-name">重要</span><span class="rk-n" id="rkn-B"></span></label>
+      <label for="rk-C"><input type="radio" name="rank" id="rk-C" value="C"><i class="rk rk-C">C</i><span class="rk-name">余裕があれば</span><span class="rk-n" id="rkn-C"></span></label>
+      <label for="rk-all"><input type="radio" name="rank" id="rk-all" value="all"><i class="rk rk-all">全</i><span class="rk-name">すべて</span><span class="rk-n" id="rkn-all"></span></label>
+    </div>
+    <p class="rank-note">A＝過去3年の共通テスト（本試験・追試験の6回）のうち2回以上で使われた　B＝1回使われた、または授業プリントに出た　C＝それ以外</p>
+  </div>
   <p class="cat-desc" id="catDesc"></p>
 
   <div class="modes" role="tablist" aria-label="学習のしかた">
@@ -247,7 +304,7 @@ footer p{margin:0;max-width:70ch}
       <div class="deck-bar"><span id="deckPos"></span><span id="deckStat"></span></div>
       <div class="progress"><span id="deckBar"></span></div>
       <div class="card" id="card" role="button" tabindex="0" aria-label="タップして答えを見る">
-        <div class="card-head"><span class="card-no" id="cardNo"></span><span class="card-cat" id="cardCat"></span><span class="tag" id="cardTag">授業プリント</span></div>
+        <div class="card-head"><i class="rk" id="cardRank"></i><span class="card-no" id="cardNo"></span><span class="card-cat" id="cardCat"></span><span class="tag" id="cardTag">授業プリント</span></div>
         <div class="face">
           <p class="en" id="cardEn" lang="en"></p>
           <p class="audio-prompt" id="audioPrompt">英語を聞いて、意味を言ってみよう</p>
@@ -259,6 +316,7 @@ footer p{margin:0;max-width:70ch}
               <button type="button" class="speak" id="exBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>例文</button>
               <div class="ex-text"><p class="ex-en" id="exEn" lang="en"></p><p class="ex-ja" id="exJa"></p></div>
             </div>
+            <p class="freq" id="cardFreq"></p>
           </div>
         </div>
         <p class="flip-hint" id="flipHint">タップしてめくる</p>
@@ -290,6 +348,7 @@ footer p{margin:0;max-width:70ch}
   </section>
 
   <section id="listView" hidden aria-label="一覧">
+    <div class="ov-wrap" id="overview"></div>
     <div class="list-tools">
       <input type="search" class="search" id="q" placeholder="英語・日本語で探す" aria-label="英語・日本語で探す">
       <div class="seg filters" role="radiogroup" aria-label="表示する語">
@@ -307,6 +366,7 @@ footer p{margin:0;max-width:70ch}
   <footer>
     <p id="footStats"></p>
     <p>「授業プリント」の印は、授業のプリントに出てきた語句です。それ以外は、共通テストのリスニングでよく使われる表現を補いました。</p>
+    <p>重要度は、大学入試センターが公表している英語リスニングのスクリプト（2024〜2026年の本試験・追試験、計6回）で、各語句が何回の試験に出てきたかを数えて決めました。語形の変化（rose・fell など）や数字の書き方（4:30・30% など）もまとめて数えています。会話の文は、その文の型（Can you ～? など）が出てきた回数です。選択肢（問題冊子に印刷された英文）は数えていません。</p>
     <p>音声はブラウザの読み上げ機能（アメリカ英語）を使います。音が出ないときは、端末の音量とマナーモードを確かめてください。記録はこの端末のブラウザにだけ保存されます。</p>
   </footer>
 </div>
@@ -1069,6 +1129,336 @@ Give me a hand. | 手を貸して | give me →「ギミ」
 `}
 ];
 
+/* 共テ過去問スクリプト（大学入試センター公表、令和6〜8年度 本試験・追・再試験）での出現回数
+   並び: 2024本 2024追 2025本 2025追 2026本 2026追（9以上は9） */
+const FREQ = {"num:half":"000101",
+"num:one third":"001100",
+"num:a couple of":"001001",
+"num:a pair of":"000001",
+"num:twice":"030100",
+"num:a few":"001101",
+"num:millions of":"001000",
+"num:up to":"001000",
+"num:at least":"101000",
+"num:more than ten":"003201",
+"num:less than":"111001",
+"num:over a hundred":"001011",
+"num:nearly":"010122",
+"num:approximately":"401011",
+"num:per person":"001001",
+"num:thirty percent":"115600",
+"num:a hundred and twenty":"100101",
+"num:thirty":"311030",
+"num:fifteen":"201000",
+"num:about one meter high":"004000",
+"time:seven fifteen":"003033",
+"time:eight forty-five":"000001",
+"time:noon":"000101",
+"time:midnight":"000201",
+"time:five a.m.":"000002",
+"time:in an hour":"110000",
+"time:in ten minutes":"010000",
+"time:the day after tomorrow":"001000",
+"time:a week from today":"010000",
+"time:next Friday":"123112",
+"time:last Monday":"210003",
+"time:every other day":"000010",
+"time:twice a week":"010100",
+"time:on weekdays":"010000",
+"time:over the weekend":"012101",
+"time:until Friday":"011302",
+"time:later this afternoon":"111002",
+"time:at the end of the month":"000200",
+"time:in the middle of the night":"000100",
+"time:twenty twenty-seven":"002400",
+"time:since twenty twelve":"001000",
+"time:lately":"201001",
+"time:in advance":"000001",
+"money:bill":"001001",
+"money:coin":"001000",
+"money:accept":"002011",
+"money:discount":"100000",
+"money:free of charge":"100000",
+"money:fare":"001200",
+"money:That'll be twelve dollars.":"100000",
+"money:How much is it?":"000101",
+"money:It costs ten dollars.":"011001",
+"money:second-hand":"100000",
+"money:exchange":"002000",
+"money:ticket machine":"001000",
+"pos:next to":"000010",
+"pos:beside":"000100",
+"pos:by":"000100",
+"pos:near":"000400",
+"pos:close to":"100002",
+"pos:far from":"001002",
+"pos:across from":"010000",
+"pos:between the bank and the bakery":"010000",
+"pos:among":"000101",
+"pos:below":"001000",
+"pos:under":"100000",
+"pos:at the top":"001000",
+"pos:at the bottom":"001100",
+"pos:in the middle":"000200",
+"pos:in the center of the room":"100000",
+"pos:at the end of the hall":"001000",
+"pos:go straight":"001000",
+"pos:cross the street":"000010",
+"pos:at the second traffic light":"000010",
+"pos:upstairs":"000001",
+"pos:one floor below":"001002",
+"pos:the first floor":"001100",
+"pos:in the back":"000010",
+"pos:backwards":"010000",
+"pos:on the way":"010000",
+"pos:nearby":"001000",
+"shape:square":"001000",
+"shape:round":"100000",
+"shape:with black stripes":"110000",
+"shape:plain":"000101",
+"shape:with a rainbow design":"001000",
+"shape:light gray":"101000",
+"shape:bright":"010000",
+"shape:thick":"001000",
+"shape:wide":"000101",
+"shape:flat":"100000",
+"shape:tip":"100000",
+"shape:the smaller one":"011000",
+"shape:tail":"100000",
+"shape:made of glass":"900000",
+"shape:plastic":"000100",
+"shape:metal":"200000",
+"clothes:T-shirt":"010100",
+"clothes:jacket":"100000",
+"clothes:raincoat":"020000",
+"clothes:suit":"010000",
+"clothes:jeans":"000001",
+"clothes:gloves":"001000",
+"clothes:scarf":"001000",
+"clothes:cap":"010000",
+"clothes:hat":"100010",
+"clothes:glasses":"010001",
+"clothes:backpack":"020000",
+"clothes:wallet":"012000",
+"clothes:umbrella":"010000",
+"clothes:collar":"010000",
+"clothes:pocket":"010000",
+"clothes:wear":"032021",
+"clothes:go well with":"010001",
+"clothes:the girl holding a book":"130010",
+"clothes:the man in the black jacket":"100000",
+"clothes:the one with glasses":"111000",
+"weather:sunny":"001000",
+"weather:clear":"011000",
+"weather:fine":"001000",
+"weather:cloudy":"001000",
+"weather:thick fog":"001000",
+"weather:shower":"001000",
+"weather:windy":"001000",
+"weather:stormy":"002000",
+"weather:thunder":"001000",
+"weather:lightning":"001000",
+"weather:temperature":"000700",
+"weather:thirty degrees":"000100",
+"weather:a thirty percent chance of rain":"001000",
+"weather:weather forecast":"001000",
+"weather:clouds build up":"001001",
+"weather:The leaves are falling.":"100000",
+"weather:watch out for":"001000",
+"graph:increase":"000300",
+"graph:rise":"001200",
+"graph:go up":"000101",
+"graph:decrease":"001200",
+"graph:fall":"001000",
+"graph:sharply":"001000",
+"graph:steadily":"001000",
+"graph:slightly":"000100",
+"graph:remain the same":"003000",
+"graph:the lowest throughout":"001000",
+"graph:compared with":"000100",
+"graph:consistently":"001000",
+"graph:percentage":"003400",
+"graph:survey":"002000",
+"graph:about the same level":"001000",
+"transport:take a taxi":"002000",
+"transport:get off at the next stop":"000011",
+"transport:delayed":"010000",
+"transport:I'll drive you home.":"001001",
+"transport:pick up":"011000",
+"transport:gas station":"001000",
+"transport:by bike":"200001",
+"transport:ferry":"300000",
+"transport:get seasick":"100000",
+"transport:the third car":"001000",
+"transport:luggage":"040001",
+"transport:How long does it take?":"100010",
+"transport:route":"002000",
+"places:city hall":"100000",
+"places:police box":"000010",
+"places:bakery":"010000",
+"places:flower shop":"010000",
+"places:convenience store":"000300",
+"places:second-hand shop":"100000",
+"places:bookstore":"010010",
+"places:library":"020020",
+"places:museum":"100000",
+"places:amusement park":"100001",
+"places:bank":"030000",
+"places:entrance":"000010",
+"places:exit":"000010",
+"places:stairs":"001001",
+"places:hall":"101000",
+"places:waterfront":"001000",
+"places:seaside":"001000",
+"places:playground":"010000",
+"places:stadium":"000100",
+"home:envelope":"200000",
+"home:shelf":"000001",
+"home:fan":"100000",
+"home:notebook":"100000",
+"home:screen":"001000",
+"home:app":"001101",
+"home:headphones":"100060",
+"home:living room":"100000",
+"home:bedroom":"100000",
+"home:pack up":"110000",
+"home:moving company":"100000",
+"home:reserve a table":"200020",
+"home:a window table":"100000",
+"home:a private room":"100000",
+"home:fully booked":"200000",
+"home:available":"101010",
+"home:I'll have a large coffee.":"100110",
+"school:assignment":"100011",
+"school:homework":"211010",
+"school:hand in":"000010",
+"school:deadline":"000010",
+"school:report":"101200",
+"school:experiment":"101011",
+"school:club activities":"110001",
+"school:practice":"113020",
+"school:field trip":"001000",
+"school:school festival":"010002",
+"school:sports day":"000001",
+"school:computer lab":"010010",
+"school:textbook":"100000",
+"school:take notes":"000001",
+"school:part-time job":"000100",
+"school:volunteer":"060000",
+"school:register":"000101",
+"school:calligraphy":"001000",
+"school:study abroad":"000210",
+"school:be late for school":"000010",
+"school:work out":"100000",
+"school:workout":"500000",
+"school:new year's resolution":"100000",
+"school:job interview":"010000",
+"school:hurt my leg":"010000",
+"school:see a doctor":"020000",
+"school:rest":"010000",
+"talk:Can you help me?":"411010",
+"talk:Could you open the window?":"100200",
+"talk:Can I borrow your pen?":"100010",
+"talk:Shall I carry your bag?":"100000",
+"talk:Shall we take a break?":"001010",
+"talk:Let's not go out today.":"001000",
+"talk:How about going by bus?":"341013",
+"talk:What about Sunday?":"011000",
+"talk:Why don't you ask your teacher?":"100000",
+"talk:Why don't we eat out tonight?":"100002",
+"talk:Would you like to come with us?":"201000",
+"talk:I'd like a window seat.":"101010",
+"talk:Not at all.":"010000",
+"talk:Here it is.":"100000",
+"talk:You're right.":"020101",
+"talk:That's right.":"100001",
+"talk:Good idea.":"101300",
+"talk:That sounds nice.":"310102",
+"talk:Sure.":"320310",
+"talk:Certainly.":"100000",
+"talk:No problem.":"000010",
+"talk:I'm afraid I can't.":"000020",
+"talk:I wonder where he went.":"002000",
+"talk:What's wrong?":"001000",
+"talk:What's up?":"001000",
+"talk:Good for you.":"100000",
+"talk:Anything else?":"100000",
+"talk:Go ahead.":"100000",
+"talk:Help yourself.":"000001",
+"talk:Me, too.":"010000",
+"talk:I'd rather stay home.":"010000",
+"talk:Whichever is cheaper.":"001000",
+"talk:You mean the one with glasses?":"021200",
+"talk:What do you mean?":"001100",
+"talk:I'm not sure.":"000100",
+"talk:I guess so.":"010101",
+"talk:Let me see.":"001000",
+"talk:Come on.":"100001",
+"talk:Not really.":"000101",
+"talk:All you have to do is sign here.":"001000",
+"talk:Why not?":"000201",
+"talk:Don't worry.":"011001",
+"hint:actually":"200021",
+"hint:but":"999979",
+"hint:however":"022001",
+"hint:though":"012301",
+"hint:instead":"210011",
+"hint:unfortunately":"001100",
+"hint:luckily":"011001",
+"hint:I thought it was today.":"301110",
+"hint:used to":"010000",
+"hint:in the past":"001000",
+"hint:ago":"100000",
+"hint:now":"283443",
+"hint:currently":"010000",
+"hint:anymore":"000104",
+"hint:still":"123343",
+"hint:already":"222211",
+"hint:yet":"000001",
+"hint:finally":"230000",
+"hint:both":"110020",
+"hint:either":"020101",
+"hint:none of":"001000",
+"hint:Not the red one but the blue one.":"001000",
+"hint:the other one":"012021",
+"hint:except":"000200",
+"hint:rather than":"020010",
+"hint:I prefer tea to coffee.":"101001",
+"hint:while":"103152",
+"hint:anyway":"010000",
+"hint:in fact":"010010",
+"hint:after all":"000010",
+"hint:Oh, wait.":"000001",
+"hint:So, let's take the train.":"467343",
+"hint:The problem is":"011102",
+"hint:otherwise":"000010",
+"sound:When I got home, it was raining.":"101000",
+"sound:Can I sit here?":"200320",
+"sound:I tried, but I couldn't do it.":"731316",
+"sound:fish and chips":"001000",
+"sound:I don't know whether he'll come.":"000001",
+"sound:She studied while I cooked.":"103152",
+"sound:I want to go home.":"421333",
+"sound:I'm going to call her.":"360031",
+"sound:I have to go now.":"113211",
+"sound:Let me help you.":"000001",
+"sound:Did you see it?":"222010",
+"sound:Would you like some?":"201000",
+"sound:Could you help me?":"100200",
+"sound:a lot of people":"025020",
+"sound:He ran out of the room.":"000010",
+"sound:I'm not at all tired.":"010000",
+"sound:Check it out.":"000010",
+"sound:I can do it.":"999993",
+"sound:I can't do it.":"100153",
+"sound:What are you doing?":"010011",
+"sound:Don't you think so?":"210000",
+"sound:next to the door":"000010",
+"sound:I'll call you later.":"922631",
+"sound:You should have told me.":"000010",
+"sound:a cup of tea":"100000",
+"sound:Give me a hand.":"000100"};
+
 (function(){
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
@@ -1084,14 +1474,26 @@ CATS.forEach(function(c){
     if(line.charAt(0) === '*'){ p = true; line = line.slice(1).trim(); }
     var f = line.split('|').map(function(s){ return s.trim(); });
     var it = {id:c.id+':'+f[0], cat:c, e:f[0], j:f[1]||'', n:f[2]||'', x:f[3]||'', xj:f[4]||'', p:p, no:ITEMS.length+1};
+    it.per = FREQ[it.id] || '000000';
+    it.hits = it.per.replace(/0/g, '').length;
+    it.rank = it.hits >= 2 ? 'A' : (it.hits === 1 || p) ? 'B' : 'C';
     BY_ID[it.id] = it; c.items.push(it); ITEMS.push(it);
   });
 });
 var ALL = {id:'all', name:'すべて', q:CATS.length+'カテゴリ', desc:'', items:ITEMS};
+var EXAM_LABELS = ['2024本試','2024追試','2025本試','2025追試','2026本試','2026追試'];
+var RANKS = ['A','B','C'], RANK_ORDER = {A:0, B:1, C:2};
+var RANK_NAME = {A:'最重要', B:'重要', C:'余裕があれば', all:'すべて'};
+function freqText(it){
+  if(!it.hits) return '過去6回の共通テストでは使われていません' + (it.p ? '（授業プリントに出た語句）' : '');
+  var parts = [];
+  it.per.split('').forEach(function(d, i){ if(d !== '0') parts.push(EXAM_LABELS[i] + (d !== '1' ? ' ×' + d : '')); });
+  return '過去問で使用：' + parts.join('・') + '（6回中' + it.hits + '回）';
+}
 
 /* ---------- storage ---------- */
 var KEY = 'kyotsu-listening-cards-v1';
-function defaults(){ return {st:{}, set:{auto:true, rate:0.95, front:'text', order:'shuffle', voice:''}, cat:'all', mode:'card'}; }
+function defaults(){ return {st:{}, set:{auto:true, rate:0.95, front:'text', order:'shuffle', voice:''}, cat:'all', rank:'A', mode:'card'}; }
 function load(){
   var d = defaults(), s = null;
   try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
@@ -1100,6 +1502,7 @@ function load(){
     if(s.set && typeof s.set === 'object') Object.keys(d.set).forEach(function(k){ if(k in s.set) d.set[k] = s.set[k]; });
     if(s.cat === 'all' || CATS.some(function(c){ return c.id === s.cat; })) d.cat = s.cat;
     if(['card','review','list'].indexOf(s.mode) >= 0) d.mode = s.mode;
+    if(['A','B','C','all'].indexOf(s.rank) >= 0) d.rank = s.rank;
   }
   return d;
 }
@@ -1163,7 +1566,10 @@ function pickVoiceAuto(){ var keep = store.set.voice; store.set.voice = ''; var 
 
 /* ---------- helpers ---------- */
 function currentCat(){ if(store.cat === 'all') return ALL; for(var i=0;i<CATS.length;i++){ if(CATS[i].id === store.cat) return CATS[i]; } return ALL; }
-function pool(){ return currentCat().items; }
+function inRank(it){ return store.rank === 'all' || it.rank === store.rank; }
+function pool(){ return currentCat().items.filter(inRank); }
+function byRank(a, b){ return RANK_ORDER[a.rank] - RANK_ORDER[b.rank] || a.no - b.no; }
+function rankCount(list, r){ return list.filter(function(it){ return it.rank === r; }).length; }
 function counts(list){ var ok=0, ng=0; list.forEach(function(it){ var s = store.st[it.id]; if(s === 'ok') ok++; else if(s === 'ng') ng++; }); return {ok:ok, ng:ng, total:list.length, none:list.length-ok-ng}; }
 function barHTML(c){ var a = c.total ? c.ok/c.total*100 : 0, b = c.total ? c.ng/c.total*100 : 0; return '<div class="bar" role="img" aria-label="覚えた' + c.ok + '語・まだ' + c.ng + '語（全' + c.total + '語）"><span class="b-ok" style="width:' + a + '%"></span><span class="b-ng" style="width:' + b + '%"></span></div>'; }
 var toastTimer = null;
@@ -1173,18 +1579,33 @@ function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.rand
 /* ---------- header / picker / tabs ---------- */
 function renderOverall(){
   var c = counts(ITEMS);
-  $('overall').innerHTML = '<div class="nums"><span>全 <b>' + c.total + '</b> 語・' + CATS.length + 'カテゴリ</span><span class="k-ok">覚えた <b>' + c.ok + '</b></span><span class="k-ng">まだ <b>' + c.ng + '</b></span><span>未チェック <b>' + c.none + '</b></span></div>' + barHTML(c);
+  var rk = RANKS.map(function(r){ return '<span class="k-rank"><i class="rk rk-' + r + '">' + r + '</i><b>' + rankCount(ITEMS, r) + '</b></span>'; }).join('');
+  $('overall').innerHTML = '<div class="nums"><span>全 <b>' + c.total + '</b> 語・' + CATS.length + 'カテゴリ</span>' + rk + '</div>' +
+    '<div class="nums"><span class="k-ok">覚えた <b>' + c.ok + '</b></span><span class="k-ng">まだ <b>' + c.ng + '</b></span><span>未チェック <b>' + c.none + '</b></span></div>' + barHTML(c);
 }
 function renderPicker(){
   var html = '';
   [ALL].concat(CATS).forEach(function(c){
-    var k = counts(c.items);
+    var list = c.items.filter(inRank), k = counts(list);
     html += '<button type="button" class="cat-btn" data-cat="' + c.id + '" aria-pressed="' + (store.cat === c.id) + '"><span class="cat-top"><span class="cat-name">' + esc(c.name) + '</span><span class="cat-count">' + k.ok + '/' + k.total + '</span></span><span class="cat-meta">' + esc(c.q) + '</span>' + barHTML(k) + '</button>';
   });
   $('pickerGrid').innerHTML = html;
   var cur = currentCat();
-  $('pickerCurrent').textContent = cur.name + '（' + cur.items.length + '語）';
+  $('pickerCurrent').textContent = cur.name + '（' + (store.rank === 'all' ? '' : store.rank + 'ランク ') + pool().length + '語）';
   $('catDesc').innerHTML = cur === ALL ? '全カテゴリから出します。上の「カテゴリ」から、1つに絞って練習できます。' : '<span class="q">' + esc(cur.q) + '</span><span>' + esc(cur.desc) + '</span>';
+  renderRanks();
+}
+function renderRanks(){
+  var items = currentCat().items;
+  ['A','B','C','all'].forEach(function(r){
+    $('rk-' + r).checked = store.rank === r;
+    $('rkn-' + r).textContent = (r === 'all' ? items.length : rankCount(items, r)) + '語';
+  });
+}
+function setRank(r){
+  store.rank = r; save();
+  renderPicker(); renderTabs();
+  if(store.mode === 'list') renderList(); else buildDeck();
 }
 function renderTabs(){
   ['card','review','list'].forEach(function(m){ var b = $('tab-' + m); b.setAttribute('aria-selected', String(store.mode === m)); b.tabIndex = store.mode === m ? 0 : -1; });
@@ -1198,7 +1619,7 @@ function buildDeck(){
   var list = pool();
   if(store.mode === 'review') list = list.filter(function(it){ return store.st[it.id] === 'ng'; });
   deck = list.slice();
-  if(store.set.order === 'shuffle') shuffle(deck);
+  if(store.set.order === 'shuffle') shuffle(deck); else deck.sort(byRank);
   pos = 0; flipped = false; session = {ok:0, ng:0};
   renderCard(true);
 }
@@ -1225,6 +1646,8 @@ function renderCard(autoplay){
   $('deckStat').textContent = st === 'ok' ? '前回：覚えた' : st === 'ng' ? '前回：まだ' : 'はじめて';
   $('deckBar').style.width = (pos/total*100) + '%';
   $('cardNo').textContent = 'No.' + ('00' + it.no).slice(-3);
+  $('cardRank').className = 'rk rk-' + it.rank; $('cardRank').textContent = it.rank;
+  $('cardRank').setAttribute('aria-label', '重要度' + it.rank + '（' + RANK_NAME[it.rank] + '）');
   $('cardCat').textContent = it.cat.name;
   $('cardTag').hidden = !it.p;
   $('cardEn').textContent = it.e;
@@ -1240,6 +1663,7 @@ function renderCard(autoplay){
     $('cardNote').textContent = it.n; $('cardNote').hidden = !it.n;
     $('cardEx').hidden = !it.x;
     $('exEn').textContent = it.x; $('exJa').textContent = it.xj;
+    $('cardFreq').textContent = freqText(it);
   }
   $('card').setAttribute('aria-label', flipped ? '答えを表示中。タップで表に戻す' : 'タップして答えを見る');
   if(autoplay && store.set.auto && activated) speak(it.e, $('speakBtn'));
@@ -1260,9 +1684,10 @@ function rowHTML(it){
   var s = store.st[it.id], lab = s === 'ok' ? '覚えた' : s === 'ng' ? 'まだ' : '未チェック';
   return '<div class="row" data-id="' + esc(it.id) + '">' +
     '<button type="button" class="speak mini" data-act="say" aria-label="' + esc(it.e) + ' を読み上げる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg></button>' +
-    '<div class="row-text"><span class="row-en" lang="en">' + esc(it.e) + (it.p ? '<span class="mini-tag">プリント</span>' : '') + '</span>' +
+    '<div class="row-text"><span class="row-en"><i class="rk rk-' + it.rank + '" title="重要度' + it.rank + '">' + it.rank + '</i><span lang="en">' + esc(it.e) + '</span>' + (it.p ? '<span class="mini-tag">プリント</span>' : '') + '</span>' +
     '<span class="row-ja" data-act="reveal">' + esc(it.j) + '</span>' +
-    (it.n ? '<span class="row-note">' + esc(it.n) + '</span>' : '') + '</div>' +
+    (it.n ? '<span class="row-note">' + esc(it.n) + '</span>' : '') +
+    '<span class="row-freq">' + (it.hits ? '過去問 ' + it.hits + '/6回' : '過去問 0/6回') + '</span></div>' +
     '<button type="button" class="st ' + (s || '') + '" data-act="st" aria-label="記録を切り替える（今は' + lab + '）">' + lab + '</button></div>';
 }
 function renderList(){
@@ -1270,20 +1695,35 @@ function renderList(){
   var hide = $('hideJa').checked;
   var cats = store.cat === 'all' ? CATS : [currentCat()];
   var html = '', n = 0;
+  renderOverview();
   cats.forEach(function(c){
     var rows = c.items.filter(function(it){
+      if(!inRank(it)) return false;
       var s = store.st[it.id] || 'none';
       if(listFilter !== 'all' && s !== listFilter) return false;
       if(q && it.e.toLowerCase().indexOf(q) < 0 && it.j.indexOf(q) < 0 && it.n.toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
     if(!rows.length) return;
+    rows.sort(byRank);
     n += rows.length;
     html += '<section class="group"><h3>' + esc(c.name) + '<span>' + rows.length + '</span></h3>' + rows.map(rowHTML).join('') + '</section>';
   });
   $('listBody').innerHTML = html || '<p class="list-empty">条件に合う語がありません。</p>';
   $('listBody').classList.toggle('hide-ja', hide);
-  $('listCount').textContent = n + '語を表示中';
+  $('listCount').textContent = n + '語を表示中' + (store.rank === 'all' ? '（A→B→Cの順）' : '（' + store.rank + 'ランクのみ）');
+}
+function ovCell(c, r){
+  var list = r === 'all' ? c.items : c.items.filter(function(it){ return it.rank === r; });
+  var k = counts(list);
+  var on = store.cat === c.id && store.rank === r;
+  return '<td><button type="button" class="ov-btn' + (on ? ' on' : '') + '" data-cat="' + c.id + '" data-rank="' + r + '" aria-label="' + esc(c.name) + '・' + (r === 'all' ? 'すべて' : r + 'ランク') + '：' + k.total + '語中 覚えた' + k.ok + '語"><b>' + k.total + '</b><small>' + k.ok + '</small></button></td>';
+}
+function renderOverview(){
+  var head = '<tr><th scope="col">カテゴリ</th>' + RANKS.map(function(r){ return '<th scope="col"><i class="rk rk-' + r + '">' + r + '</i></th>'; }).join('') + '<th scope="col">計</th></tr>';
+  var body = CATS.map(function(c){ return '<tr><th scope="row">' + esc(c.name) + '</th>' + RANKS.map(function(r){ return ovCell(c, r); }).join('') + ovCell(c, 'all') + '</tr>'; }).join('');
+  var foot = '<tr class="ov-total"><th scope="row">すべて</th>' + RANKS.map(function(r){ return ovCell(ALL, r); }).join('') + ovCell(ALL, 'all') + '</tr>';
+  $('overview').innerHTML = '<table class="ov"><caption>カテゴリ×重要度の語数（小さい数字は「覚えた」の数）。数字を押すと、その組み合わせだけを表示します。</caption><thead>' + head + '</thead><tbody>' + body + foot + '</tbody></table>';
 }
 
 /* ---------- modes ---------- */
@@ -1315,6 +1755,12 @@ document.addEventListener('pointerdown', markActive, true);
 document.addEventListener('keydown', markActive, true);
 
 $('pickerGrid').addEventListener('click', function(e){ var b = e.target.closest('.cat-btn'); if(b) setCat(b.getAttribute('data-cat')); });
+document.querySelectorAll('input[name="rank"]').forEach(function(r){ r.addEventListener('change', function(){ setRank(r.value); }); });
+$('overview').addEventListener('click', function(e){
+  var b = e.target.closest('.ov-btn'); if(!b) return;
+  store.cat = b.getAttribute('data-cat'); store.rank = b.getAttribute('data-rank'); save();
+  renderPicker(); renderTabs(); renderList();
+});
 [].forEach.call(document.querySelectorAll('.modes button'), function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
 $('card').addEventListener('click', function(e){ if(e.target.closest('button')) return; flip(); });
 $('speakBtn').addEventListener('click', function(){ if(deck[pos]) speak(deck[pos].e, $('speakBtn')); });
