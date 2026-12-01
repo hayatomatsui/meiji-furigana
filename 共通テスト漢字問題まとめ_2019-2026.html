@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>共通テスト・センター試験 漢字問題まとめ 2019–2026</title>
+<link rel="manifest" href="kyotsu-kanji.webmanifest">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" type="image/png" href="kyotsu-kanji-icon-192.png">
+<link rel="apple-touch-icon" href="kyotsu-kanji-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="共テ漢字">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --ink: #1c1b1a;
@@ -220,6 +228,8 @@
   .pfb .pfk { font-size: 1.3rem; flex: none; }
   .pfb .meta { flex: none; width: 8.2em; font: .72rem/1.35 "Hiragino Sans", sans-serif; color: var(--sub); }
   #pprint { display: none; }
+  header p.install { margin-top: 8px; padding: 6px 10px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; color: #7c2d12; font-size: .8rem; }
+  header p.install button { margin-left: 6px; padding: 2px 10px; font-size: .8rem; }
 
   @media (max-width: 560px) {
     .qsel label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
@@ -284,6 +294,10 @@
     <p>2019–2023年は動画「【入試対策】共通テスト・センター試験漢字問題まとめ【5年分】」の内容（21問）、2024–2026年は大学入試センター公表の問題・正解による本試・追試（30問）です。</p>
     <p>朱色の漢字は赤シートで消えます。青字は本文の語と正解の選択肢が共有する漢字です。</p>
     <p>「頻出ランク」では、正解・不正解を問わず同じ漢字1字が何回出たか、どの音（ケン・トウ・ショウなど）がよく問われたかを、回数の多い順に A・B・C で並べています。「クイズ」には本番形式（5問）と、不正解の語も含めた単語ドリル（10語）があります。「部首・つくり」では、形の似た字（偏・編・遍、検・険・剣など）を組にして並べ、組の中から正しい字を選ぶテストができます。</p>
+    <p class="install screen-only" id="installHint"><b>ホーム画面に追加すると、アプリのように開けて、ネットにつながっていなくても使えます。</b><button id="btnInstall" hidden>アプリとしてインストール</button><br>
+      iPhone・iPad：Safari の共有ボタン →「ホーム画面に追加」<br>
+      Android：Chrome のメニュー →「ホーム画面に追加」または「アプリをインストール」<br>
+      Mac：Safari の「ファイル」→「Dockに追加」</p>
   </header>
 
   <div class="controls">
@@ -1156,6 +1170,21 @@ function showPTResult() {
 $("pprint").innerHTML = `<h2 class="newpage">部首以外の部分（つくり）が同じ漢字</h2>`
   + `<p class="note">つくりが同じ字は音読みも同じことが多く、共通テストではそこで迷わせます。部首（意味）で見分けましょう。「全部〇〇」は音読みがそろっている組です。</p>`
   + `<div class="pcards">${TG.slice().sort(PSORT.same[1]).map(g => pCard(g, true)).join("")}</div>`;
+
+/* ---------- アプリ化（PWA）：ホーム画面に追加・オフラインで使えるようにする ---------- */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  navigator.serviceWorker.register("kyotsu-kanji-sw.js", { scope: location.pathname }).catch(() => {});
+}
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installHint").hidden = true;
+let installPrompt = null;   // Android・パソコンの Chrome ではボタンからインストールできる
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; $("btnInstall").hidden = false; });
+$("btnInstall").onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null; $("btnInstall").hidden = true;
+};
+window.addEventListener("appinstalled", () => { $("installHint").hidden = true; });
 
 draw();
 drawRank();
