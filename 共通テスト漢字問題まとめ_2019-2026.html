@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共通テスト・センター試験 漢字問題まとめ 2019–2026</title>
+<style>
+  :root {
+    --ink: #1c1b1a;
+    --sub: #6b665f;
+    --line: #ddd6cc;
+    --paper: #fbf8f3;
+    --card: #ffffff;
+    --ans: #e0400a;      /* 赤シートで消える朱色 */
+    --key: #1d4ed8;
+    --ok: #15803d;
+    --ng: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-size: 1.55rem; margin: 0 0 4px; letter-spacing: .02em; }
+  header p { margin: 2px 0; color: var(--sub); font-size: .88rem; font-family: "Hiragino Sans", sans-serif; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px 0; margin: 14px 0 6px; border-bottom: 1px solid var(--line);
+    font-family: "Hiragino Sans", sans-serif; font-size: .88rem;
+  }
+  .controls .group { display: flex; gap: 4px; margin-right: 10px; }
+  button {
+    font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  }
+  button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+  h2 {
+    font-size: 1.15rem; margin: 30px 0 10px; padding-bottom: 4px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3 { font-size: 1rem; margin: 22px 0 8px; font-family: "Hiragino Sans", sans-serif; }
+  .note { font-family: "Hiragino Sans", sans-serif; font-size: .84rem; color: var(--sub); }
+
+  /* 早見表 */
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: baseline; }
+  th { font-family: "Hiragino Sans", sans-serif; font-size: .78rem; color: var(--sub); font-weight: 600; background: #f3efe8; }
+  td.yr { white-space: nowrap; font-family: "Hiragino Sans", sans-serif; font-size: .78rem; color: var(--sub); }
+  td.kj, td.cr { white-space: nowrap; }
+  tr.sep td { border-top: 2px solid var(--ink); }
+
+  /* 本文・選択肢の表示 */
+  .t { white-space: nowrap; }
+  .kana { text-decoration: underline; text-underline-offset: 3px; }
+  .k { color: var(--ans); font-weight: 700; margin-left: 2px; }
+  .k::before { content: "〔"; font-weight: 400; }
+  .k::after { content: "〕"; font-weight: 400; }
+  .bare .k::before, .bare .k::after { content: ""; }
+  .k em, .bigk em { font-style: normal; color: var(--key); }
+
+  body.hide .k, body.hide .bigk {
+    color: transparent; background: #ece6dc; border-radius: 3px; cursor: pointer;
+    user-select: none;
+  }
+  body.hide .k em, body.hide .bigk em { color: transparent; }
+  body.hide .k.show, body.hide .bigk.show { color: var(--ans); background: none; }
+  body.hide .k.show em, body.hide .bigk.show em { color: var(--key); }
+
+  /* カード */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  .card .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .card .tag { font-family: "Hiragino Sans", sans-serif; font-size: .72rem; color: var(--sub); }
+  .card .ctx { font-size: 1rem; margin: 2px 0 6px; }
+  .bigk { color: var(--ans); font-weight: 700; font-size: 1.05rem; }
+  .card ol { margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+  .card li { display: flex; gap: 6px; }
+  .card li .n { width: 2.1em; flex: none; color: var(--sub); white-space: nowrap; }
+  .card li.cor .n { color: var(--ans); font-weight: 700; }
+  .card li.cor .n::after { content: "★"; font-size: .7em; margin-left: 1px; }
+
+  /* 表示切替 */
+  .view { display: none; }
+  body[data-view="list"] #list, body[data-view="quiz"] #quiz, body[data-view="review"] #review, body[data-view="rank"] #rank { display: block; }
+
+  /* チェック（✕＝間違えた／？＝わからない） */
+  .mk { display: inline-flex; gap: 3px; margin-left: auto; padding-left: 6px; flex: none; align-self: center; }
+  .mk button { font: 700 .72rem/1.5 "Hiragino Sans", sans-serif; padding: 0 7px; border-radius: 4px; color: #a8a29e; }
+  .mk button.w.on { background: var(--ng); border-color: var(--ng); color: #fff; }
+  .mk button.u.on { background: #b45309; border-color: #b45309; color: #fff; }
+  .mw { background: #fef2f2; }
+  .mu { background: #fffbeb; }
+  .legend { color: var(--sub); }
+  .legend b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 3px; color: #fff; }
+  .legend b.w { background: var(--ng); }
+  .legend b.u { background: #b45309; }
+  .card .ctx { display: flex; align-items: baseline; border-radius: 4px; }
+  .card li { border-radius: 4px; padding: 0 2px; }
+  .txt { flex: 1; }
+
+  /* クイズ */
+  .qsel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-family: "Hiragino Sans", sans-serif; font-size: .9rem; }
+  select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .qbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; max-width: 700px; }
+  .qbox .ctx { font-size: 1.25rem; margin: 6px 0 14px; display: flex; align-items: baseline; border-radius: 4px; }
+  .qbox .choices { display: grid; gap: 6px; }
+  .qrow { display: flex; align-items: center; gap: 6px; border-radius: 6px; }
+  .qrow .choice { flex: 1; text-align: left; font-family: inherit; font-size: 1.02rem; padding: 9px 12px; }
+  .qrow .choice.right { border-color: var(--ok); background: #ecfdf3; }
+  .qrow .choice.wrong { border-color: var(--ng); background: #fef2f2; }
+  .qbox .k, .qbox .mk, .qbox .hint { display: none; }
+  .qbox.done .k { display: inline; color: var(--ans); background: none; }
+  .qbox.done .mk { display: inline-flex; }
+  .qbox.done .hint { display: block; }
+  .qbox.done .skip { display: none; }
+  .qbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; font-family: "Hiragino Sans", sans-serif; font-size: .88rem; color: var(--sub); }
+  .result { padding-left: 1.4em; }
+  .result li { margin: 5px 0; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .ng { color: var(--ng); font-weight: 700; }
+
+  /* 頻出ランク */
+  .rk { display: inline-block; font: 700 .7rem/1.45 "Hiragino Sans", sans-serif; padding: 0 5px; border-radius: 3px; white-space: nowrap;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rk.A { background: #1c1b1a; color: #fff; }
+  .rk.B { background: #57534e; color: #fff; }
+  .rk.C { background: none; color: #78716c; border: 1px solid #d6d3d1; }
+  .rep { font: 700 .66rem "Hiragino Sans", sans-serif; color: #7c3aed; border: 1px solid #c4b5fd; border-radius: 3px; padding: 0 3px; margin-left: 3px; white-space: nowrap; }
+  .card .head .rk { margin-left: auto; }
+  .rkh { display: flex; align-items: baseline; gap: 10px; }
+  .rkcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+  .rkcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  .rkcard .top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .rkcard .snd { font-size: 1.3rem; font-weight: 700; letter-spacing: .05em; }
+  .rkcard .cnt { font-family: "Hiragino Sans", sans-serif; font-size: .85rem; font-weight: 700; }
+  .rkcard ul { margin: 2px 0 6px; padding-left: 1.1em; font-size: .9rem; }
+  .rkcard .lbl { font-family: "Hiragino Sans", sans-serif; font-size: .72rem; color: var(--sub); margin-top: 4px; }
+  .words { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: .92rem; }
+  table.mini td { font-size: .88rem; }
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 14px; font-size: .88rem; }
+  .chars div { border-bottom: 1px dotted var(--line); padding: 2px 0; }
+  .chars b { font-size: 1.05rem; margin-right: 4px; }
+
+  /* 早見表（全選択肢） */
+  .tblwrap { overflow-x: auto; }
+  table.wtbl td { vertical-align: top; }
+  table.wtbl th { text-align: center; }
+  td.w { min-width: 5.6em; padding: 4px 6px; border-left: 1px solid #efe9df; }
+  td.w .wk { font: .74rem/1.35 "Hiragino Sans", sans-serif; color: var(--sub); }
+  td.w .bare { font-size: 1.02rem; line-height: 1.4; }
+  td.w .k { margin-left: 0; }
+  td.w .mk { display: flex; margin: 2px 0 0; padding-left: 0; }
+  td.ctxc { background: #f6f2ea; }
+  td.yr .rk { margin-top: 3px; }
+  .star { color: var(--ans); font-weight: 700; margin-right: 1px; }
+  body.hide .star { visibility: hidden; }
+  .role { font: 700 .66rem/1.4 "Hiragino Sans", sans-serif; border-radius: 3px; padding: 0 4px; border: 1px solid; white-space: nowrap; }
+  .role.r0 { color: #57534e; border-color: #d6d3d1; }
+  .role.r1 { color: var(--ok); border-color: #86efac; }
+  .role.r2 { color: var(--ng); border-color: #fca5a5; }
+  .chcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  .chcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; break-inside: avoid; }
+  .chcard .top { display: flex; align-items: baseline; gap: 8px; }
+  .chcard .chbig { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .chcard ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: .92rem; }
+  .chcard li { display: flex; align-items: baseline; gap: 6px; border-radius: 4px; padding: 0 2px; }
+  .chcard li .note { font-size: .72rem; white-space: nowrap; }
+  .qbox .grade { display: none; }
+  .qbox.done .grade { display: inline; }
+  .qbox.done .reveal { display: none; }
+  .dinfo { font-family: "Hiragino Sans", sans-serif; font-size: .82rem; color: var(--sub); margin-top: 6px; }
+
+  /* 見直し */
+  .rvtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; font-family: "Hiragino Sans", sans-serif; font-size: .88rem; }
+  .rv { display: flex; align-items: baseline; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; }
+  .rv.mw { background: #fef2f2; }
+  .rv.mu { background: #fffbeb; }
+  .rv .tag { font-family: "Hiragino Sans", sans-serif; font-size: .72rem; color: var(--sub); white-space: nowrap; width: 11em; flex: none; }
+  .rv .txt { font-size: 1.02rem; }
+
+  .fixes li { margin: 2px 0; }
+
+  @media (max-width: 560px) {
+    .qsel label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
+    select { max-width: 100%; }
+    .controls { gap: 6px; padding: 8px 0; font-size: .8rem; }
+    .controls .group { margin-right: 0; flex-wrap: wrap; }
+    .controls button { padding: 5px 8px; white-space: nowrap; }
+    .controls .legend { font-size: .75rem; }
+    table.mini td { padding: 4px 4px; }
+    table.mini td:first-child { white-space: nowrap; }
+    table.mini td.yr { white-space: normal; word-break: keep-all; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm 11mm; }
+    body { background: #fff; font-size: 10pt; }
+    .wrap { padding: 0; max-width: none; }
+    .controls, .view, .screen-only, .mk { display: none !important; }
+    #list, #rank { display: block !important; }
+    td.cr { white-space: normal; }
+    td.yr { font-size: 7.5pt; }
+    .tblwrap { overflow: visible; }
+    td.w { min-width: 0; padding: 2px 4px; }
+    td.w .wk { font-size: 6.8pt; }
+    td.w .bare { font-size: 9.5pt; }
+    .chcards { grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+    .chcard { padding: 5px 7px; }
+    .chcard ul { font-size: 8.5pt; }
+    .rkcards { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .rkcard { padding: 6px 9px; }
+    .rkcard ul, .words, .chars, table.mini td { font-size: 9pt; }
+    body.hide .k, body.hide .bigk { color: var(--ans); background: none; }
+    h2 { break-after: avoid; margin-top: 14px; }
+    h2.newpage { break-before: page; }
+    h3 { break-after: avoid; }
+    table { font-size: 9.2pt; }
+    th, td { padding: 2.5px 6px; }
+    tr { break-inside: avoid; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .card { padding: 6px 9px; border-radius: 5px; }
+    .card ol { font-size: 9.2pt; }
+    .card .ctx { font-size: 10pt; margin-bottom: 3px; }
+    .card li { line-height: 1.55; }
+  }
+</style>
+</head>
+<body data-view="list">
+<div class="wrap">
+  <header>
+    <h1>共通テスト・センター試験　漢字問題まとめ（2019–2026）</h1>
+    <p>2019–2023年は動画「【入試対策】共通テスト・センター試験漢字問題まとめ【5年分】」の内容（21問）、2024–2026年は大学入試センター公表の問題・正解による本試・追試（30問）です。</p>
+    <p>朱色の漢字は赤シートで消えます。青字は本文の語と正解の選択肢が共有する漢字です。</p>
+    <p>「頻出ランク」では、正解・不正解を問わず同じ漢字1字が何回出たか、どの音（ケン・トウ・ショウなど）がよく問われたかを、回数の多い順に A・B・C で並べています。「クイズ」には本番形式（5問）と、不正解の語も含めた単語ドリル（10語）があります。</p>
+  </header>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="範囲">
+      <button data-range="all" class="on">すべて（51問）</button>
+      <button data-range="video">動画 2019–2023</button>
+      <button data-range="new">追加 2024–2026</button>
+    </div>
+    <div class="group" role="group" aria-label="表示">
+      <button data-view="list" class="on">一覧</button>
+      <button data-view="quiz">クイズ</button>
+      <button data-view="rank">頻出ランク</button>
+      <button data-view="review" id="btnReview">見直し</button>
+    </div>
+    <div class="group">
+      <button id="btnHide">漢字を隠す</button>
+      <button onclick="window.print()">印刷</button>
+    </div>
+    <span class="legend"><b class="w">✕</b> 間違えた　<b class="u">？</b> わからない</span>
+  </div>
+
+  <div id="quiz" class="view">
+    <h2>クイズ</h2>
+    <div class="rvtabs">
+      <button data-qm="exam" class="on">本番形式（5問1セット）</button>
+      <button data-qm="drill">単語ドリル（10語1セット・不正解の語も）</button>
+    </div>
+    <div id="examMode">
+      <div class="qsel"><label>出題 <select id="qset"></select></label></div>
+      <div class="qbox" id="qbox"></div>
+    </div>
+    <div id="drillMode" hidden>
+      <p class="note">選択肢・本文のカタカナ1語を漢字に直します。頭の中（または紙）で書いてから「答えを見る」を押し、自己採点してください。✕・？ を付けた語は「見直し」に入り、○ を付けるとチェックが外れます。</p>
+      <div class="qsel"><label>出題 <select id="dset"></select></label></div>
+      <div class="qbox" id="dbox"></div>
+    </div>
+  </div>
+
+  <div id="review" class="view">
+    <h2>見直し</h2>
+    <div class="rvtabs">
+      <button data-rv="w" class="on">✕ 間違えた</button>
+      <button data-rv="u">？ わからない</button>
+      <button id="rvquiz">チェックした問題で5問クイズ</button>
+      <button id="rvdrill">チェックした語で単語ドリル</button>
+    </div>
+    <p class="note">一覧やクイズで付けたチェックが、漢字1語（選択肢1つ）ずつここに集まります。チェックはこのブラウザに保存され、もう一度押すと外れます。「漢字を隠す」を押せば、漢字を伏せた状態で確認できます。</p>
+    <div id="rvlist"></div>
+  </div>
+
+  <div id="list" class="view">
+    <h2>早見表：全選択肢の漢字（★＝正解）</h2>
+    <p class="note">正解だけでなく不正解の選択肢も、すべての語を漢字つきで並べています。青字は本文の語と正解が共有する漢字です。年度欄のバッジは、その問で問われた音のランク（「頻出ランク」参照）です。</p>
+    <p class="note screen-only">「漢字を隠す」を押すと漢字が伏せられ、タップで1つずつ表示できます。各語の下の ✕／？ を押すと、その語が「見直し」に入ります。</p>
+    <div class="tblwrap"><table class="wtbl">
+      <thead><tr><th>年度</th><th>本文の語</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table></div>
+
+    <h2 class="newpage">全選択肢（文つき）：正解（★）以外の漢字も覚える</h2>
+    <div id="cards"></div>
+
+    <h2>動画からの訂正</h2>
+    <ul class="fixes note">
+      <li>2022「カジョウ」：選択肢「ジョウチョウな文章」は動画では「情調」と表示されていますが、正しくは<b>冗長</b>です。</li>
+      <li>2020「ソクシン」：選択肢「動向をホソクする」は動画では「補足」と表示されていますが、正しくは<b>捕捉</b>です。</li>
+      <li>2020「カタヨる（偏る）」：動画では「雑誌のヘンシュウ（編集）」に☆が付いていますが、「偏」を含む正解は<b>国語のヘンサチ（偏差値）</b>です。</li>
+      <li>2019「ヒンシュツ」：動画の「ヒンシツを管理ずつ」は「管理する」の誤字として扱っています。</li>
+      <li>2022・2023年は問1のうち、カタカナを漢字に直す小問(i)の3問だけを収録しています（動画のとおり）。</li>
+    </ul>
+    <p class="note">出典：2024–2026年は大学入試センター「過去3年分の試験問題」掲載の国語の問題冊子と正解表。2019–2023年はYouTube動画（youtu.be/EBT3UL0UhSo）。2021–2023年の追試は、公式の問題PDFが公開終了しているため含めていません。</p>
+  </div>
+
+  <div id="rank" class="view">
+    <h2 class="newpage">頻出ランク（よく出る順に覚える）</h2>
+    <div id="rankbody"></div>
+  </div>
+</div>
+
+<script>
+/* 記法： [カタカナ|漢字]  key = 本文と正解が共有する漢字  ans = 正解番号(1始まり) */
+const Q = [
+  // ===== 動画（2019–2023） =====
+  {src:"video", y:"2023", ex:"共通テスト", id:"", key:"冒", ctx:"作品の[ボウトウ|冒頭]", ans:1, ch:[
+    "流行性の[カンボウ|感冒]にかかる","経費が[ボウチョウ|膨張]する","過去を[ボウキャク|忘却]する","[ネボウ|寝坊]した"]},
+  {src:"video", y:"2023", ex:"共通テスト", id:"", key:"琴", ctx:"心の[キンセン|琴線]", ans:3, ch:[
+    "[ヒキン|卑近]な例","財政を[キンシュク|緊縮]する","[モッキン|木琴]を演奏する","食器を[フキン|布巾]で拭く"]},
+  {src:"video", y:"2023", ex:"共通テスト", id:"", key:"疎", ctx:"[ウトんじられる|疎んじられる]", ans:4, ch:[
+    "[ソシナ|粗品]の進呈","裁判所に[テイソ|提訴]する","語学の[ソヨウ|素養]がある","地域の[カソ|過疎]化"]},
+  {src:"video", y:"2022", ex:"共通テスト", id:"", key:"剰", ctx:"[カジョウ|過剰]な反応", ans:2, ch:[
+    "[ジョウチョウ|冗長]な文章","予算の[ヨジョウ|余剰]金","汚れを[ジョウカ|浄化]する","[ジョウキ|常軌]を逸する"]},
+  {src:"video", y:"2022", ex:"共通テスト", id:"", key:"傷", ctx:"心が[キズついた|傷ついた]", ans:3, ch:[
+    "入会を[カンショウ|勧奨]する","音楽を[カンショウ|鑑賞]する","[カンショウ|感傷]的な気分","[カンショウ|緩衝]材を詰める"]},
+  {src:"video", y:"2022", ex:"共通テスト", id:"", key:"遂", ctx:"進歩を[トげる|遂げる]", ans:4, ch:[
+    "過去から[ルイスイ|類推]する","[キッスイ|生粋]の江戸っ子","[マスイ|麻酔]をかける","計画を[カンスイ|完遂]する"]},
+  {src:"video", y:"2021", ex:"共通テスト", id:"", key:"俗", ctx:"[ミンゾク|民俗]的な心意", ans:3, ch:[
+    "楽団に[ショゾク|所属]する","[カイゾク|海賊]版の根絶","公序[リョウゾク|良俗]に反する","事業の[ケイゾク|継続]"]},
+  {src:"video", y:"2021", ex:"共通テスト", id:"", key:"援", ctx:"手法を[エンヨウ|援用]する", ans:2, ch:[
+    "鉄道の[エンセン|沿線]","[キュウエン|救援]活動","試合を[ジュンエン|順延]する","[エンジュク|円熟]した技"]},
+  {src:"video", y:"2021", ex:"共通テスト", id:"", key:"投", ctx:"自己を[トウエイ|投影]する", ans:1, ch:[
+    "意気[トウゴウ|投合]する","[トウチ|倒置]法を使う","電気[ケイトウ|系統]の故障","試合で[フントウ|奮闘]する"]},
+  {src:"video", y:"2021", ex:"共通テスト", id:"", key:"喚", ctx:"恐怖を[カンキ|喚起]する", ans:1, ch:[
+    "証人を[ショウカン|召喚]する","優勝旗を[ヘンカン|返還]する","勝利の[エイカン|栄冠]","意見の[コウカン|交換]"]},
+  {src:"video", y:"2021", ex:"共通テスト", id:"", key:"隔", ctx:"時間を[ヘダてる|隔てる]", ans:2, ch:[
+    "[チカク|地殻]が変動する","外との[カクゼツ|隔絶]","施設の[カクジュウ|拡充]","敵を[イカク|威嚇]する"]},
+  {src:"video", y:"2020", ex:"センター", id:"", key:"促", ctx:"過程を[ソクシン|促進]させる", ans:5, ch:[
+    "組織の[ケッソク|結束]","距離の[モクソク|目測]","動向を[ホソク|捕捉]する","自給[ジソク|自足]","返事を[サイソク|催促]する"]},
+  {src:"video", y:"2020", ex:"センター", id:"", key:"康", ctx:"[ケンコウ|健康]なダイナミズム", ans:5, ch:[
+    "[ギコウ|技巧]を凝らす","[コウオツ|甲乙]つけがたい","大臣を[コウテツ|更迭]する","賞の[コウホ|候補]","[ショウコウ|小康]状態"]},
+  {src:"video", y:"2020", ex:"センター", id:"", key:"権", ctx:"[ケンゲン|権限]が渡される", ans:1, ch:[
+    "途中で[キケン|棄権]する","[ケンコ|堅固]な意思","[ケンギ|嫌疑]を晴らす","結果の[ケンショウ|検証]","[セイリョクケン|勢力圏]を広げる"]},
+  {src:"video", y:"2020", ex:"センター", id:"", key:"偏", ctx:"能力が[カタヨる|偏る]", ans:2, ch:[
+    "[ヘンチョウ|変調]をきたす","国語の[ヘンサチ|偏差値]","図書の[ヘンキャク|返却]","国々を[ヘンレキ|遍歴]する","雑誌の[ヘンシュウ|編集]"]},
+  {src:"video", y:"2020", ex:"センター", id:"", key:"頑", ctx:"ある種の[ガンケン|頑健]さ", ans:1, ch:[
+    "[ガンキョウ|頑強]に主張する","勝利を[キガン|祈願]する","[ガンバン|岩盤]を掘る","[タイガン|対岸]まで泳ぐ","環境を[シュガン|主眼]に置く"]},
+  {src:"video", y:"2019", ex:"センター", id:"", key:"丹", ctx:"[タンネン|丹念]に検討する", ans:2, ch:[
+    "[タンレン|鍛錬]を積む","[タンセイ|丹精]込めて作る","[タンカ|担架]で運ぶ","計画の[ハタン|破綻]","[イッタン|一旦]休止する"]},
+  {src:"video", y:"2019", ex:"センター", id:"", key:"漠", ctx:"[バクゼン|漠然]とした挨拶", ans:3, ch:[
+    "[バクマツ|幕末]の歴史","[ジュバク|呪縛]から逃れる","[サバク|砂漠]の景色","[バクガ|麦芽]からできる飲み物","観客が[バクショウ|爆笑]する"]},
+  {src:"video", y:"2019", ex:"センター", id:"", key:"響", ctx:"奇妙に[ヒビく|響く]", ans:3, ch:[
+    "[ギャッキョウ|逆境]に耐える","他国との[キョウテイ|協定]","[エイキョウ|影響]を受ける","物資の[キョウキュウ|供給]","[ホドウキョウ|歩道橋]を渡る"]},
+  {src:"video", y:"2019", ex:"センター", id:"", key:"頻", ctx:"小説に[ヒンシュツ|頻出]する", ans:3, ch:[
+    "根拠が[ヒンジャク|貧弱]","[ライヒン|来賓]を迎える","[ヒンパン|頻繁]に訪れる","[カイヒン|海浜]公園で遊ぶ","[ヒンシツ|品質]を管理する"]},
+  {src:"video", y:"2019", ex:"センター", id:"", key:"倒", ctx:"[アットウ|圧倒]的な存在", ans:2, ch:[
+    "現実からの[トウヒ|逃避]","音楽に[ケイトウ|傾倒]する","[トウトツ|唐突]な発言","[シュウトウ|周到]に準備する","食事の[トウブン|糖分]を抑える"]},
+
+  // ===== 追加：2024–2026 本試・追試（大学入試センター公表） =====
+  {src:"new", y:"2026", ex:"本試", id:"ア", key:"肩", ctx:"大小の家々が[カタ|肩]を寄せ合う", ans:4, ch:[
+    "[ケンキャク|健脚]を誇る","徒手[クウケン|空拳]で海外に行く","[ケンジツ|堅実]な商売を始める","英語力で彼に[ヒケン|比肩]する者はいない"]},
+  {src:"new", y:"2026", ex:"本試", id:"イ", key:"透", ctx:"陽を[スかして|透かして]ざわめく葉", ans:4, ch:[
+    "美しい音楽に[トウスイ|陶酔]する","犯人の[トウボウ|逃亡]を防ぐ","[アイトウ|哀悼]の意を表する","民主主義が[シントウ|浸透]する"]},
+  {src:"new", y:"2026", ex:"本試", id:"ウ", key:"塗", ctx:"[トリョウ|塗料]のはげたガードレール", ans:1, ch:[
+    "薬を傷口に[トフ|塗布]する","胸のうちを[トロ|吐露]する","[ゼント|前途]有望な若者","南蛮[トライ|渡来]の品"]},
+  {src:"new", y:"2026", ex:"本試", id:"エ", key:"幹", ctx:"わたしという生の[コンカン|根幹]に関わる", ans:2, ch:[
+    "[カンデンチ|乾電池]を購入する","[キカン|基幹]産業に投資する","[カンヨウク|慣用句]を覚える","山を[カンツウ|貫通]するトンネル"]},
+  {src:"new", y:"2026", ex:"本試", id:"オ", key:"尺", ctx:"価値[シャクド|尺度]や概念的枠組", ans:2, ch:[
+    "無断で[シャクヨウ|借用]する","五万分の一の[シュクシャク|縮尺]","[シャクメイ|釈明]を求められる","方角を[ジシャク|磁石]で調べる"]},
+
+  {src:"new", y:"2026", ex:"追試", id:"ア", key:"匠", ctx:"スペインの[キョショウ|巨匠]V・エリセ", ans:3, ch:[
+    "企業に対し[ソショウ|訴訟]を起こす","凶悪犯罪の[オンショウ|温床]を一掃する","斬新な[イショウ|意匠]が凝らされた建築物","同じクラスの友達を[アイショウ|愛称]で呼ぶ"]},
+  {src:"new", y:"2026", ex:"追試", id:"イ", key:"駆", ctx:"登録された個体情報を[クシ|駆使]し", ans:4, ch:[
+    "お寺の[クヨウ|供養]塔をお参りする","[サイク|細工]が施された民芸品","秘技を[クデン|口伝]する","AI研究の[センク|先駆]者"]},
+  {src:"new", y:"2026", ex:"追試", id:"ウ", key:"征", ctx:"花畑に群れをなして[エンセイ|遠征]できる", ans:1, ch:[
+    "厳しい冬山を[セイフク|征服]する","新たな法律を[セイテイ|制定]する","夏休みに実家に[キセイ|帰省]する","緊急の支援を[ヨウセイ|要請]する"]},
+  {src:"new", y:"2026", ex:"追試", id:"エ", key:"狭", ctx:"[キョウギ|狭義]の生産に携わっている", ans:3, ch:[
+    "速さを[キソう|競う]","隙間に[ハサまる|挟まる]","[セマい|狭い]通路を通り抜ける","[ウヤウヤしく|恭しく]頭を下げる"]},
+  {src:"new", y:"2026", ex:"追試", id:"オ", key:"破", ctx:"自分自身に暴力を振るい、[ハメツ|破滅]を招く", ans:2, ch:[
+    "新しい[ボウハテイ|防波堤]を築く","歴史小説を[ドクハ|読破]する","[ハシュツジョ|派出所]で道を尋ねる","大会の[ハケン|覇権]をかけて争う"]},
+
+  {src:"new", y:"2025", ex:"本試", id:"ア", key:"貨", ctx:"伝統文化を表象する手作り[ザッカ|雑貨]", ans:3, ch:[
+    "米の[カカク|価格]が変動する","機械を[カドウ|稼働]させる","[ガイカ|外貨]を獲得する","他人に責任を[テンカ|転嫁]する"]},
+  {src:"new", y:"2025", ex:"本試", id:"イ", key:"策", ctx:"山へ登らないのか、[サンサク|散策]しないのか", ans:2, ch:[
+    "<ruby>葡萄<rt>ぶどう</rt></ruby>を[アッサク|圧搾]する","[サクボウ|策謀]をめぐらす","文章を[テンサク|添削]する","解決の道を[モサク|模索]する"]},
+  {src:"new", y:"2025", ex:"本試", id:"ウ", key:"呈", ctx:"〜との疑問を[テイした|呈した]", ans:2, ch:[
+    "[オンテイ|音程]を合わせる","記念品を[ゾウテイ|贈呈]する","[セケンテイ|世間体]が悪い","[ゼンテイ|前提]条件を確認する"]},
+  {src:"new", y:"2025", ex:"本試", id:"エ", key:"掃", ctx:"パフォーマンス的転回によって[イッソウ|一掃]された", ans:4, ch:[
+    "店内の[カイソウ|改装]工事を行う","[ソウゴン|荘厳]な建物","事件の[ソウサ|捜査]に協力する","床を[ソウジ|掃除]する"]},
+  {src:"new", y:"2025", ex:"本試", id:"オ", key:"忌", ctx:"観光者を最も[イまわしい|忌まわしい]存在とみなした", ans:1, ch:[
+    "古くからの[キンキ|禁忌]を犯す","[キキ|鬼気]迫る演技","[キグ|危惧]の念を抱く","大会を[キケン|棄権]する"]},
+
+  {src:"new", y:"2025", ex:"追試", id:"ア", key:"依", ctx:"相手の期待に[イキョ|依拠]しており", ans:4, ch:[
+    "[イイ|唯々]諾々として従う","[テンイ|天衣]無縫なふるまい","[イフウ|威風]堂々とした行進","旧態[イゼン|依然]の考え方"]},
+  {src:"new", y:"2025", ex:"追試", id:"イ", key:"偶", ctx:"出会いは[グウゼン|偶然]に委ねられる", ans:2, ch:[
+    "思わぬ困難に[ソウグウ|遭遇]する","[ドグウ|土偶]を展示する","イソップの[グウワ|寓話]を読む","大都会の[イチグウ|一隅]で暮らす"]},
+  {src:"new", y:"2025", ex:"追試", id:"ウ", key:"剣", ctx:"[シンケン|真剣]なヒトミ", ans:2, ch:[
+    "[ボウケン|冒険]小説を読む","[ケンドウ|剣道]の試合に出る","犯人を[ケンキョ|検挙]する","[ケンキョ|謙虚]な人柄"]},
+  {src:"new", y:"2025", ex:"追試", id:"エ", key:"滞", ctx:"複数の身体が[タイリュウ|滞留]できる空間", ans:3, ch:[
+    "密命を[オびる|帯びる]","大切な本を[カす|貸す]","工事が[トドコオる|滞る]","注意を[オコタる|怠る]"]},
+  {src:"new", y:"2025", ex:"追試", id:"オ", key:"殖", ctx:"[ゾウショク|増殖]し、拡散していく", ans:2, ch:[
+    "[フクショク|服飾]業界に興味をもつ","車海老を[ヨウショク|養殖]する","[シンショク|寝食]を忘れて勉強する","本棚を[ブッショク|物色]する"]},
+
+  {src:"new", y:"2024", ex:"本試", id:"ア", key:"掲", ctx:"ウェブサイトに[ケイサイ|掲載]されている", ans:2, ch:[
+    "名著に[ケイハツ|啓発]される","連絡事項を[ケイシュツ|掲出]する","方針転換の[ケイキ|契機]になる","一族の[ケイズ|系図]を作る"]},
+  {src:"new", y:"2024", ex:"本試", id:"イ", key:"躍", ctx:"プログラミング機能が[カツヤク|活躍]する", ans:3, ch:[
+    "神仏のご[リヤク|利益]にすがる","あの人は[ケンヤク|倹約]家だ","面目[ヤクジョ|躍如]の働きをする","重要な[ヤクショク|役職]に就く"]},
+  {src:"new", y:"2024", ex:"本試", id:"ウ", key:"催", ctx:"この[モヨオし物|催し物]は", ans:2, ch:[
+    "議案を[サイタク|採択]する","[サイミン|催眠]効果のある音楽","[カッサイ|喝采]を浴びた演技","多額の[フサイ|負債]を抱える"]},
+  {src:"new", y:"2024", ex:"本試", id:"エ", key:"弊", ctx:"一九世紀的な[アクヘイ|悪弊]にすぎない", ans:2, ch:[
+    "機会の[コウヘイ|公平]を保つ","心身が[ヒヘイ|疲弊]する","室内に[ユウヘイ|幽閉]される","[オウヘイ|横柄]な態度をとる"]},
+  {src:"new", y:"2024", ex:"本試", id:"オ", key:"紛", ctx:"[マギれ|紛れ]もなく宗教行事である", ans:3, ch:[
+    "不満が[フンシュツ|噴出]する","[フンベツ|分別]ある大人になる","議論が[フンキュウ|紛糾]する","決算を[フンショク|粉飾]する"]},
+
+  {src:"new", y:"2024", ex:"追試", id:"ア", key:"粋", ctx:"[ジュンスイ|純粋]の絵画じゃなくてね", ans:3, ch:[
+    "栄枯[セイスイ|盛衰]を描いた小説","過去の事例から[スイソク|推測]する","技術の[スイ|粋]を尽くす","[スイチョク|垂直]跳びの記録"]},
+  {src:"new", y:"2024", ex:"追試", id:"イ", key:"拘", ctx:"意味付けに思いのほか[コウソク|拘束]されていない", ans:3, ch:[
+    "審判の判定に[コウギ|抗議]する","出演の[コウショウ|交渉]をする","ささいなことに[コウデイ|拘泥]する","[コウミョウ|巧妙]な駆け引きをする"]},
+  {src:"new", y:"2024", ex:"追試", id:"ウ", key:"隆", ctx:"八〇年代に[リュウセイ|隆盛]を迎えたロゴ", ans:1, ch:[
+    "地面が[リュウキ|隆起]する","[ジリュウ|時流]に乗る","寺院を[コンリュウ|建立]する","健康に[リュウイ|留意]する"]},
+  {src:"new", y:"2024", ex:"追試", id:"エ", key:"唱", ctx:"ブーニューらが[テイショウ|提唱]する", ans:2, ch:[
+    "鉄道[ハッショウ|発祥]の地","[ガッショウ|合唱]団に入る","[ムショウ|無償]で引き受ける","[アンショウ|暗証]番号を設定する"]},
+  {src:"new", y:"2024", ex:"追試", id:"オ", key:"薄", ctx:"曇りや[ハクメイ|薄明]など", ans:4, ch:[
+    "あの人は[ハクシキ|博識]な人だ","勢いに[ハクシャ|拍車]をかける","[ハクシン|迫真]の演技に息を飲む","根拠が[ハクジャク|薄弱]だ"]},
+];
+
+const NUM = ["①","②","③","④","⑤"];
+const setName = q => `${q.y} ${q.ex}`;
+const label = q => q.src === "video" ? setName(q) : `${setName(q)}（${q.id}）`;
+const uid = q => `${q.y}${q.ex}${q.key}`;
+const emKey = (s, key) => key ? s.replace(key, `<em>${key}</em>`) : s;
+const render = (s, key) => s.replace(/\[([^|\]]+)\|([^\]]+)\]/g,
+  (m, kana, kanji) => `<span class="t"><span class="kana">${kana}</span><span class="k">${emKey(kanji, key)}</span>`
+    + (REP[kanji] ? `<span class="rep" title="同じ語が${REP[kanji]}問で出題">同じ語${REP[kanji]}回</span>` : "") + `</span>`);
+const kanjiOf = s => (s.match(/\|([^\]]+)\]/) || [])[1] || "";
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+
+/* ---------- 頻出集計（出た単式） ---------- */
+// 各問で問われた音（＝選択肢がそろって持つ音読み）。キョウギ（狭）・タイリュウ（滞）は、同じ音読みの漢字を訓読みの選択肢で問う形式。
+const ON = {
+  冒:"ボウ", 琴:"キン", 疎:"ソ", 剰:"ジョウ", 傷:"ショウ", 遂:"スイ", 俗:"ゾク", 援:"エン", 投:"トウ", 喚:"カン", 隔:"カク",
+  促:"ソク", 康:"コウ", 権:"ケン", 偏:"ヘン", 頑:"ガン", 丹:"タン", 漠:"バク", 響:"キョウ", 頻:"ヒン", 倒:"トウ",
+  肩:"ケン", 透:"トウ", 塗:"ト", 幹:"カン", 尺:"シャク", 匠:"ショウ", 駆:"ク", 征:"セイ", 狭:"キョウ", 破:"ハ",
+  貨:"カ", 策:"サク", 呈:"テイ", 掃:"ソウ", 忌:"キ", 依:"イ", 偶:"グウ", 剣:"ケン", 滞:"タイ", 殖:"ショク",
+  掲:"ケイ", 躍:"ヤク", 催:"サイ", 弊:"ヘイ", 紛:"フン", 粋:"スイ", 拘:"コウ", 隆:"リュウ", 唱:"ショウ", 薄:"ハク",
+};
+const T = [];   // 全ターゲット語（本文の語＋全選択肢）
+Q.forEach(q => {
+  const add = (s, role, i) => { for (const m of s.matchAll(/\[([^|\]]+)\|([^\]]+)\]/g)) T.push({ kana: m[1], kanji: m[2], q, role, i }); };
+  add(q.ctx, "本文", -1);
+  q.ch.forEach((c, i) => add(c, i === q.ans - 1 ? "正解" : "誤答", i));
+});
+const rankOf = n => n >= 3 ? "A" : n === 2 ? "B" : "C";
+const snd = q => ON[q.key] || q.key;
+const SND = {};  // 音 → その音を問うた問
+Q.forEach(q => (SND[snd(q)] = SND[snd(q)] || []).push(q));
+const sndRank = q => rankOf(SND[snd(q)].length);
+const badge = q => { const s = snd(q), n = SND[s].length;
+  return `<span class="rk ${rankOf(n)}" title="「${s}」の音は${n}回出題">${rankOf(n)} ${s}×${n}</span>`; };
+const REP = {};  // 同じ語（同じ漢字表記）が出た問の数（2以上のみ）
+{ const W = {}; T.forEach(t => (W[t.kanji] = W[t.kanji] || new Set()).add(t.q)); for (const w in W) if (W[w].size >= 2) REP[w] = W[w].size; }
+const CH = {};   // 漢字1字 → その字を含む語（本文・正解・誤答をすべて数える）
+T.forEach(t => { for (const c of new Set(t.kanji.match(/\p{Script=Han}/gu) || [])) (CH[c] = CH[c] || []).push(t); });
+const CHN = {};  // 漢字1字 → 出た問の数（重複回数）
+for (const c in CH) CHN[c] = new Set(CH[c].map(t => t.q)).size;
+const ROLE = { 本文: "r0", 正解: "r1", 誤答: "r2" };
+const roleTag = t => `<span class="role ${ROLE[t.role]}">${t.role}</span>`;
+const tunit = t => uid(t.q) + ":" + (t.i < 0 ? "c" : t.i);
+const tsent = t => t.i < 0 ? t.q.ctx : t.q.ch[t.i];
+
+/* ---------- チェック（✕＝間違えた／？＝わからない）：漢字1語＝選択肢1つ単位、ブラウザに保存 ---------- */
+const STORE = "kyotsu-kanji-marks-v1";
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) {} };
+const byUnit = {};   // 単位ID → {q, i}（i = -1 は本文の語）
+Q.forEach(q => { byUnit[uid(q) + ":c"] = { q, i: -1 }; q.ch.forEach((_, i) => { byUnit[uid(q) + ":" + i] = { q, i }; }); });
+for (const u in marks) if (!byUnit[u]) delete marks[u];
+const units = q => [uid(q) + ":c", ...q.ch.map((_, i) => uid(q) + ":" + i)];
+const mcls = u => marks[u] === "w" ? "mw" : marks[u] === "u" ? "mu" : "";
+const chips = u => `<span class="mk" data-u="${u}">`
+  + `<button class="w${marks[u] === "w" ? " on" : ""}" title="間違えた" aria-label="間違えた">✕</button>`
+  + `<button class="u${marks[u] === "u" ? " on" : ""}" title="わからない" aria-label="わからない">？</button></span>`;
+
+function updateCounts() {
+  const n = v => Object.values(marks).filter(x => x === v).length;
+  const w = n("w"), u = n("u");
+  $("btnReview").textContent = `見直し（${w + u}）`;
+  document.querySelector('[data-rv="w"]').textContent = `✕ 間違えた（${w}）`;
+  document.querySelector('[data-rv="u"]').textContent = `？ わからない（${u}）`;
+  const mo = document.querySelector('#dset option[value="marked"]');
+  if (mo) mo.textContent = `チェック（✕・？）した語（${WORDS.filter(DSRC.marked[1]).length}語）`;
+}
+
+/* ---------- 一覧 ---------- */
+let range = "all";
+const inRange = q => range === "all" || q.src === range;
+
+function draw() {
+  const qs = Q.filter(inRange);
+  const wcell = (str, q, u, cls) => {
+    const m = str.match(/\[([^|\]]+)\|([^\]]+)\]/);
+    return `<td class="w ${cls} ${mcls(u)}"><div class="wk">${cls === "cor" ? '<span class="star">★</span>' : ""}${m[1]}</div>`
+      + `<div class="bare"><span class="k">${emKey(m[2], q.key)}</span>${REP[m[2]] ? `<span class="rep">同じ語${REP[m[2]]}回</span>` : ""}</div>${chips(u)}</td>`;
+  };
+  let html = "", prev = "";
+  for (const q of qs) {
+    const grp = setName(q);
+    const sep = prev && grp !== prev ? ' class="sep"' : "";
+    prev = grp;
+    html += `<tr${sep}><td class="yr">${q.y} ${q.ex}${q.id ? "（" + q.id + "）" : ""}<br>${badge(q)}</td>`
+      + wcell(q.ctx, q, uid(q) + ":c", "ctxc")
+      + [0, 1, 2, 3, 4].map(i => i < q.ch.length ? wcell(q.ch[i], q, uid(q) + ":" + i, i === q.ans - 1 ? "cor" : "") : `<td class="w"></td>`).join("")
+      + `</tr>`;
+  }
+  $("tbl").innerHTML = html;
+
+  const groups = [];
+  for (const q of qs) {
+    const g = `${q.y}年 ${q.src === "video" ? q.ex + "（動画）" : q.ex + "験"}`;
+    let G = groups.find(x => x.name === g);
+    if (!G) groups.push(G = { name: g, items: [] });
+    G.items.push(q);
+  }
+  $("cards").innerHTML = groups.map(G =>
+    `<h3>${G.name}</h3><div class="cards">` + G.items.map(q => {
+      const c = uid(q) + ":c";
+      return `<div class="card"><div class="head"><span class="tag">${label(q)}</span>${badge(q)}</div>`
+        + `<div class="ctx ${mcls(c)}"><span class="txt">${render(q.ctx, q.key)}</span>${chips(c)}</div><ol>`
+        + q.ch.map((t, i) => {
+          const u = uid(q) + ":" + i;
+          return `<li class="${i === q.ans - 1 ? "cor" : ""} ${mcls(u)}"><span class="n">${NUM[i]}</span><span class="txt">${render(t, q.key)}</span>${chips(u)}</li>`;
+        }).join("")
+        + `</ol></div>`;
+    }).join("") + `</div>`).join("");
+}
+
+/* ---------- クリック：チェック／隠した漢字の表示 ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest(".mk button");
+  if (b) {
+    const u = b.parentElement.dataset.u, v = b.classList.contains("w") ? "w" : "u";
+    if (marks[u] === v) delete marks[u]; else marks[u] = v;
+    save();
+    document.querySelectorAll(`.mk[data-u="${u}"]`).forEach(m => {
+      m.querySelector(".w").classList.toggle("on", marks[u] === "w");
+      m.querySelector(".u").classList.toggle("on", marks[u] === "u");
+      m.parentElement.classList.toggle("mw", marks[u] === "w");
+      m.parentElement.classList.toggle("mu", marks[u] === "u");
+    });
+    updateCounts();
+    if (document.body.dataset.view === "review") drawReview();
+    return;
+  }
+  if (!document.body.classList.contains("hide")) return;
+  const el = e.target.closest(".k, .bigk");
+  if (el && !el.closest("#quiz")) el.classList.toggle("show");
+});
+$("btnHide").onclick = function () {
+  document.body.classList.toggle("hide");
+  this.classList.toggle("on");
+  this.textContent = document.body.classList.contains("hide") ? "漢字を表示" : "漢字を隠す";
+  document.querySelectorAll(".show").forEach(x => x.classList.remove("show"));
+};
+
+/* ---------- 表示切替 ---------- */
+function setView(v) {
+  document.body.dataset.view = v;
+  document.querySelectorAll("button[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  if (v === "review") drawReview();
+  if (v === "rank") drawRank();
+  if (v === "list") draw();
+  if (v === "quiz" && !cur.length) newRun();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("button[data-view]").forEach(b => b.onclick = () => setView(b.dataset.view));
+document.querySelectorAll("[data-range]").forEach(b => b.onclick = () => {
+  range = b.dataset.range;
+  document.querySelectorAll("[data-range]").forEach(x => x.classList.toggle("on", x === b));
+  draw();
+  if (document.body.dataset.view === "quiz" && qsel.value === "rand") newRun();
+});
+
+/* ---------- クイズ：5問1セット ---------- */
+const qsel = $("qset"), qbox = $("qbox");
+const sets = [...new Set(Q.map(setName))].sort((a, b) => b.slice(0, 4) - a.slice(0, 4));  // 新しい年度から（同年は本試→追試）
+qsel.innerHTML = `<option value="rand">ランダム5問（上で選んだ範囲から・重複なしで一巡）</option>`
+  + `<option value="marked">チェックした問題から5問</option>`
+  + `<option value="rankA">頻出Aランク（3回以上出た音）から5問</option>`
+  + `<option value="rankAB">頻出A・Bランク（2回以上出た音）から5問</option>`
+  + `<optgroup label="年度別（本番と同じ並び）">` + sets.map(s => `<option value="set:${s}">${s}</option>`).join("") + `</optgroup>`;
+qsel.onchange = () => newRun();
+
+let pool = [], poolPos = 0, poolKey = null, cur = [], ci = 0, score = 0, picks = [];
+function newRun(again) {
+  const v = qsel.value;
+  if (!again) {
+    if (v === "rand") {
+      if (poolKey !== range) { pool = []; poolPos = 0; poolKey = range; }
+      cur = [];
+      while (cur.length < 5) {
+        if (poolPos >= pool.length) {
+          pool = shuffle(Q.filter(inRange).filter(q => !cur.includes(q))); poolPos = 0;
+          if (!pool.length) break;
+        }
+        cur.push(pool[poolPos++]);
+      }
+    } else if (v === "marked") {
+      cur = shuffle(Q.filter(q => units(q).some(u => marks[u]))).slice(0, 5);
+    } else if (v === "rankA" || v === "rankAB") {
+      const ok = v === "rankA" ? ["A"] : ["A", "B"];
+      cur = shuffle(Q.filter(q => ok.includes(sndRank(q)))).slice(0, 5);
+    } else {
+      cur = Q.filter(q => setName(q) === v.slice(4));
+    }
+  }
+  ci = 0; score = 0; picks = [];
+  if (!cur.length) {
+    qbox.className = "qbox";
+    qbox.innerHTML = `<p>チェックした語がまだありません。一覧の「全選択肢」かクイズの解答後に ✕／？ を付けてください。</p>`;
+    return;
+  }
+  showQ();
+}
+
+function showQ() {
+  const q = cur[ci], c = uid(q) + ":c";
+  qbox.className = "qbox";
+  qbox.innerHTML = `<div class="note">${label(q)} ${badge(q)}　傍線部と同じ漢字を含むものを選べ</div>`
+    + `<div class="ctx ${mcls(c)}"><span class="txt">${render(q.ctx, q.key)}</span>${chips(c)}</div>`
+    + `<div class="choices">` + q.ch.map((t, i) => {
+      const u = uid(q) + ":" + i;
+      return `<div class="qrow ${mcls(u)}"><button class="choice" data-i="${i}">${NUM[i]} ${render(t, q.key)}</button>${chips(u)}</div>`;
+    }).join("") + `</div>`
+    + `<p class="note hint">覚えていなかった語の右にある ✕（間違えた）か ？（わからない）を押すと「見直し」に入ります。</p>`
+    + `<div class="qbar"><span id="qprog">${ci + 1} / ${cur.length}問目　正解 ${score}</span>`
+    + `<span><button class="skip">わからない（答えを見る）</button> <button id="next" disabled>${ci + 1 < cur.length ? "次へ" : "結果を見る"}</button></span></div>`;
+  const finish = i => {
+    if (qbox.classList.contains("done")) return;
+    const ok = i === q.ans - 1;
+    if (ok) score++;
+    picks.push(i);
+    const btns = qbox.querySelectorAll(".choice");
+    if (i >= 0) btns[i].classList.add(ok ? "right" : "wrong");
+    btns[q.ans - 1].classList.add("right");
+    qbox.classList.add("done");
+    $("qprog").textContent = `${ci + 1} / ${cur.length}問目　正解 ${score}`;
+    const nx = $("next");
+    nx.disabled = false; nx.focus();
+    nx.onclick = () => { ci++; ci < cur.length ? showQ() : showResult(); };
+  };
+  qbox.querySelectorAll(".choice").forEach(b => b.onclick = () => finish(+b.dataset.i));
+  qbox.querySelector(".skip").onclick = () => finish(-1);
+}
+
+function showResult() {
+  const setMode = qsel.value.startsWith("set:");
+  const lastSet = qsel.selectedIndex >= qsel.options.length - 1;
+  qbox.className = "qbox done";
+  qbox.innerHTML = `<p style="font-size:1.2rem;margin:0 0 8px">結果：${score} / ${cur.length}</p><ol class="result">`
+    + cur.map((q, n) => {
+      const p = picks[n], ok = p === q.ans - 1;
+      const why = ok ? "" : p < 0 ? "（わからない）" : `（選んだのは${NUM[p]} ${render(q.ch[p], q.key)}）`;
+      return `<li><span class="${ok ? "ok" : "ng"}">${ok ? "○" : "×"}</span> <span class="note">${label(q)}</span>　`
+        + `${render(q.ctx, q.key)} → ${NUM[q.ans - 1]} ${render(q.ch[q.ans - 1], q.key)} <span class="note">${why}</span></li>`;
+    }).join("")
+    + `</ol><div class="qbar"><button id="again">同じ問題をもう一度</button>`
+    + (setMode && lastSet ? "" : `<button id="nextset">${setMode ? "次の年度へ" : "次の5問"}</button>`) + `</div>`;
+  $("again").onclick = () => newRun(true);
+  if ($("nextset")) $("nextset").onclick = () => { if (setMode) qsel.selectedIndex++; newRun(); };
+}
+
+/* ---------- 見直し ---------- */
+let rvTab = "w";
+const qOrder = new Map(Q.map((q, i) => [q, i]));
+function drawReview() {
+  const list = Object.keys(marks).filter(u => marks[u] === rvTab).map(u => ({ u, ...byUnit[u] }))
+    .sort((a, b) => qOrder.get(a.q) - qOrder.get(b.q) || a.i - b.i);
+  $("rvlist").innerHTML = list.length ? list.map(({ u, q, i }) => {
+    const text = i < 0 ? q.ctx : q.ch[i];
+    const where = i < 0 ? "本文の語" : `選択肢${NUM[i]}${i === q.ans - 1 ? "★" : ""}`;
+    return `<div class="rv ${mcls(u)}"><span class="tag">${label(q)}<br>${where}</span><span class="txt">${render(text, q.key)}</span>${chips(u)}</div>`;
+  }).join("") : `<p class="note">まだありません。一覧の「全選択肢」やクイズの解答後に ${rvTab === "w" ? "✕" : "？"} を押すと、ここに追加されます。</p>`;
+  document.querySelectorAll("[data-rv]").forEach(b => b.classList.toggle("on", b.dataset.rv === rvTab));
+}
+document.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rvTab = b.dataset.rv; drawReview(); });
+$("rvquiz").onclick = () => { qsel.value = "marked"; setView("quiz"); setQm("exam"); newRun(); };
+$("rvdrill").onclick = () => { dsel.value = "marked"; setView("quiz"); setQm("drill"); newDrill(); };
+
+/* ---------- 単語ドリル：カタカナ1語 → 漢字（10語1セット・誤答の語も含む） ---------- */
+const dsel = $("dset"), dbox = $("dbox");
+const WORDS = [...new Map(T.map(t => [t.kanji, t])).values()];   // 同じ語は1つにまとめる（最初の出題）
+const occOf = w => T.filter(t => t.kanji === w.kanji);
+const maxCh = w => Math.max(0, ...(w.kanji.match(/\p{Script=Han}/gu) || []).map(c => CHN[c] || 0));
+const sndAB = Object.keys(SND).filter(s => SND[s].length >= 2);
+const DSRC = {
+  chrA:   ["3回以上出た漢字（Aランクの字）を含む語", w => maxCh(w) >= 3],
+  chrAB:  ["2回以上出た漢字（A・Bランクの字）を含む語", w => maxCh(w) >= 2],
+  sndAB:  ["よく問われた音（A・Bランク）の語", w => occOf(w).some(t => sndAB.includes(snd(t.q))) || sndAB.some(s => w.kana.includes(s))],
+  wrong:  ["不正解（誤答）の選択肢の語だけ", w => occOf(w).some(t => t.role === "誤答")],
+  all:    ["すべての語", w => true],
+  marked: ["チェック（✕・？）した語", w => occOf(w).some(t => marks[tunit(t)])],
+};
+dsel.innerHTML = Object.entries(DSRC).map(([k, [name, f]]) => `<option value="${k}">${name}（${WORDS.filter(f).length}語）</option>`).join("");
+dsel.onchange = () => newDrill();
+let dpool = [], dpos = 0, dkey = null, dcur = [], di = 0, grades = [];
+function newDrill(again) {
+  const v = dsel.value, f = DSRC[v][1];
+  if (!again) {
+    if (v === "marked") dcur = shuffle(WORDS.filter(f)).slice(0, 10);
+    else {
+      if (dkey !== v) { dpool = []; dpos = 0; dkey = v; }
+      dcur = [];
+      while (dcur.length < 10) {
+        if (dpos >= dpool.length) { dpool = shuffle(WORDS.filter(f).filter(w => !dcur.includes(w))); dpos = 0; if (!dpool.length) break; }
+        dcur.push(dpool[dpos++]);
+      }
+    }
+  }
+  di = 0; grades = [];
+  if (!dcur.length) { dbox.className = "qbox"; dbox.innerHTML = `<p>チェックした語がまだありません。</p>`; return; }
+  showD();
+}
+function showD() {
+  const w = dcur[di], occ = occOf(w);
+  const hot = [...new Set(w.kanji.match(/\p{Script=Han}/gu) || [])].filter(c => CHN[c] >= 2);
+  dbox.className = "qbox";
+  dbox.innerHTML = `<div class="note">${label(w.q)}・${w.i < 0 ? "本文の語" : "選択肢" + NUM[w.i]}　カタカナを漢字に直すと？</div>`
+    + `<div class="ctx"><span class="txt">${render(tsent(w), "")}</span></div>`
+    + `<div class="dinfo hint">出題：${occ.map(t => `${label(t.q)} ${roleTag(t)}`).join("　")}`
+    + (hot.length ? `<br>よく出る字：${hot.map(c => `<b>${c}</b> ${CHN[c]}回`).join("　")}` : "") + `</div>`
+    + `<div class="qbar"><span>${di + 1} / ${dcur.length}語</span><span><button class="reveal">答えを見る</button>`
+    + `<span class="grade"><button data-g="ok">○ 書けた</button> <button data-g="w">✕ 間違えた</button> <button data-g="u">？ わからなかった</button></span></span></div>`;
+  dbox.querySelector(".reveal").onclick = () => dbox.classList.add("done");
+  dbox.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+    const g = b.dataset.g;
+    if (g === "ok") occ.forEach(t => delete marks[tunit(t)]); else marks[tunit(w)] = g;
+    save(); updateCounts(); grades.push(g);
+    di++; di < dcur.length ? showD() : showDResult();
+  });
+}
+function showDResult() {
+  const n = g => grades.filter(x => x === g).length;
+  dbox.className = "qbox done";
+  dbox.innerHTML = `<p style="font-size:1.2rem;margin:0 0 8px">結果：○ ${n("ok")}　✕ ${n("w")}　？ ${n("u")}（${dcur.length}語）</p><ol class="result">`
+    + dcur.map((w, k) => `<li><span class="${grades[k] === "ok" ? "ok" : "ng"}">${grades[k] === "ok" ? "○" : grades[k] === "w" ? "✕" : "？"}</span> ${render(`[${w.kana}|${w.kanji}]`, "")} <span class="note">${occOf(w).map(t => label(t.q) + "・" + t.role).join("／")}</span></li>`).join("")
+    + `</ol><div class="qbar"><button id="dagain">同じ10語をもう一度</button>${dsel.value === "marked" ? "" : `<button id="dnext">次の10語</button>`}</div>`;
+  $("dagain").onclick = () => newDrill(true);
+  if ($("dnext")) $("dnext").onclick = () => newDrill();
+}
+let qm = "exam";
+function setQm(m) {
+  qm = m;
+  document.querySelectorAll("[data-qm]").forEach(b => b.classList.toggle("on", b.dataset.qm === m));
+  $("examMode").hidden = m !== "exam"; $("drillMode").hidden = m !== "drill";
+  if (m === "drill" && !dcur.length) newDrill();
+}
+document.querySelectorAll("[data-qm]").forEach(b => b.onclick = () => setQm(b.dataset.qm));
+
+/* ---------- 頻出ランク ---------- */
+function drawRank() {
+  const setsAll = [...new Set(Q.map(setName))];
+  const chip = (t, hl) => render(`[${t.kana}|${t.kanji}]`, hl || "");
+  const repWords = Object.keys(REP);
+  const nC = r => Object.keys(CHN).filter(c => rankOf(CHN[c]) === r).length;
+  let h = `<p class="note">集計範囲：${setsAll.join("・")}（計${setsAll.length}回・${Q.length}問・${T.length}語）。2019–2023年は動画に収録された分です（2021–2023年の追試は公式PDFの公開終了のため含めていません）。</p>`
+    + `<p class="note">本文の語・正解・<b>不正解（誤答）</b>の選択肢をすべて同じように数えました。同じ語がそのまま再び出たのは${repWords.length ? repWords.map(w => "「" + w + "」").join("") + "だけ" : "0語"}でしたが、`
+    + `<b>同じ漢字1字</b>や<b>同じ音</b>は何度も出ています。重複回数は、①漢字1字＝その字を含む語が出た問の数、②音＝その音が問われた問の数です。`
+    + `A＝3回以上、B＝2回、C＝1回。集計したのは${setsAll.length}回分だけなので回数は小さく、ランクは目安です。</p>`;
+
+  // ① 漢字1字の重複（本文・正解・誤答すべて）
+  const chars = Object.keys(CHN).filter(c => CHN[c] >= 2)
+    .sort((a, b) => CHN[b] - CHN[a] || qOrder.get(CH[a][0].q) - qOrder.get(CH[b][0].q));
+  h += `<h3>① 同じ漢字（1字）の重複ランク：正解・不正解を問わず数える</h3>`;
+  for (const r of ["A", "B"]) {
+    const cs = chars.filter(c => rankOf(CHN[c]) === r);
+    if (!cs.length) continue;
+    h += `<h3 class="rkh"><span class="rk ${r}">${r}ランク</span>${r === "A" ? "3回以上" : "2回"}出た漢字（${cs.length}字）</h3><div class="chcards">`
+      + cs.map(c => `<div class="chcard"><div class="top"><span class="chbig">${c}</span><span class="rk ${r}">${r}</span><span class="cnt">重複 ${CHN[c]}回</span></div><ul>`
+        + CH[c].map(t => { const u = tunit(t);
+          return `<li class="${mcls(u)}"><span class="txt">${chip(t, c)} ${roleTag(t)} <span class="note">${label(t.q)}</span></span>${chips(u)}</li>`; }).join("")
+        + `</ul></div>`).join("") + `</div>`;
+  }
+  h += `<p class="note"><span class="rk C">Cランク</span> 1回だけ出た漢字は${nC("C")}字です（一覧・単語ドリルで確認できます）。</p>`;
+
+  // ② よく問われた音
+  const groups = Object.entries(SND).map(([s, qs]) => ({ s, qs, n: qs.length, r: rankOf(qs.length) }))
+    .sort((a, b) => b.n - a.n || qOrder.get(a.qs[0]) - qOrder.get(b.qs[0]));
+  h += `<h3>② よく問われた音（同音の漢字グループ）</h3>`
+    + `<p class="note">共通テストの漢字問題は、同じ音の漢字を4〜5語並べて選ばせる形です。よく問われる音ほど、その音の漢字をまとめて覚えておくと効率的です。</p>`;
+  for (const r of ["A", "B"]) {
+    const gs = groups.filter(g => g.r === r);
+    if (!gs.length) continue;
+    h += `<h3 class="rkh"><span class="rk ${r}">${r}ランク</span>${r === "A" ? "3回以上" : "2回"}問われた音（${gs.length}音・${gs.reduce((s, g) => s + g.n, 0)}問）</h3><div class="rkcards">`;
+    for (const g of gs) {
+      const own = new Map(), other = new Map();
+      g.qs.forEach(q => T.filter(t => t.q === q).forEach(t => { if (!own.has(t.kanji)) own.set(t.kanji, t); }));
+      T.filter(t => !g.qs.includes(t.q) && t.kana.includes(g.s) && !own.has(t.kanji)).forEach(t => { if (!other.has(t.kanji)) other.set(t.kanji, t); });
+      h += `<div class="rkcard"><div class="top"><span class="rk ${r}">${r}</span><span class="snd">${g.s}</span><span class="cnt">重複 ${g.n}回</span></div>`
+        + `<ul>` + g.qs.map(q => `<li><span class="note">${label(q)}</span>　${render(q.ctx, q.key)} → ${NUM[q.ans - 1]} ${render(q.ch[q.ans - 1], q.key)}</li>`).join("") + `</ul>`
+        + `<div class="lbl">この音の問題に出た語（${own.size}語・不正解も含む）</div><div class="words">${[...own.values()].map(t => chip(t)).join("")}</div>`
+        + (other.size ? `<div class="lbl">別の問題に出た「${g.s}」を含む語（${other.size}語）</div><div class="words">${[...other.values()].map(t => chip(t)).join("")}</div>` : "")
+        + `</div>`;
+    }
+    h += `</div>`;
+  }
+  const cs = groups.filter(g => g.r === "C");
+  if (cs.length) {
+    h += `<h3 class="rkh"><span class="rk C">Cランク</span>1回問われた音（${cs.length}音）</h3><table class="mini"><tbody>`
+      + cs.map(g => { const q = g.qs[0];
+        return `<tr><td><b>${g.s}</b></td><td class="yr">${label(q)}</td><td>${render(q.ctx, q.key)} → ${NUM[q.ans - 1]} ${render(q.ch[q.ans - 1], q.key)}</td></tr>`; }).join("")
+      + `</tbody></table>`;
+  }
+
+  // ③ 同じ語の重複
+  h += `<h3>③ 同じ語がそのまま再び出たもの</h3>`;
+  h += repWords.length ? `<table class="mini"><tbody>` + repWords.map(w => {
+    const ts = T.filter(t => t.kanji === w);
+    return `<tr><td>${chip(ts[0])}</td><td class="cnt"><b>${REP[w]}回</b></td><td>${ts.map(t => `${label(t.q)} ${roleTag(t)}`).join("　")}</td></tr>`;
+  }).join("") + `</tbody></table>` : `<p class="note">ありません。</p>`;
+  $("rankbody").innerHTML = h;
+}
+
+draw();
+drawRank();
+updateCounts();
+</script>
+</body>
+</html>
