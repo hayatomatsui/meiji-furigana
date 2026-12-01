@@ -1,0 +1,17 @@
+{
+  "name": "共通テスト 漢字問題まとめ",
+  "short_name": "共テ漢字",
+  "description": "共通テスト・センター試験の漢字問題（2019–2026）の一覧・クイズ・頻出ランク・部首とつくり",
+  "lang": "ja",
+  "id": "./%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E6%BC%A2%E5%AD%97%E5%95%8F%E9%A1%8C%E3%81%BE%E3%81%A8%E3%82%81_2019-2026.html",
+  "start_url": "./%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E6%BC%A2%E5%AD%97%E5%95%8F%E9%A1%8C%E3%81%BE%E3%81%A8%E3%82%81_2019-2026.html",
+  "scope": "./%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E6%BC%A2%E5%AD%97%E5%95%8F%E9%A1%8C%E3%81%BE%E3%81%A8%E3%82%81_2019-2026.html",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#fbf8f3",
+  "icons": [
+    { "src": "kyotsu-kanji-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "kyotsu-kanji-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "kyotsu-kanji-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
