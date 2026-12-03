@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>共通テスト本試R8 第7問 Mind-Wandering 単語・熟語</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef0f4; color: #111; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; background: #fff; padding: 18px 22px 40px; min-height: 100vh; }
+i { font-family: "Times New Roman", Times, serif; font-size: 15.5px; color: #555; }
+.hd { border-bottom: 3px solid #1a1a2e; padding-bottom: 4px; margin-bottom: 8px; }
+.sub { font-size: 12px; color: #333; }
+h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
+h1 .en { font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: bold; font-size: 25px; margin-right: 10px; }
+.note { font-size: 13px; margin: 0 0 6px; }
+.bar { position: sticky; top: 0; z-index: 5; background: #1a1a2e; color: #fff; margin: 8px -22px 10px; padding: 8px 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.bar .prog { font-weight: 700; margin-right: auto; }
+.bar .meter { display: inline-block; width: 110px; height: 7px; background: #4a4a63; border-radius: 4px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+.bar .meter span { display: block; height: 100%; width: 0; background: #ffd34d; transition: width .2s; }
+.bar button, .bar a { font: inherit; font-size: 12.5px; color: #1a1a2e; background: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+.bar button[aria-pressed="true"] { background: #ffd34d; font-weight: 700; }
+.hint { display: none; font-size: 12.5px; color: #8a5a00; background: #fff6d9; border-radius: 6px; padding: 5px 10px; margin: -4px 0 8px; }
+body.quiz .hint { display: block; }
+h2 { font-size: 18px; font-weight: 800; margin: 18px 0 4px; display: flex; align-items: center; gap: 9px; }
+h2 .n { background: #1a1a2e; color: #fff; border-radius: 4px; padding: 0 10px; font-size: 15px; }
+h3 { font-size: 15.5px; font-weight: 800; margin: 14px 0 3px; border-left: 5px solid #1a1a2e; padding-left: 8px; }
+h3 small { font-size: 12px; font-weight: 400; color: #444; margin-left: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11.5px; color: #444; text-align: left; font-weight: 700; padding: 0 6px 2px; border-bottom: 1.5px solid #111; }
+td { padding: 4px 6px; border-bottom: 1px solid #d9d9de; vertical-align: baseline; }
+tbody tr:nth-child(even) td { background: #f3f4f7; }
+td.ck { width: 34px; padding: 2px 4px; vertical-align: middle; }
+.cb { width: 24px; height: 24px; border: 2px solid #9a9aa8; border-radius: 5px; background: #fff; cursor: pointer; padding: 0; display: block; }
+tr.done .cb, .gi.done .cb { background: #1a1a2e; border-color: #1a1a2e; }
+tr.done .cb::after, .gi.done .cb::after { content: "✓"; color: #ffd34d; font-weight: 800; font-size: 16px; line-height: 20px; display: block; text-align: center; }
+tr.done td.w, tr.done td.m, tr.done td.x { opacity: .45; }
+td.w { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 17px; white-space: nowrap; }
+td.w i { font-size: 17px; color: #111; }
+td.x { font-size: 13px; }
+.colA td.w, .colB td.w { width: 200px; } .colA td.m { width: 220px; } .colB td.m { width: 200px; }
+.colP td.w { width: 245px; } .colP td.m { width: 250px; }
+.colW td.w { width: 160px; } .colW td.m { width: 110px; }
+.no { font-family: "Hiragino Sans", sans-serif; font-weight: 400; font-size: 11px; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; border-top: 1.5px solid #111; }
+.gi { padding: 4px 2px; border-bottom: 1px solid #e2e2e6; font-size: 13px; }
+b.e { font-family: "Times New Roman", Times, serif; font-size: 16px; }
+b.e i { color: #111; font-size: 16px; }
+.warn { border: 2px solid #1a1a2e; border-radius: 6px; padding: 4px 10px 8px; margin-top: 18px; }
+.warn h3 { border: none; padding-left: 0; }
+.foot { font-size: 12px; color: #555; margin-top: 18px; border-top: 1px solid #ccc; padding-top: 8px; }
+/* 意味を隠すモード */
+body.quiz .ans { color: transparent !important; background: #dfe2ea; border-radius: 4px; cursor: pointer; user-select: none; }
+body.quiz .ans * { color: transparent !important; }
+body.quiz .show .ans, body.quiz .ans.show { color: #111 !important; background: #fff1b8; }
+body.quiz .show .ans *, body.quiz .ans.show * { color: inherit !important; }
+/* スマホ */
+@media (max-width: 700px) {
+  .wrap { padding: 12px 12px 40px; }
+  .bar { margin: 8px -12px 10px; padding: 8px 12px; }
+  h1 { font-size: 18px; } h1 .en { font-size: 20px; display: block; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 34px 1fr; column-gap: 6px; padding: 6px 2px; border-bottom: 1px solid #d9d9de; }
+  tbody tr:nth-child(even) { background: #f3f4f7; }
+  tbody tr:nth-child(even) td { background: transparent; }
+  td { display: block; border: none; padding: 1px 0; width: auto !important; }
+  td.ck { grid-row: span 3; }
+  td.w { white-space: normal; }
+  td.m { font-size: 14px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd">
+  <div class="sub">令和8年度 大学入学共通テスト 本試験 英語リーディング 第7問</div>
+  <h1><span class="en">Mind-Wandering: Lost in Thought</span>単語・熟語</h1>
+</div>
+<p class="note"><b>シス単</b>＝システム英単語 5訂版の見出し語（No.1〜2027）。このページは<b>シス単に載っていない語</b>と、<b>覚える必要の度合い</b>をまとめたもの。覚えたら □ をタップしてチェック（この端末に保存されます）。</p>
+
+<div class="bar">
+  <span class="prog">覚えた <span id="cnt">0</span> / <span id="tot">0</span><span class="meter"><span id="met"></span></span></span>
+  <button id="quiz" aria-pressed="false">意味を隠す</button>
+  <button id="reset">チェックを外す</button>
+  <a href="%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E6%9C%AC%E8%A9%A6R8_%E7%AC%AC7%E5%95%8F_%E5%8D%98%E8%AA%9E%E7%86%9F%E8%AA%9E%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88.pdf" target="_blank" rel="noopener">印刷用PDF</a>
+</div>
+<p class="hint">意味の部分をタップすると答えが見えます。もう一度タップで隠れます。</p>
+
+<h2><span class="n">1</span>シス単に出ていない単語</h2>
+<h3>A　覚えるべき語<small>入試によく出るのにシス単の見出し語にない</small></h3>
+<table class="colA"><thead><tr><th></th><th>単語</th><th>本文での意味</th><th>本文での形・メモ</th></tr></thead><tbody>
+<tr data-k="A-daydream"><td class="ck"><button class="cb" data-k="A-daydream" aria-label="覚えた"></button></td><td class="w">daydream</td><td class="m ans">ぼんやり空想する；白昼夢</td><td class="x"><i>are they just daydreaming?</i>　本文のキーワード＝mind-wandering</td></tr>
+<tr data-k="A-likewise"><td class="ck"><button class="cb" data-k="A-likewise" aria-label="覚えた"></button></td><td class="w">likewise</td><td class="m ans">同様に</td><td class="x"><i>Likewise, teachers may wonder ...</i>（前と同じことが言える合図）</td></tr>
+<tr data-k="A-multiple"><td class="ck"><button class="cb" data-k="A-multiple" aria-label="覚えた"></button></td><td class="w">multiple</td><td class="m ans">複数の、多数の</td><td class="x"><i>multiple areas</i>（問4①）</td></tr>
+<tr data-k="A-unique"><td class="ck"><button class="cb" data-k="A-unique" aria-label="覚えた"></button></td><td class="w">unique</td><td class="m ans">独特な、特有の</td><td class="x"><i>unique benefits</i></td></tr>
+<tr data-k="A-mood"><td class="ck"><button class="cb" data-k="A-mood" aria-label="覚えた"></button></td><td class="w">mood</td><td class="m ans">気分</td><td class="x"><i>negatively influence our mood</i>　※「雰囲気」ではない</td></tr>
+<tr data-k="A-condition"><td class="ck"><button class="cb" data-k="A-condition" aria-label="覚えた"></button></td><td class="w">condition</td><td class="m ans">状態；（病気の）症状</td><td class="x"><i>mental conditions such as depression</i>（精神疾患）</td></tr>
+<tr data-k="A-apparent"><td class="ck"><button class="cb" data-k="A-apparent" aria-label="覚えた"></button></td><td class="w">apparent</td><td class="m ans">明らかな</td><td class="x"><i>become apparent</i>（明らかになる）</td></tr>
+<tr data-k="A-critical"><td class="ck"><button class="cb" data-k="A-critical" aria-label="覚えた"></button></td><td class="w">critical</td><td class="m ans">極めて重要な</td><td class="x"><i>This interval ... is critical</i>　※「批判的な」も</td></tr>
+<tr data-k="A-state"><td class="ck"><button class="cb" data-k="A-state" aria-label="覚えた"></button></td><td class="w">state</td><td class="m ans">状態</td><td class="x"><i>a passive state</i>　※動詞「～を述べる」、名詞「州、国家」も</td></tr>
+<tr data-k="A-conduct"><td class="ck"><button class="cb" data-k="A-conduct" aria-label="覚えた"></button></td><td class="w">conduct</td><td class="m ans">（調査など）を行う</td><td class="x"><i>research conducted in 2001</i></td></tr>
+<tr data-k="A-nature"><td class="ck"><button class="cb" data-k="A-nature" aria-label="覚えた"></button></td><td class="w">nature</td><td class="m ans">① 自然　② 性質</td><td class="x">① <i>relax in nature</i>　② <i>its seemingly random nature</i>（多義語）</td></tr>
+<tr data-k="A-sort"><td class="ck"><button class="cb" data-k="A-sort" aria-label="覚えた"></button></td><td class="w">sort</td><td class="m ans">種類；～を分類する</td><td class="x"><i>some sort of exercise</i>／<i>sorting through pieces of information</i></td></tr>
+<tr data-k="A-local"><td class="ck"><button class="cb" data-k="A-local" aria-label="覚えた"></button></td><td class="w">local</td><td class="m ans">地元の、その地域の</td><td class="x"><i>my local hot springs</i>　※「田舎の」ではない</td></tr>
+<tr data-k="A-post"><td class="ck"><button class="cb" data-k="A-post" aria-label="覚えた"></button></td><td class="w">post</td><td class="m ans">～を投稿する</td><td class="x"><i>post new recipes</i>　※名詞「郵便；地位」も</td></tr>
+<tr data-k="A-account"><td class="ck"><button class="cb" data-k="A-account" aria-label="覚えた"></button></td><td class="w">account</td><td class="m ans">（SNSの）アカウント；口座</td><td class="x"><i>my account</i>　※ account for ～（～を説明する）も重要</td></tr>
+<tr data-k="A-waste"><td class="ck"><button class="cb" data-k="A-waste" aria-label="覚えた"></button></td><td class="w">waste</td><td class="m ans">無駄、浪費</td><td class="x"><i>a waste of time</i>（時間の無駄）</td></tr>
+<tr data-k="A-ongoing"><td class="ck"><button class="cb" data-k="A-ongoing" aria-label="覚えた"></button></td><td class="w">ongoing</td><td class="m ans">進行中の、目の前の</td><td class="x"><i>the ongoing activity</i>（問1③）＝本文 <i>the current task</i></td></tr>
+<tr data-k="A-present"><td class="ck"><button class="cb" data-k="A-present" aria-label="覚えた"></button></td><td class="w">present</td><td class="m ans">現在の；出席している</td><td class="x"><i>the present task</i>（問1④）</td></tr>
+<tr data-k="A-decrease"><td class="ck"><button class="cb" data-k="A-decrease" aria-label="覚えた"></button></td><td class="w">decrease</td><td class="m ans">減る；～を減らす</td><td class="x"><i>decreases errors at work</i>（問2②）⇔ increase（No.3）</td></tr>
+<tr data-k="A-error"><td class="ck"><button class="cb" data-k="A-error" aria-label="覚えた"></button></td><td class="w">error</td><td class="m ans">誤り、ミス</td><td class="x"><i>errors at work</i>＝本文 <i>work-related mistakes</i></td></tr>
+<tr data-k="A-novel"><td class="ck"><button class="cb" data-k="A-novel" aria-label="覚えた"></button></td><td class="w">novel</td><td class="m ans">斬新な、目新しい</td><td class="x"><i>gives us novel ideas</i>（問2④）※名詞「小説」とは別</td></tr>
+<tr data-k="A-organize"><td class="ck"><button class="cb" data-k="A-organize" aria-label="覚えた"></button></td><td class="w">organize</td><td class="m ans">～を整理する</td><td class="x"><i>Our brains organize information</i>（問3②）</td></tr>
+<tr data-k="A-activate-inactive"><td class="ck"><button class="cb" data-k="A-activate-inactive" aria-label="覚えた"></button></td><td class="w">activate / inactive</td><td class="m ans">～を活性化する／不活発な</td><td class="x"><i>only activated</i>（問4②）／<i>inactive</i>（問4③）</td></tr>
+</tbody></table>
+
+<h3>B　シス単の語の「仲間」<small>元の語を知っていれば意味が推測できる</small></h3>
+<table class="colB"><thead><tr><th></th><th>本文の語</th><th>意味</th><th>元になるシス単の語</th></tr></thead><tbody>
+<tr data-k="B-consciousness"><td class="ck"><button class="cb" data-k="B-consciousness" aria-label="覚えた"></button></td><td class="w">consciousness</td><td class="m ans">意識</td><td class="x"><i>conscious</i>（意識している）No.287</td></tr>
+<tr data-k="B-unconsciously"><td class="ck"><button class="cb" data-k="B-unconsciously" aria-label="覚えた"></button></td><td class="w">unconsciously</td><td class="m ans">無意識に</td><td class="x"><i>conscious</i>（意識している）No.287 ＋ un-（否定）</td></tr>
+<tr data-k="B-depression"><td class="ck"><button class="cb" data-k="B-depression" aria-label="覚えた"></button></td><td class="w">depression</td><td class="m ans">うつ病；不況</td><td class="x"><i>depress</i>（～を憂鬱にさせる）No.630</td></tr>
+<tr data-k="B-harmful"><td class="ck"><button class="cb" data-k="B-harmful" aria-label="覚えた"></button></td><td class="w">harmful</td><td class="m ans">有害な</td><td class="x"><i>harm</i>（害）No.246</td></tr>
+<tr data-k="B-unrelated"><td class="ck"><button class="cb" data-k="B-unrelated" aria-label="覚えた"></button></td><td class="w">unrelated</td><td class="m ans">無関係な</td><td class="x"><i>relate</i>（関係がある）No.46 ＋ un-</td></tr>
+<tr data-k="B-researcher"><td class="ck"><button class="cb" data-k="B-researcher" aria-label="覚えた"></button></td><td class="w">researcher</td><td class="m ans">研究者</td><td class="x"><i>research</i>（研究）No.411</td></tr>
+<tr data-k="B-solution"><td class="ck"><button class="cb" data-k="B-solution" aria-label="覚えた"></button></td><td class="w">solution</td><td class="m ans">解決策</td><td class="x"><i>solve</i>（～を解決する）No.343</td></tr>
+<tr data-k="B-participant"><td class="ck"><button class="cb" data-k="B-participant" aria-label="覚えた"></button></td><td class="w">participant</td><td class="m ans">参加者</td><td class="x"><i>participate</i>（参加する）No.166</td></tr>
+<tr data-k="B-suggestion"><td class="ck"><button class="cb" data-k="B-suggestion" aria-label="覚えた"></button></td><td class="w">suggestion</td><td class="m ans">提案</td><td class="x"><i>suggest</i>（～と提案する）No.16</td></tr>
+<tr data-k="B-undemanding"><td class="ck"><button class="cb" data-k="B-undemanding" aria-label="覚えた"></button></td><td class="w">undemanding</td><td class="m ans">手間のかからない、楽な</td><td class="x"><i>demand</i>（～を要求する）No.24 ＋ un-</td></tr>
+<tr data-k="B-occurrence"><td class="ck"><button class="cb" data-k="B-occurrence" aria-label="覚えた"></button></td><td class="w">occurrence</td><td class="m ans">発生</td><td class="x"><i>occur</i>（起こる）No.862</td></tr>
+<tr data-k="B-discussion"><td class="ck"><button class="cb" data-k="B-discussion" aria-label="覚えた"></button></td><td class="w">discussion</td><td class="m ans">話し合い、議論</td><td class="x"><i>discuss</i>（～を議論する）No.345</td></tr>
+<tr data-k="B-influencer"><td class="ck"><button class="cb" data-k="B-influencer" aria-label="覚えた"></button></td><td class="w">influencer</td><td class="m ans">インフルエンサー</td><td class="x"><i>influence</i>（影響）No.182</td></tr>
+<tr data-k="B-follower"><td class="ck"><button class="cb" data-k="B-follower" aria-label="覚えた"></button></td><td class="w">follower</td><td class="m ans">フォロワー</td><td class="x"><i>follow</i>（～に従う）No.1</td></tr>
+</tbody></table>
+
+<h3>C　覚えなくてよい語<small>専門用語・この文章だけの語。読むときに意味がわかれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">Rodin</b> <span class="j ans">ロダン（フランスの彫刻家）</span></div>
+<div class="gi"><b class="e"><i>The Thinker</i></b> <span class="j ans">『考える人』（ロダンの彫刻）</span></div>
+<div class="gi"><b class="e">mind-wandering</b> <span class="j ans">心がさまようこと</span></div>
+<div class="gi"><b class="e">incubation</b> <span class="j ans">孵化（ふか）</span></div>
+<div class="gi"><b class="e">neuroimaging</b> <span class="j ans">脳の画像研究</span></div>
+<div class="gi"><b class="e">Default Mode Network</b> <span class="j ans">脳の回路名</span></div>
+<div class="gi"><b class="e">the Netherlands</b> <span class="j ans">オランダ</span></div>
+<div class="gi"><b class="e">Norway</b> <span class="j ans">ノルウェー</span></div>
+<div class="gi"><b class="e">low- / high-effort</b> <span class="j ans">労力の少ない／大きい</span></div>
+<div class="gi"><b class="e">half-sleep</b> <span class="j ans">半分眠った状態の</span></div>
+<div class="gi"><b class="e">countryside</b> <span class="j ans">田舎、田園地帯</span></div>
+<div class="gi"><b class="e">riverbank</b> <span class="j ans">川岸、土手</span></div>
+<div class="gi"><b class="e">hot springs</b> <span class="j ans">温泉</span></div>
+<div class="gi"><b class="e">schoolwork</b> <span class="j ans">学校の勉強</span></div>
+<div class="gi"><b class="e">traffic accident</b> <span class="j ans">交通事故</span></div>
+</div>
+
+<h2><span class="n">2</span>熟語</h2>
+<h3>①　入試標準の熟語<small>覚えるべき</small></h3>
+<table class="colP"><thead><tr><th></th><th>熟語</th><th>意味</th><th>本文での形</th></tr></thead><tbody>
+<tr data-k="P-be-absorbed-in"><td class="ck"><button class="cb" data-k="P-be-absorbed-in" aria-label="覚えた"></button></td><td class="w">be absorbed in ～</td><td class="m ans">～に没頭している</td><td class="x"><i>a man absorbed in thought</i></td></tr>
+<tr data-k="P-it-is-natural-for-a-to-do"><td class="ck"><button class="cb" data-k="P-it-is-natural-for-a-to-do" aria-label="覚えた"></button></td><td class="w">It is natural for A to <i>do</i></td><td class="m ans">Aが～するのは自然なことだ</td><td class="x"><i>It is natural for the mind to switch ...</i></td></tr>
+<tr data-k="P-be-supposed-to-do"><td class="ck"><button class="cb" data-k="P-be-supposed-to-do" aria-label="覚えた"></button></td><td class="w">be supposed to <i>do</i></td><td class="m ans">～することになっている</td><td class="x"><i>we are supposed to be concentrating</i></td></tr>
+<tr data-k="P-pay-attention-to"><td class="ck"><button class="cb" data-k="P-pay-attention-to" aria-label="覚えた"></button></td><td class="w">pay attention to ～</td><td class="m ans">～に注意を払う</td><td class="x"><i>paying attention to the task</i></td></tr>
+<tr data-k="P-at-hand"><td class="ck"><button class="cb" data-k="P-at-hand" aria-label="覚えた"></button></td><td class="w">～ at hand</td><td class="m ans">手元の～、目の前の～</td><td class="x"><i>the task at hand</i></td></tr>
+<tr data-k="P-engage-in"><td class="ck"><button class="cb" data-k="P-engage-in" aria-label="覚えた"></button></td><td class="w">engage in ～</td><td class="m ans">～をする、～に従事する</td><td class="x"><i>we engage in daydreaming</i></td></tr>
+<tr data-k="P-be-known-as"><td class="ck"><button class="cb" data-k="P-be-known-as" aria-label="覚えた"></button></td><td class="w">be known as ～</td><td class="m ans">～として知られている</td><td class="x"><i>also known as “mind-wandering”</i></td></tr>
+<tr data-k="P-come-up-with"><td class="ck"><button class="cb" data-k="P-come-up-with" aria-label="覚えた"></button></td><td class="w">come up with ～</td><td class="m ans">～を思いつく</td><td class="x"><i>come up with ideas</i>／<i>a fresh solution</i></td></tr>
+<tr data-k="P-in-short"><td class="ck"><button class="cb" data-k="P-in-short" aria-label="覚えた"></button></td><td class="w">in short</td><td class="m ans">要するに</td><td class="x"><i>In short, mind-wandering is ...</i></td></tr>
+<tr data-k="P-over-time"><td class="ck"><button class="cb" data-k="P-over-time" aria-label="覚えた"></button></td><td class="w">over time</td><td class="m ans">時がたつにつれて</td><td class="x"><i>has grown over time</i></td></tr>
+<tr data-k="P-not-merely-a-but-b"><td class="ck"><button class="cb" data-k="P-not-merely-a-but-b" aria-label="覚えた"></button></td><td class="w">not merely A but B</td><td class="m ans">単にAではなくBだ</td><td class="x"><i>not merely a waste of time but actually quite harmful</i></td></tr>
+<tr data-k="P-lead-to"><td class="ck"><button class="cb" data-k="P-lead-to" aria-label="覚えた"></button></td><td class="w">lead to ～</td><td class="m ans">～につながる、～を引き起こす</td><td class="x"><i>leading to work-related mistakes</i></td></tr>
+<tr data-k="P-associate-a-with-b"><td class="ck"><button class="cb" data-k="P-associate-a-with-b" aria-label="覚えた"></button></td><td class="w">associate A with B</td><td class="m ans">AをBと関連づける</td><td class="x"><i>associating them with the problem</i></td></tr>
+<tr data-k="P-enable-a-to-do"><td class="ck"><button class="cb" data-k="P-enable-a-to-do" aria-label="覚えた"></button></td><td class="w">enable A to <i>do</i></td><td class="m ans">Aが～するのを可能にする</td><td class="x"><i>This enables us to come up with ...</i></td></tr>
+<tr data-k="P-go-on"><td class="ck"><button class="cb" data-k="P-go-on" aria-label="覚えた"></button></td><td class="w">go on</td><td class="m ans">起こる</td><td class="x"><i>What is really going on in the brain?</i></td></tr>
+<tr data-k="P-be-thought-to-be"><td class="ck"><button class="cb" data-k="P-be-thought-to-be" aria-label="覚えた"></button></td><td class="w">be thought to be ～</td><td class="m ans">～だと考えられている</td><td class="x"><i>the brain was thought to be in a passive state</i></td></tr>
+<tr data-k="P-be-found-to-be"><td class="ck"><button class="cb" data-k="P-be-found-to-be" aria-label="覚えた"></button></td><td class="w">be found to be ～</td><td class="m ans">～だとわかる</td><td class="x"><i>were found to be active</i>（found は find の過去分詞）</td></tr>
+<tr data-k="P-as-a-whole"><td class="ck"><button class="cb" data-k="P-as-a-whole" aria-label="覚えた"></button></td><td class="w">as a whole</td><td class="m ans">全体として</td><td class="x"><i>These regions, as a whole, ...</i></td></tr>
+<tr data-k="P-according-to"><td class="ck"><button class="cb" data-k="P-according-to" aria-label="覚えた"></button></td><td class="w">according to ～</td><td class="m ans">～によれば</td><td class="x"><i>according to a study</i></td></tr>
+<tr data-k="P-based-in"><td class="ck"><button class="cb" data-k="P-based-in" aria-label="覚えた"></button></td><td class="w">based in ～</td><td class="m ans">～を拠点とする</td><td class="x"><i>researchers based in Norway</i>　cf. based on ～</td></tr>
+<tr data-k="P-compared-to"><td class="ck"><button class="cb" data-k="P-compared-to" aria-label="覚えた"></button></td><td class="w">compared to ～</td><td class="m ans">～と比べて</td><td class="x"><i>compared to a high-effort task</i></td></tr>
+<tr data-k="P-make-use-of"><td class="ck"><button class="cb" data-k="P-make-use-of" aria-label="覚えた"></button></td><td class="w">make use of ～</td><td class="m ans">～を利用する</td><td class="x"><i>make use of new discoveries</i></td></tr>
+<tr data-k="P-make-time-for"><td class="ck"><button class="cb" data-k="P-make-time-for" aria-label="覚えた"></button></td><td class="w">make time for ～</td><td class="m ans">～のための時間を作る</td><td class="x"><i>make time for simple activities</i></td></tr>
+<tr data-k="P-do-the-dishes"><td class="ck"><button class="cb" data-k="P-do-the-dishes" aria-label="覚えた"></button></td><td class="w">do the dishes</td><td class="m ans">皿洗いをする</td><td class="x"><i>doing the dishes</i></td></tr>
+<tr data-k="P-not-only-a-but-also-b"><td class="ck"><button class="cb" data-k="P-not-only-a-but-also-b" aria-label="覚えた"></button></td><td class="w">not only A but (also) B</td><td class="m ans">AだけでなくBも</td><td class="x"><i>will not only improve our mood, but enable ...</i></td></tr>
+<tr data-k="P-tend-to-do"><td class="ck"><button class="cb" data-k="P-tend-to-do" aria-label="覚えた"></button></td><td class="w">tend to <i>do</i></td><td class="m ans">～する傾向がある</td><td class="x"><i>our mind tends to wander</i></td></tr>
+<tr data-k="P-be-aware-of"><td class="ck"><button class="cb" data-k="P-be-aware-of" aria-label="覚えた"></button></td><td class="w">be aware of ～</td><td class="m ans">～に気づいている</td><td class="x"><i>if we are aware of when and how ...</i></td></tr>
+<tr data-k="P-take-advantage-of"><td class="ck"><button class="cb" data-k="P-take-advantage-of" aria-label="覚えた"></button></td><td class="w">take advantage of ～</td><td class="m ans">～を利用する</td><td class="x"><i>take advantage of its seemingly random nature</i></td></tr>
+<tr data-k="P-not-always"><td class="ck"><button class="cb" data-k="P-not-always" aria-label="覚えた"></button></td><td class="w">not always</td><td class="m ans">いつも～とは限らない（部分否定）</td><td class="x"><i>We will not always be able to control ...</i></td></tr>
+<tr data-k="P-be-likely-to-do"><td class="ck"><button class="cb" data-k="P-be-likely-to-do" aria-label="覚えた"></button></td><td class="w">be likely to <i>do</i></td><td class="m ans">～しそうだ</td><td class="x"><i>most likely to gain the benefits</i>（問5）</td></tr>
+<tr data-k="P-benefit-from"><td class="ck"><button class="cb" data-k="P-benefit-from" aria-label="覚えた"></button></td><td class="w">benefit from ～</td><td class="m ans">～から恩恵を受ける</td><td class="x"><i>How likely are you to benefit from ...?</i></td></tr>
+<tr data-k="P-stay-up-late"><td class="ck"><button class="cb" data-k="P-stay-up-late" aria-label="覚えた"></button></td><td class="w">stay up late</td><td class="m ans">夜更かしする</td><td class="x"><i>I often stay up late</i>（Ami）</td></tr>
+<tr data-k="P-does-not-matter"><td class="ck"><button class="cb" data-k="P-does-not-matter" aria-label="覚えた"></button></td><td class="w">～ does not matter</td><td class="m ans">～は問題ではない</td><td class="x"><i>The order does not matter.</i>（順不同）</td></tr>
+</tbody></table>
+
+<h3>②　難しい表現<small>覚えなくてよい。文脈から意味がとれれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">lost in thought</b> <span class="j ans">物思いにふけって</span></div>
+<div class="gi"><b class="e">switch between A and B</b> <span class="j ans">切り替える</span></div>
+<div class="gi"><b class="e">shift away from ～</b> <span class="j ans">～からそれる</span></div>
+<div class="gi"><b class="e">sort through ～</b> <span class="j ans">～をより分ける</span></div>
+<div class="gi"><b class="e">when we least expect it</b> <span class="j ans">不意に</span></div>
+<div class="gi"><b class="e">more than a dozen ～</b> <span class="j ans">十数個の～</span></div>
+<div class="gi"><b class="e">one such effect</b> <span class="j ans">そうした効果の1つ</span></div>
+<div class="gi"><b class="e">benefits ～ has to offer</b> <span class="j ans">～がくれる恩恵</span></div>
+<div class="gi"><b class="e">be involved with ～</b> <span class="j ans">～に携わる</span></div>
+<div class="gi"><b class="e">be free to <i>do</i></b> <span class="j ans">自由に～できる</span></div>
+<div class="gi"><b class="e">spread out</b> <span class="j ans">広がる</span></div>
+<div class="gi"><b class="e">be receptive to ～</b> <span class="j ans">～を受け入れやすい</span></div>
+<div class="gi"><b class="e">some sort of ～</b> <span class="j ans">何らかの～</span></div>
+<div class="gi"><b class="e">keep active</b> <span class="j ans">活動的でいる</span></div>
+<div class="gi"><b class="e">forget about everything</b> <span class="j ans">全部忘れる</span></div>
+</div>
+
+<div class="warn">
+<h3>⚠ 単語の補足：シス単に載っているけど、本文では別の意味の語</h3>
+<table class="colW"><thead><tr><th></th><th>単語</th><th>シス単の訳</th><th>本文での意味</th></tr></thead><tbody>
+<tr data-k="W-period"><td class="ck"><button class="cb" data-k="W-period" aria-label="覚えた"></button></td><td class="w">period <span class="no">No.400</span></td><td class="m">時代</td><td class="x"><b class="ans">期間</b>　<i>periods of focus</i>／<i>incubation period</i></td></tr>
+<tr data-k="W-region"><td class="ck"><button class="cb" data-k="W-region" aria-label="覚えた"></button></td><td class="w">region <span class="no">No.213</span></td><td class="m">地域</td><td class="x"><b class="ans">（脳の）領域、部位</b>　<i>regions of the brain</i></td></tr>
+<tr data-k="W-absorb"><td class="ck"><button class="cb" data-k="W-absorb" aria-label="覚えた"></button></td><td class="w">absorb <span class="no">No.384</span></td><td class="m">～を吸収する</td><td class="x"><b class="ans">be absorbed in ～＝～に没頭している</b>　<i>a man absorbed in thought</i></td></tr>
+<tr data-k="W-shift"><td class="ck"><button class="cb" data-k="W-shift" aria-label="覚えた"></button></td><td class="w">shift <span class="no">No.161</span></td><td class="m">～を変える</td><td class="x"><b class="ans">名詞「移行、転換」</b>　<i>a shift away from thoughts on ...</i></td></tr>
+<tr data-k="W-current"><td class="ck"><button class="cb" data-k="W-current" aria-label="覚えた"></button></td><td class="w">current <span class="no">No.273</span></td><td class="m">最新の</td><td class="x"><b class="ans">今の、今取り組んでいる</b>　<i>the current task</i></td></tr>
+<tr data-k="W-found"><td class="ck"><button class="cb" data-k="W-found" aria-label="覚えた"></button></td><td class="w">found <span class="no">No.637</span></td><td class="m">～を創立する</td><td class="x"><b class="ans">find の過去分詞（～だとわかる）</b>　<i>was found to negatively influence</i></td></tr>
+<tr data-k="W-access"><td class="ck"><button class="cb" data-k="W-access" aria-label="覚えた"></button></td><td class="w">access <span class="no">No.251</span></td><td class="m">利用する権利</td><td class="x"><b class="ans">動詞「～にたどり着く、～を引き出す」</b>　<i>To access these ideas</i></td></tr>
+<tr data-k="W-wander"><td class="ck"><button class="cb" data-k="W-wander" aria-label="覚えた"></button></td><td class="w">wander <span class="no">No.392</span></td><td class="m">歩き回る</td><td class="x"><b class="ans">（心が）さまよう、（考えが）それる</b>　<i>our minds are wandering</i></td></tr>
+<tr data-k="W-dozen"><td class="ck"><button class="cb" data-k="W-dozen" aria-label="覚えた"></button></td><td class="w">dozen <span class="no">No.1026</span></td><td class="m">ダース</td><td class="x"><b class="ans">12個 → more than a dozen＝十数個の</b>　<i>more than a dozen regions</i></td></tr>
+<tr data-k="W-quality"><td class="ck"><button class="cb" data-k="W-quality" aria-label="覚えた"></button></td><td class="w">quality <span class="no">No.406</span></td><td class="m">質</td><td class="x"><b class="ans">形容詞「質の良い」</b>　<i>quality sleep</i></td></tr>
+<tr data-k="W-tip"><td class="ck"><button class="cb" data-k="W-tip" aria-label="覚えた"></button></td><td class="w">tip <span class="no">No.1108</span></td><td class="m">先</td><td class="x"><b class="ans">コツ、秘訣</b>　<i>four tips to help expand your mind</i></td></tr>
+<tr data-k="W-recipe"><td class="ck"><button class="cb" data-k="W-recipe" aria-label="覚えた"></button></td><td class="w">recipe <span class="no">No.1548</span></td><td class="m">秘けつ</td><td class="x"><b class="ans">（料理の）レシピ</b>　<i>post new recipes</i></td></tr>
+</tbody></table>
+</div>
+
+<p class="foot">シス単に載っている語：この問題全体（本文・設問）で 88 語。<br>出典：令和8年度 大学入学共通テスト 本試験 英語（リーディング）第7問。</p>
+</div>
+
+<script>
+(function () {
+  var KEY = "kyotsu-r8-q7-vocab-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".cb"));
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function update() {
+    var n = 0;
+    boxes.forEach(function (b) {
+      var on = !!saved[b.dataset.k];
+      b.closest("tr").classList.toggle("done", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) n++;
+    });
+    document.getElementById("cnt").textContent = n;
+    document.getElementById("tot").textContent = boxes.length;
+    document.getElementById("met").style.width = (boxes.length ? 100 * n / boxes.length : 0) + "%";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var k = b.dataset.k;
+      if (saved[k]) delete saved[k]; else saved[k] = 1;
+      save(); update();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!confirm("チェックをすべて外しますか？")) return;
+    saved = {}; save(); update();
+  });
+  var q = document.getElementById("quiz");
+  q.addEventListener("click", function () {
+    var on = !document.body.classList.contains("quiz");
+    document.body.classList.toggle("quiz", on);
+    q.setAttribute("aria-pressed", on ? "true" : "false");
+    q.textContent = on ? "意味を表示" : "意味を隠す";
+    document.querySelectorAll(".show").forEach(function (e) { e.classList.remove("show"); });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!document.body.classList.contains("quiz")) return;
+    var a = ev.target.closest(".ans");
+    if (a) a.classList.toggle("show");
+  });
+  update();
+})();
+</script>
+</body>
+</html>
