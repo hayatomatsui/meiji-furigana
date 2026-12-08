@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>共通テスト追試R8 第7問 World’s Deadliest Animal 単語・熟語</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef0f4; color: #111; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; background: #fff; padding: 18px 22px 40px; min-height: 100vh; }
+i { font-family: "Times New Roman", Times, serif; font-size: 15.5px; color: #555; }
+.hd { border-bottom: 3px solid #1a1a2e; padding-bottom: 4px; margin-bottom: 8px; }
+.sub { font-size: 12px; color: #333; }
+h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
+h1 .en { font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: bold; font-size: 25px; margin-right: 10px; }
+.note { font-size: 13px; margin: 0 0 6px; }
+.bar { position: sticky; top: 0; z-index: 5; background: #1a1a2e; color: #fff; margin: 8px -22px 10px; padding: 8px 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.bar .prog { font-weight: 700; margin-right: auto; }
+.bar .meter { display: inline-block; width: 110px; height: 7px; background: #4a4a63; border-radius: 4px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+.bar .meter span { display: block; height: 100%; width: 0; background: #ffd34d; transition: width .2s; }
+.bar button, .bar a { font: inherit; font-size: 12.5px; color: #1a1a2e; background: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+.bar button[aria-pressed="true"] { background: #ffd34d; font-weight: 700; }
+.hint { display: none; font-size: 12.5px; color: #8a5a00; background: #fff6d9; border-radius: 6px; padding: 5px 10px; margin: -4px 0 8px; }
+body.quiz .hint { display: block; }
+h2 { font-size: 18px; font-weight: 800; margin: 18px 0 4px; display: flex; align-items: center; gap: 9px; }
+h2 .n { background: #1a1a2e; color: #fff; border-radius: 4px; padding: 0 10px; font-size: 15px; }
+h3 { font-size: 15.5px; font-weight: 800; margin: 14px 0 3px; border-left: 5px solid #1a1a2e; padding-left: 8px; }
+h3 small { font-size: 12px; font-weight: 400; color: #444; margin-left: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11.5px; color: #444; text-align: left; font-weight: 700; padding: 0 6px 2px; border-bottom: 1.5px solid #111; }
+td { padding: 4px 6px; border-bottom: 1px solid #d9d9de; vertical-align: baseline; }
+tbody tr:nth-child(even) td { background: #f3f4f7; }
+td.ck { width: 34px; padding: 2px 4px; vertical-align: middle; }
+.cb { width: 24px; height: 24px; border: 2px solid #9a9aa8; border-radius: 5px; background: #fff; cursor: pointer; padding: 0; display: block; }
+tr.done .cb, .gi.done .cb { background: #1a1a2e; border-color: #1a1a2e; }
+tr.done .cb::after, .gi.done .cb::after { content: "✓"; color: #ffd34d; font-weight: 800; font-size: 16px; line-height: 20px; display: block; text-align: center; }
+tr.done td.w, tr.done td.m, tr.done td.x { opacity: .45; }
+td.w { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 17px; white-space: nowrap; }
+td.w i { font-size: 17px; color: #111; }
+td.x { font-size: 13px; }
+.colA td.w, .colB td.w { width: 200px; } .colA td.m { width: 220px; } .colB td.m { width: 200px; }
+.colP td.w { width: 245px; } .colP td.m { width: 250px; }
+.colW td.w { width: 160px; } .colW td.m { width: 110px; }
+.no { font-family: "Hiragino Sans", sans-serif; font-weight: 400; font-size: 11px; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; border-top: 1.5px solid #111; }
+.gi { padding: 4px 2px; border-bottom: 1px solid #e2e2e6; font-size: 13px; }
+b.e { font-family: "Times New Roman", Times, serif; font-size: 16px; }
+b.e i { color: #111; font-size: 16px; }
+.warn { border: 2px solid #1a1a2e; border-radius: 6px; padding: 4px 10px 8px; margin-top: 18px; }
+.warn h3 { border: none; padding-left: 0; }
+.foot { font-size: 12px; color: #555; margin-top: 18px; border-top: 1px solid #ccc; padding-top: 8px; }
+/* 意味を隠すモード */
+body.quiz .ans { color: transparent !important; background: #dfe2ea; border-radius: 4px; cursor: pointer; user-select: none; }
+body.quiz .ans * { color: transparent !important; }
+body.quiz .show .ans, body.quiz .ans.show { color: #111 !important; background: #fff1b8; }
+body.quiz .show .ans *, body.quiz .ans.show * { color: inherit !important; }
+/* スマホ */
+@media (max-width: 700px) {
+  .wrap { padding: 12px 12px 40px; }
+  .bar { margin: 8px -12px 10px; padding: 8px 12px; }
+  h1 { font-size: 18px; } h1 .en { font-size: 20px; display: block; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 34px 1fr; column-gap: 6px; padding: 6px 2px; border-bottom: 1px solid #d9d9de; }
+  tbody tr:nth-child(even) { background: #f3f4f7; }
+  tbody tr:nth-child(even) td { background: transparent; }
+  td { display: block; border: none; padding: 1px 0; width: auto !important; }
+  td.ck { grid-row: span 3; }
+  td.w { white-space: normal; }
+  td.m { font-size: 14px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd">
+  <div class="sub">令和8年度 大学入学共通テスト 追試験 英語リーディング 第7問</div>
+  <h1><span class="en">Controlling the “World’s Deadliest Animal”</span>単語・熟語</h1>
+</div>
+<p class="note"><b>シス単</b>＝システム英単語 5訂版の見出し語（No.1〜2027）。このページは<b>シス単に載っていない語</b>と、<b>覚える必要の度合い</b>をまとめたもの。覚えたら □ をタップしてチェック（この端末に保存されます）。</p>
+
+<div class="bar">
+  <span class="prog">覚えた <span id="cnt">0</span> / <span id="tot">0</span><span class="meter"><span id="met"></span></span></span>
+  <button id="quiz" aria-pressed="false">意味を隠す</button>
+  <button id="reset">チェックを外す</button>
+  <a href="%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%BF%BD%E8%A9%A6R8_%E7%AC%AC7%E5%95%8F_%E5%8D%98%E8%AA%9E%E7%86%9F%E8%AA%9E%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88.pdf" target="_blank" rel="noopener">印刷用PDF</a>
+</div>
+<p class="hint">意味の部分をタップすると答えが見えます。もう一度タップで隠れます。</p>
+
+<h2><span class="n">1</span>シス単に出ていない単語</h2>
+<h3>A　覚えるべき語<small>入試によく出るのにシス単の見出し語にない</small></h3>
+<table class="colA"><thead><tr><th></th><th>単語</th><th>本文での意味</th><th>本文での形・メモ</th></tr></thead><tbody>
+<tr data-k="A-mosquito"><td class="ck"><button class="cb" data-k="A-mosquito" aria-label="覚えた"></button></td><td class="w">mosquito</td><td class="m ans">蚊（複数形 mosquitoes）</td><td class="x"><i>the world’s deadliest animal</i>　本文のキーワード</td></tr>
+<tr data-k="A-disease"><td class="ck"><button class="cb" data-k="A-disease" aria-label="覚えた"></button></td><td class="w">disease</td><td class="m ans">病気</td><td class="x"><i>mosquito-borne diseases</i>（蚊が媒介する病気）</td></tr>
+<tr data-k="A-deadly-fatal"><td class="ck"><button class="cb" data-k="A-deadly-fatal" aria-label="覚えた"></button></td><td class="w">deadly / fatal</td><td class="m ans">命にかかわる、致命的な</td><td class="x"><i>the world’s deadliest animal</i>／<i>a fatal gene</i>／<i>fatal diseases</i>（問1④）</td></tr>
+<tr data-k="A-globally-worldwide"><td class="ck"><button class="cb" data-k="A-globally-worldwide" aria-label="覚えた"></button></td><td class="w">globally / worldwide</td><td class="m ans">世界的に見ると／世界中で</td><td class="x"><i>globally, the story is quite different</i>／<i>species of mosquitoes worldwide</i></td></tr>
+<tr data-k="A-the-public"><td class="ck"><button class="cb" data-k="A-the-public" aria-label="覚えた"></button></td><td class="w">the public</td><td class="m ans">一般の人々、市民</td><td class="x"><i>safeguard the public</i>　※形容詞「公の」：<i>public education</i>（問2③）</td></tr>
+<tr data-k="A-safeguard"><td class="ck"><button class="cb" data-k="A-safeguard" aria-label="覚えた"></button></td><td class="w">safeguard</td><td class="m ans">～を守る、保護する</td><td class="x"><i>safeguard the public</i>　＝ protect</td></tr>
+<tr data-k="A-variety"><td class="ck"><button class="cb" data-k="A-variety" aria-label="覚えた"></button></td><td class="w">variety</td><td class="m ans">種類；多様性</td><td class="x"><i>the variety and the size of the mosquito population</i></td></tr>
+<tr data-k="A-record"><td class="ck"><button class="cb" data-k="A-record" aria-label="覚えた"></button></td><td class="w">record</td><td class="m ans">記録</td><td class="x"><i>keep accurate records</i>（正確な記録をつける）※動詞「～を記録する」も</td></tr>
+<tr data-k="A-bite"><td class="ck"><button class="cb" data-k="A-bite" aria-label="覚えた"></button></td><td class="w">bite</td><td class="m ans">（虫が）刺すこと；～を刺す</td><td class="x"><i>prevent bites</i>（虫刺されを防ぐ）／<i>bite more than 600,000 people</i>（問1①）</td></tr>
+<tr data-k="A-sleeve"><td class="ck"><button class="cb" data-k="A-sleeve" aria-label="覚えた"></button></td><td class="w">sleeve</td><td class="m ans">袖（そで）</td><td class="x"><i>wear long sleeves</i>（長袖を着る）</td></tr>
+<tr data-k="A-screen"><td class="ck"><button class="cb" data-k="A-screen" aria-label="覚えた"></button></td><td class="w">screen</td><td class="m ans">網戸</td><td class="x"><i>screens are necessary</i>　※ここでは「画面」ではない</td></tr>
+<tr data-k="A-manage"><td class="ck"><button class="cb" data-k="A-manage" aria-label="覚えた"></button></td><td class="w">manage</td><td class="m ans">～を管理する</td><td class="x"><i>managing mosquito populations</i>　※manage to do（なんとか～する）も</td></tr>
+<tr data-k="A-ecosystem"><td class="ck"><button class="cb" data-k="A-ecosystem" aria-label="覚えた"></button></td><td class="w">ecosystem</td><td class="m ans">生態系</td><td class="x"><i>negatively impact the ecosystem</i></td></tr>
+<tr data-k="A-target"><td class="ck"><button class="cb" data-k="A-target" aria-label="覚えた"></button></td><td class="w">target</td><td class="m ans">標的、的</td><td class="x"><i>an easy target for enemies</i>（敵の格好のえじき）</td></tr>
+<tr data-k="A-the-wild"><td class="ck"><button class="cb" data-k="A-the-wild" aria-label="覚えた"></button></td><td class="w">the wild</td><td class="m ans">野生（の環境）</td><td class="x"><i>go back into the wild</i>／<i>released into the wild</i>（問4C）</td></tr>
+<tr data-k="A-adult"><td class="ck"><button class="cb" data-k="A-adult" aria-label="覚えた"></button></td><td class="w">adult</td><td class="m ans">（虫の）成虫；大人</td><td class="x"><i>die before becoming adults</i>　※スライド5 <i>Failure to mature</i></td></tr>
+<tr data-k="A-female"><td class="ck"><button class="cb" data-k="A-female" aria-label="覚えた"></button></td><td class="w">female</td><td class="m ans">メス（の）；女性（の）</td><td class="x"><i>mate with females</i>　⇔ male（No.274）</td></tr>
+<tr data-k="A-bacteria"><td class="ck"><button class="cb" data-k="A-bacteria" aria-label="覚えた"></button></td><td class="w">bacteria</td><td class="m ans">細菌</td><td class="x"><i>a common bacteria called Wolbachia</i>　※本来は複数形（単数 bacterium）</td></tr>
+<tr data-k="A-further"><td class="ck"><button class="cb" data-k="A-further" aria-label="覚えた"></button></td><td class="w">further</td><td class="m ans">さらなる、それ以上の</td><td class="x"><i>further research is required</i>　※far の比較級</td></tr>
+<tr data-k="A-race"><td class="ck"><button class="cb" data-k="A-race" aria-label="覚えた"></button></td><td class="w">race</td><td class="m ans">① 人種、民族 ② 競争</td><td class="x"><i>The human race</i>（人類）　※「レース」だけではない（多義語）</td></tr>
+<tr data-k="A-collaboration"><td class="ck"><button class="cb" data-k="A-collaboration" aria-label="覚えた"></button></td><td class="w">collaboration</td><td class="m ans">協力、共同作業</td><td class="x"><i>scientific innovation and collaboration</i>　※collaborate（協力する）</td></tr>
+<tr data-k="A-issue"><td class="ck"><button class="cb" data-k="A-issue" aria-label="覚えた"></button></td><td class="w">issue</td><td class="m ans">問題、課題</td><td class="x"><i>issues related to mosquito control</i>（問5④）※動詞「～を発行する」も</td></tr>
+<tr data-k="A-monitor"><td class="ck"><button class="cb" data-k="A-monitor" aria-label="覚えた"></button></td><td class="w">monitor</td><td class="m ans">～を監視する、観察する</td><td class="x"><i>mosquito monitoring</i>（問2③）＝本文 <i>keep accurate records</i> の言い換え</td></tr>
+</tbody></table>
+
+<h3>B　シス単の語の「仲間」<small>元の語を知っていれば意味が推測できる</small></h3>
+<table class="colB"><thead><tr><th></th><th>本文の語</th><th>意味</th><th>元になるシス単の語</th></tr></thead><tbody>
+<tr data-k="B-annoyance"><td class="ck"><button class="cb" data-k="B-annoyance" aria-label="覚えた"></button></td><td class="w">annoyance</td><td class="m ans">迷惑なもの、いら立ちの種</td><td class="x"><i>annoy</i>（～をいらいらさせる）No.356</td></tr>
+<tr data-k="B-responsible"><td class="ck"><button class="cb" data-k="B-responsible" aria-label="覚えた"></button></td><td class="w">responsible</td><td class="m ans">原因である；責任がある</td><td class="x"><i>responsibility</i>（責任）No.427　→ 熟語 be responsible for ～</td></tr>
+<tr data-k="B-prevention"><td class="ck"><button class="cb" data-k="B-prevention" aria-label="覚えた"></button></td><td class="w">prevention</td><td class="m ans">予防</td><td class="x"><i>prevent</i>（～をさまたげる）No.38</td></tr>
+<tr data-k="B-harmful"><td class="ck"><button class="cb" data-k="B-harmful" aria-label="覚えた"></button></td><td class="w">harmful</td><td class="m ans">有害な</td><td class="x"><i>harm</i>（害）No.246</td></tr>
+<tr data-k="B-traditional"><td class="ck"><button class="cb" data-k="B-traditional" aria-label="覚えた"></button></td><td class="w">traditional</td><td class="m ans">従来の、伝統的な</td><td class="x"><i>tradition</i>（伝統）No.448</td></tr>
+<tr data-k="B-industrial"><td class="ck"><button class="cb" data-k="B-industrial" aria-label="覚えた"></button></td><td class="w">industrial</td><td class="m ans">工業（用）の</td><td class="x"><i>industry</i>（工業）No.190</td></tr>
+<tr data-k="B-negatively"><td class="ck"><button class="cb" data-k="B-negatively" aria-label="覚えた"></button></td><td class="w">negatively</td><td class="m ans">悪い方向に、マイナスに</td><td class="x"><i>negative</i>（否定の）No.296　※本文は「悪い」の意味</td></tr>
+<tr data-k="B-innovative"><td class="ck"><button class="cb" data-k="B-innovative" aria-label="覚えた"></button></td><td class="w">innovative</td><td class="m ans">革新的な</td><td class="x"><i>innovation</i>（革新）No.1098</td></tr>
+<tr data-k="B-environmentally"><td class="ck"><button class="cb" data-k="B-environmentally" aria-label="覚えた"></button></td><td class="w">environmentally</td><td class="m ans">環境の面で</td><td class="x"><i>environment</i>（環境）No.407　<i>environmentally safer</i></td></tr>
+<tr data-k="B-genetic-ally"><td class="ck"><button class="cb" data-k="B-genetic-ally" aria-label="覚えた"></button></td><td class="w">genetic(ally)</td><td class="m ans">遺伝子の（遺伝子的に）</td><td class="x"><i>gene</i>（遺伝子）No.517</td></tr>
+<tr data-k="B-treatment"><td class="ck"><button class="cb" data-k="B-treatment" aria-label="覚えた"></button></td><td class="w">treatment</td><td class="m ans">処理；治療</td><td class="x"><i>treat</i>（～をあつかう）No.44　<i>the treatment of mosquito eggs</i></td></tr>
+<tr data-k="B-inject"><td class="ck"><button class="cb" data-k="B-inject" aria-label="覚えた"></button></td><td class="w">inject</td><td class="m ans">～を注入する、注射する</td><td class="x"><i>injection</i>（注射）No.1557　※こちらは名詞が見出し語</td></tr>
+<tr data-k="B-threat"><td class="ck"><button class="cb" data-k="B-threat" aria-label="覚えた"></button></td><td class="w">threat</td><td class="m ans">脅威</td><td class="x"><i>threaten</i>（～を脅迫する）No.615　※こちらは動詞が見出し語</td></tr>
+<tr data-k="B-education"><td class="ck"><button class="cb" data-k="B-education" aria-label="覚えた"></button></td><td class="w">education</td><td class="m ans">教育；（市民への）啓発</td><td class="x"><i>educate</i>（～を教育する）No.358　<i>public education</i>（問2③）</td></tr>
+</tbody></table>
+
+<h3>C　覚えなくてよい語<small>専門用語・この文章だけの語。読むときに意味がわかれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">mosquito-borne</b> <span class="j ans">蚊が媒介する</span></div>
+<div class="gi"><b class="e">malaria</b> <span class="j ans">マラリア</span></div>
+<div class="gi"><b class="e">dengue fever</b> <span class="j ans">デング熱</span></div>
+<div class="gi"><b class="e"><i>Aedes</i></b> <span class="j ans">ヤブカ属の蚊（シマカなど）</span></div>
+<div class="gi"><b class="e">CDC</b> <span class="j ans">アメリカ疾病対策センター</span></div>
+<div class="gi"><b class="e">WHO</b> <span class="j ans">世界保健機関</span></div>
+<div class="gi"><b class="e">surfactant</b> <span class="j ans">界面活性剤</span></div>
+<div class="gi"><b class="e">surface tension</b> <span class="j ans">表面張力</span></div>
+<div class="gi"><b class="e">shampoo</b> <span class="j ans">シャンプー</span></div>
+<div class="gi"><b class="e">wax-like coating</b> <span class="j ans">ろうのような膜</span></div>
+<div class="gi"><b class="e">breathing holes</b> <span class="j ans">（体の）呼吸用の穴</span></div>
+<div class="gi"><b class="e">ants / spiders</b> <span class="j ans">アリ／クモ</span></div>
+<div class="gi"><b class="e"><i>Wolbachia</i></b> <span class="j ans">ボルバキア（細菌の名前）</span></div>
+<div class="gi"><b class="e">Panama / Brazil</b> <span class="j ans">パナマ／ブラジル</span></div>
+<div class="gi"><b class="e">Pacific Islands</b> <span class="j ans">太平洋の島々</span></div>
+</div>
+
+<h2><span class="n">2</span>熟語</h2>
+<h3>①　入試標準の熟語<small>覚えるべき</small></h3>
+<table class="colP"><thead><tr><th></th><th>熟語</th><th>意味</th><th>本文での形</th></tr></thead><tbody>
+<tr data-k="P-have-a-done"><td class="ck"><button class="cb" data-k="P-have-a-done" aria-label="覚えた"></button></td><td class="w">have A <i>done</i></td><td class="m ans">Aを～される（被害）</td><td class="x"><i>Have you ever had your outdoor event ruined …?</i></td></tr>
+<tr data-k="P-just-as-s-v"><td class="ck"><button class="cb" data-k="P-just-as-s-v" aria-label="覚えた"></button></td><td class="w">just as S V</td><td class="m ans">ちょうど～するときに</td><td class="x"><i>Just as you are about to enjoy …</i></td></tr>
+<tr data-k="P-be-about-to-do"><td class="ck"><button class="cb" data-k="P-be-about-to-do" aria-label="覚えた"></button></td><td class="w">be about to <i>do</i></td><td class="m ans">まさに～しようとしている</td><td class="x"><i>you are about to enjoy a lovely summer picnic</i></td></tr>
+<tr data-k="P-according-to"><td class="ck"><button class="cb" data-k="P-according-to" aria-label="覚えた"></button></td><td class="w">according to ～</td><td class="m ans">～によれば</td><td class="x"><i>According to the World Health Organization</i></td></tr>
+<tr data-k="P-out-of"><td class="ck"><button class="cb" data-k="P-out-of" aria-label="覚えた"></button></td><td class="w">out of ～</td><td class="m ans">～のうちで</td><td class="x"><i>out of the nearly 3,700 species of mosquitoes</i></td></tr>
+<tr data-k="P-be-responsible-for"><td class="ck"><button class="cb" data-k="P-be-responsible-for" aria-label="覚えた"></button></td><td class="w">be responsible for ～</td><td class="m ans">～の原因である；～に責任がある</td><td class="x"><i>is responsible for spreading dengue fever</i></td></tr>
+<tr data-k="P-protect-a-from-b"><td class="ck"><button class="cb" data-k="P-protect-a-from-b" aria-label="覚えた"></button></td><td class="w">protect A from B</td><td class="m ans">AをBから守る</td><td class="x"><i>protect citizens from mosquitoes</i></td></tr>
+<tr data-k="P-keep-a-record-of"><td class="ck"><button class="cb" data-k="P-keep-a-record-of" aria-label="覚えた"></button></td><td class="w">keep a record (of ～)</td><td class="m ans">（～の）記録をつける</td><td class="x"><i>keep accurate records about mosquitoes</i></td></tr>
+<tr data-k="P-in-addition"><td class="ck"><button class="cb" data-k="P-in-addition" aria-label="覚えた"></button></td><td class="w">in addition</td><td class="m ans">さらに、加えて</td><td class="x"><i>In addition, cities and towns should …</i></td></tr>
+<tr data-k="P-inform-a-about-b"><td class="ck"><button class="cb" data-k="P-inform-a-about-b" aria-label="覚えた"></button></td><td class="w">inform A about B</td><td class="m ans">AにBについて知らせる</td><td class="x"><i>inform their citizens about how to stay safe</i></td></tr>
+<tr data-k="P-take-the-lead-in"><td class="ck"><button class="cb" data-k="P-take-the-lead-in" aria-label="覚えた"></button></td><td class="w">take the lead in ～</td><td class="m ans">率先して～する、～で先頭に立つ</td><td class="x"><i>take the lead in managing mosquito populations</i></td></tr>
+<tr data-k="P-tend-to-do"><td class="ck"><button class="cb" data-k="P-tend-to-do" aria-label="覚えた"></button></td><td class="w">tend to <i>do</i></td><td class="m ans">～する傾向がある</td><td class="x"><i>Traditional methods tend to include …</i></td></tr>
+<tr data-k="P-in-response-to"><td class="ck"><button class="cb" data-k="P-in-response-to" aria-label="覚えた"></button></td><td class="w">in response to ～</td><td class="m ans">～を受けて、～に応じて</td><td class="x"><i>In response to this problem</i></td></tr>
+<tr data-k="P-make-use-of"><td class="ck"><button class="cb" data-k="P-make-use-of" aria-label="覚えた"></button></td><td class="w">make use of ～</td><td class="m ans">～を利用する</td><td class="x"><i>makes use of a spray</i>／<i>making use of a common bacteria</i></td></tr>
+<tr data-k="P-allow-a-to-do"><td class="ck"><button class="cb" data-k="P-allow-a-to-do" aria-label="覚えた"></button></td><td class="w">allow A to <i>do</i></td><td class="m ans">Aが～するのを可能にする</td><td class="x"><i>allows water and oil to mix</i>　※「許可する」ではない</td></tr>
+<tr data-k="P-prevent-stop-a-from-doing"><td class="ck"><button class="cb" data-k="P-prevent-stop-a-from-doing" aria-label="覚えた"></button></td><td class="w">prevent / stop A from <i>doing</i></td><td class="m ans">Aが～するのを妨げる・止める</td><td class="x"><i>prevents water from being absorbed</i>／問3④⑤</td></tr>
+<tr data-k="P-go-through"><td class="ck"><button class="cb" data-k="P-go-through" aria-label="覚えた"></button></td><td class="w">go through ～</td><td class="m ans">～を通り抜ける；～を経験する</td><td class="x"><i>go through this coating</i></td></tr>
+<tr data-k="P-as-a-result"><td class="ck"><button class="cb" data-k="P-as-a-result" aria-label="覚えた"></button></td><td class="w">as a result</td><td class="m ans">その結果</td><td class="x"><i>As a result, its wings get wet</i></td></tr>
+<tr data-k="P-seem-to-do-appear-to-do"><td class="ck"><button class="cb" data-k="P-seem-to-do-appear-to-do" aria-label="覚えた"></button></td><td class="w">seem to <i>do</i> / appear to <i>do</i></td><td class="m ans">～するようだ、～らしい</td><td class="x"><i>seem to be encouraging</i>／<i>appear to be making … progress</i></td></tr>
+<tr data-k="P-given-that-s-v"><td class="ck"><button class="cb" data-k="P-given-that-s-v" aria-label="覚えた"></button></td><td class="w">given that S V</td><td class="m ans">SがVすることを考えると</td><td class="x"><i>Given that genetic modification is still …</i></td></tr>
+<tr data-k="P-focus-on"><td class="ck"><button class="cb" data-k="P-focus-on" aria-label="覚えた"></button></td><td class="w">focus on ～</td><td class="m ans">～に焦点を当てる、重点を置く</td><td class="x"><i>focuses on the treatment of mosquito eggs</i>／問2③</td></tr>
+<tr data-k="P-neither-a-nor-b"><td class="ck"><button class="cb" data-k="P-neither-a-nor-b" aria-label="覚えた"></button></td><td class="w">neither A nor B</td><td class="m ans">AでもBでもない</td><td class="x"><i>neither a threat to the natural environment nor to humans</i></td></tr>
+<tr data-k="P-make-progress"><td class="ck"><button class="cb" data-k="P-make-progress" aria-label="覚えた"></button></td><td class="w">make progress</td><td class="m ans">進歩する（make advances も）</td><td class="x"><i>making steady and consistent progress</i>／問5①</td></tr>
+<tr data-k="P-a-as-well-as-b"><td class="ck"><button class="cb" data-k="P-a-as-well-as-b" aria-label="覚えた"></button></td><td class="w">A as well as B</td><td class="m ans">BだけでなくAも、AもBも</td><td class="x"><i>monitoring and control, as well as public education</i>（問2③）</td></tr>
+<tr data-k="P-rather-than"><td class="ck"><button class="cb" data-k="P-rather-than" aria-label="覚えた"></button></td><td class="w">rather than ～</td><td class="m ans">～ではなく（むしろ）</td><td class="x"><i>traditional methods …, rather than modern ones</i>（問2①）</td></tr>
+<tr data-k="P-provide-a-with-b"><td class="ck"><button class="cb" data-k="P-provide-a-with-b" aria-label="覚えた"></button></td><td class="w">provide A with B</td><td class="m ans">AにBを与える</td><td class="x"><i>provide private companies with funding</i>（問2④）</td></tr>
+<tr data-k="P-interfere-with"><td class="ck"><button class="cb" data-k="P-interfere-with" aria-label="覚えた"></button></td><td class="w">interfere with ～</td><td class="m ans">～を妨げる、～に支障をきたす</td><td class="x"><i>interferes with the mosquito’s breathing</i>（問3③）</td></tr>
+<tr data-k="P-related-to"><td class="ck"><button class="cb" data-k="P-related-to" aria-label="覚えた"></button></td><td class="w">related to ～</td><td class="m ans">～に関連した</td><td class="x"><i>issues related to mosquito control</i>（問5④）</td></tr>
+<tr data-k="P-does-not-matter"><td class="ck"><button class="cb" data-k="P-does-not-matter" aria-label="覚えた"></button></td><td class="w">～ does not matter</td><td class="m ans">～は問題ではない</td><td class="x"><i>The order does not matter.</i>（順不同）</td></tr>
+</tbody></table>
+
+<h3>②　難しい表現<small>覚えなくてよい。文脈から意味がとれれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">come to crash the party</b> <span class="j ans">邪魔しに来る</span></div>
+<div class="gi"><b class="e">the story is different</b> <span class="j ans">事情が違う</span></div>
+<div class="gi"><b class="e">stay safe around ～</b> <span class="j ans">～の近くで安全でいる</span></div>
+<div class="gi"><b class="e">standing water</b> <span class="j ans">たまり水</span></div>
+<div class="gi"><b class="e">check A for damage</b> <span class="j ans">Aの破損を点検する</span></div>
+<div class="gi"><b class="e">an easy target for ～</b> <span class="j ans">～の格好のえじき</span></div>
+<div class="gi"><b class="e">find success</b> <span class="j ans">成功を収める</span></div>
+<div class="gi"><b class="e">go back into the wild</b> <span class="j ans">野生に戻る</span></div>
+<div class="gi"><b class="e">inject A into B</b> <span class="j ans">AをBに注入する</span></div>
+<div class="gi"><b class="e">a constant battle</b> <span class="j ans">絶えまない戦い</span></div>
+<div class="gi"><b class="e">in modern times</b> <span class="j ans">現代では</span></div>
+<div class="gi"><b class="e">in the next few years</b> <span class="j ans">今後数年で（問5④）</span></div>
+</div>
+
+<div class="warn">
+<h3>⚠ 単語の補足：シス単に載っているけど、本文では別の意味の語</h3>
+<table class="colW"><thead><tr><th></th><th>単語</th><th>シス単の訳</th><th>本文での意味</th></tr></thead><tbody>
+<tr data-k="W-population"><td class="ck"><button class="cb" data-k="W-population" aria-label="覚えた"></button></td><td class="w">population <span class="no">No.401</span></td><td class="m">人口</td><td class="x"><b class="ans">（生物の）個体数、生息数</b>　<i>the mosquito population</i></td></tr>
+<tr data-k="W-transmit"><td class="ck"><button class="cb" data-k="W-transmit" aria-label="覚えた"></button></td><td class="w">transmit <span class="no">No.636</span></td><td class="m">～を送る、伝える</td><td class="x"><b class="ans">（病気を）うつす、媒介する</b>　<i>transmit serious diseases</i>／問4B</td></tr>
+<tr data-k="W-male"><td class="ck"><button class="cb" data-k="W-male" aria-label="覚えた"></button></td><td class="w">male <span class="no">No.274</span></td><td class="m">男の</td><td class="x"><b class="ans">オス（の）</b>　<i>the male mosquitoes</i>　⇔ female（メス）</td></tr>
+<tr data-k="W-mate"><td class="ck"><button class="cb" data-k="W-mate" aria-label="覚えた"></button></td><td class="w">mate <span class="no">No.444</span></td><td class="m">連れ合い</td><td class="x"><b class="ans">動詞「交尾する」</b>　<i>When the males mate with females</i></td></tr>
+<tr data-k="W-mature"><td class="ck"><button class="cb" data-k="W-mature" aria-label="覚えた"></button></td><td class="w">mature <span class="no">No.805</span></td><td class="m">成熟した</td><td class="x"><b class="ans">動詞「成熟する、成虫になる」</b>　<i>After maturing</i>／<i>Failure to mature</i>（スライド5）</td></tr>
+<tr data-k="W-chemical"><td class="ck"><button class="cb" data-k="W-chemical" aria-label="覚えた"></button></td><td class="w">chemical <span class="no">No.282</span></td><td class="m">化学的な</td><td class="x"><b class="ans">名詞「化学物質」</b>　<i>the use of industrial chemicals</i></td></tr>
+<tr data-k="W-impact"><td class="ck"><button class="cb" data-k="W-impact" aria-label="覚えた"></button></td><td class="w">impact <span class="no">No.242</span></td><td class="m">影響、衝撃</td><td class="x"><b class="ans">動詞「～に影響を与える」</b>　<i>negatively impact the ecosystem</i></td></tr>
+<tr data-k="W-encourage"><td class="ck"><button class="cb" data-k="W-encourage" aria-label="覚えた"></button></td><td class="w">encourage <span class="no">No.42</span></td><td class="m">はげます</td><td class="x"><b class="ans">encouraging＝有望な、期待が持てる</b>　<i>seem to be encouraging</i></td></tr>
+<tr data-k="W-apply"><td class="ck"><button class="cb" data-k="W-apply" aria-label="覚えた"></button></td><td class="w">apply <span class="no">No.53</span></td><td class="m">当てはまる；申し込む</td><td class="x"><b class="ans">～を用いる、適用する</b>　<i>apply traditional methods</i>（問2①）</td></tr>
+<tr data-k="W-establish"><td class="ck"><button class="cb" data-k="W-establish" aria-label="覚えた"></button></td><td class="w">establish <span class="no">No.45</span></td><td class="m">～を設立する</td><td class="x"><b class="ans">（基準・法律を）定める</b>　<i>establish new standards and laws</i>（問2②）</td></tr>
+<tr data-k="W-tension"><td class="ck"><button class="cb" data-k="W-tension" aria-label="覚えた"></button></td><td class="w">tension <span class="no">No.1004</span></td><td class="m">緊張</td><td class="x"><b class="ans">張力</b>　<i>surface tension</i>（表面張力）</td></tr>
+<tr data-k="W-modify"><td class="ck"><button class="cb" data-k="W-modify" aria-label="覚えた"></button></td><td class="w">modify <span class="no">No.903</span></td><td class="m">～を修正する</td><td class="x"><b class="ans">genetically modified＝遺伝子組み換えの</b>　<i>genetic modification</i></td></tr>
+<tr data-k="W-produce"><td class="ck"><button class="cb" data-k="W-produce" aria-label="覚えた"></button></td><td class="w">produce <span class="no">No.334</span></td><td class="m">～を生産する</td><td class="x"><b class="ans">（卵を）産む</b>　<i>the eggs that they produce</i></td></tr>
+<tr data-k="W-found"><td class="ck"><button class="cb" data-k="W-found" aria-label="覚えた"></button></td><td class="w">found <span class="no">No.637</span></td><td class="m">～を創立する</td><td class="x"><b class="ans">find の過去分詞</b>　<i>is found naturally in</i>（～に自然に存在する）</td></tr>
+</tbody></table>
+</div>
+
+<p class="foot">シス単に載っている語：この問題全体（本文・設問）で 96 語。<br>出典：令和8年度 大学入学共通テスト 追試験 英語（リーディング）第7問。</p>
+</div>
+
+<script>
+(function () {
+  var KEY = "kyotsu-r8-tsuishi-q7-vocab-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".cb"));
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function update() {
+    var n = 0;
+    boxes.forEach(function (b) {
+      var on = !!saved[b.dataset.k];
+      b.closest("tr").classList.toggle("done", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) n++;
+    });
+    document.getElementById("cnt").textContent = n;
+    document.getElementById("tot").textContent = boxes.length;
+    document.getElementById("met").style.width = (boxes.length ? 100 * n / boxes.length : 0) + "%";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var k = b.dataset.k;
+      if (saved[k]) delete saved[k]; else saved[k] = 1;
+      save(); update();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!confirm("チェックをすべて外しますか？")) return;
+    saved = {}; save(); update();
+  });
+  var q = document.getElementById("quiz");
+  q.addEventListener("click", function () {
+    var on = !document.body.classList.contains("quiz");
+    document.body.classList.toggle("quiz", on);
+    q.setAttribute("aria-pressed", on ? "true" : "false");
+    q.textContent = on ? "意味を表示" : "意味を隠す";
+    document.querySelectorAll(".show").forEach(function (e) { e.classList.remove("show"); });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!document.body.classList.contains("quiz")) return;
+    var a = ev.target.closest(".ans");
+    if (a) a.classList.toggle("show");
+  });
+  update();
+})();
+</script>
+</body>
+</html>
