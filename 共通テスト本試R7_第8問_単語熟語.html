@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>共通テスト本試R7 第8問 Space Exploration 単語・熟語</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef0f4; color: #111; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; background: #fff; padding: 18px 22px 40px; min-height: 100vh; }
+i { font-family: "Times New Roman", Times, serif; font-size: 15.5px; color: #555; }
+.hd { border-bottom: 3px solid #1a1a2e; padding-bottom: 4px; margin-bottom: 8px; }
+.sub { font-size: 12px; color: #333; }
+h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
+h1 .en { font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: bold; font-size: 25px; margin-right: 10px; }
+.note { font-size: 13px; margin: 0 0 6px; }
+.bar { position: sticky; top: 0; z-index: 5; background: #1a1a2e; color: #fff; margin: 8px -22px 10px; padding: 8px 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.bar .prog { font-weight: 700; margin-right: auto; }
+.bar .meter { display: inline-block; width: 110px; height: 7px; background: #4a4a63; border-radius: 4px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+.bar .meter span { display: block; height: 100%; width: 0; background: #ffd34d; transition: width .2s; }
+.bar button, .bar a { font: inherit; font-size: 12.5px; color: #1a1a2e; background: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+.bar button[aria-pressed="true"] { background: #ffd34d; font-weight: 700; }
+.hint { display: none; font-size: 12.5px; color: #8a5a00; background: #fff6d9; border-radius: 6px; padding: 5px 10px; margin: -4px 0 8px; }
+body.quiz .hint { display: block; }
+h2 { font-size: 18px; font-weight: 800; margin: 18px 0 4px; display: flex; align-items: center; gap: 9px; }
+h2 .n { background: #1a1a2e; color: #fff; border-radius: 4px; padding: 0 10px; font-size: 15px; }
+h3 { font-size: 15.5px; font-weight: 800; margin: 14px 0 3px; border-left: 5px solid #1a1a2e; padding-left: 8px; }
+h3 small { font-size: 12px; font-weight: 400; color: #444; margin-left: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11.5px; color: #444; text-align: left; font-weight: 700; padding: 0 6px 2px; border-bottom: 1.5px solid #111; }
+td { padding: 4px 6px; border-bottom: 1px solid #d9d9de; vertical-align: baseline; }
+tbody tr:nth-child(even) td { background: #f3f4f7; }
+td.ck { width: 34px; padding: 2px 4px; vertical-align: middle; }
+.cb { width: 24px; height: 24px; border: 2px solid #9a9aa8; border-radius: 5px; background: #fff; cursor: pointer; padding: 0; display: block; }
+tr.done .cb, .gi.done .cb { background: #1a1a2e; border-color: #1a1a2e; }
+tr.done .cb::after, .gi.done .cb::after { content: "✓"; color: #ffd34d; font-weight: 800; font-size: 16px; line-height: 20px; display: block; text-align: center; }
+tr.done td.w, tr.done td.m, tr.done td.x { opacity: .45; }
+td.w { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 17px; white-space: nowrap; }
+td.w i { font-size: 17px; color: #111; }
+td.x { font-size: 13px; }
+.colA td.w, .colB td.w { width: 200px; } .colA td.m { width: 220px; } .colB td.m { width: 200px; }
+.colP td.w { width: 245px; } .colP td.m { width: 250px; }
+.colW td.w { width: 160px; } .colW td.m { width: 110px; }
+.no { font-family: "Hiragino Sans", sans-serif; font-weight: 400; font-size: 11px; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; border-top: 1.5px solid #111; }
+.gi { padding: 4px 2px; border-bottom: 1px solid #e2e2e6; font-size: 13px; }
+b.e { font-family: "Times New Roman", Times, serif; font-size: 16px; }
+b.e i { color: #111; font-size: 16px; }
+.warn { border: 2px solid #1a1a2e; border-radius: 6px; padding: 4px 10px 8px; margin-top: 18px; }
+.warn h3 { border: none; padding-left: 0; }
+.foot { font-size: 12px; color: #555; margin-top: 18px; border-top: 1px solid #ccc; padding-top: 8px; }
+/* 意味を隠すモード */
+body.quiz .ans { color: transparent !important; background: #dfe2ea; border-radius: 4px; cursor: pointer; user-select: none; }
+body.quiz .ans * { color: transparent !important; }
+body.quiz .show .ans, body.quiz .ans.show { color: #111 !important; background: #fff1b8; }
+body.quiz .show .ans *, body.quiz .ans.show * { color: inherit !important; }
+/* スマホ */
+@media (max-width: 700px) {
+  .wrap { padding: 12px 12px 40px; }
+  .bar { margin: 8px -12px 10px; padding: 8px 12px; }
+  h1 { font-size: 18px; } h1 .en { font-size: 20px; display: block; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 34px 1fr; column-gap: 6px; padding: 6px 2px; border-bottom: 1px solid #d9d9de; }
+  tbody tr:nth-child(even) { background: #f3f4f7; }
+  tbody tr:nth-child(even) td { background: transparent; }
+  td { display: block; border: none; padding: 1px 0; width: auto !important; }
+  td.ck { grid-row: span 3; }
+  td.w { white-space: normal; }
+  td.m { font-size: 14px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd">
+  <div class="sub">令和7年度 大学入学共通テスト 本試験 英語リーディング 第8問</div>
+  <h1><span class="en">A Reconsideration of Space Exploration</span>単語・熟語</h1>
+</div>
+<p class="note"><b>シス単</b>＝システム英単語 5訂版の見出し語（No.1〜2027）。このページは<b>シス単に載っていない語</b>と、<b>覚える必要の度合い</b>をまとめたもの。覚えたら □ をタップしてチェック（この端末に保存されます）。</p>
+
+<div class="bar">
+  <span class="prog">覚えた <span id="cnt">0</span> / <span id="tot">0</span><span class="meter"><span id="met"></span></span></span>
+  <button id="quiz" aria-pressed="false">意味を隠す</button>
+  <button id="reset">チェックを外す</button>
+</div>
+<p class="hint">意味の部分をタップすると答えが見えます。もう一度タップで隠れます。</p>
+
+<h2><span class="n">1</span>シス単に出ていない単語</h2>
+<h3>A　覚えるべき語<small>入試によく出るのにシス単の見出し語にない</small></h3>
+<table class="colA"><thead><tr><th></th><th>単語</th><th>本文での意味</th><th>本文での形・メモ</th></tr></thead><tbody>
+<tr data-k="A-astronaut"><td class="ck"><button class="cb" data-k="A-astronaut" aria-label="覚えた"></button></td><td class="w">astronaut</td><td class="m ans">宇宙飛行士</td><td class="x"><i>19 of 652 astronauts have died on the job</i></td></tr>
+<tr data-k="A-spacecraft"><td class="ck"><button class="cb" data-k="A-spacecraft" aria-label="覚えた"></button></td><td class="w">spacecraft</td><td class="m ans">宇宙船</td><td class="x"><i>one spacecraft launch</i>／<i>More and more spacecraft are being sent</i>　※単複同形</td></tr>
+<tr data-k="A-humanity"><td class="ck"><button class="cb" data-k="A-humanity" aria-label="覚えた"></button></td><td class="w">humanity</td><td class="m ans">人類</td><td class="x"><i>humanity’s scientific and technical knowledge</i>／<i>conquer Earth and humanity</i></td></tr>
+<tr data-k="A-scientific-technical"><td class="ck"><button class="cb" data-k="A-scientific-technical" aria-label="覚えた"></button></td><td class="w">scientific / technical</td><td class="m ans">科学の／技術の</td><td class="x"><i>scientific and technical knowledge</i></td></tr>
+<tr data-k="A-intelligent"><td class="ck"><button class="cb" data-k="A-intelligent" aria-label="覚えた"></button></td><td class="w">intelligent</td><td class="m ans">知能のある、知的な</td><td class="x"><i>our nearest intelligent aliens</i>（知的生命体の宇宙人）</td></tr>
+<tr data-k="A-physicist-journalist-lawyer"><td class="ck"><button class="cb" data-k="A-physicist-journalist-lawyer" aria-label="覚えた"></button></td><td class="w">physicist / journalist / lawyer</td><td class="m ans">物理学者／記者／弁護士</td><td class="x"><i>the famous physicist</i>　※physics（物理学）／Meilin (journalist)／Naomi (lawyer)</td></tr>
+<tr data-k="A-workplace"><td class="ck"><button class="cb" data-k="A-workplace" aria-label="覚えた"></button></td><td class="w">workplace</td><td class="m ans">職場</td><td class="x"><i>the highest rates of death in the workplace</i></td></tr>
+<tr data-k="A-fatality-fatal"><td class="ck"><button class="cb" data-k="A-fatality-fatal" aria-label="覚えた"></button></td><td class="w">fatality / fatal</td><td class="m ans">死亡（者）／命にかかわる</td><td class="x"><i>a fatality rate of 2.9%</i>（死亡率）</td></tr>
+<tr data-k="A-average"><td class="ck"><button class="cb" data-k="A-average" aria-label="覚えた"></button></td><td class="w">average</td><td class="m ans">平均（の）</td><td class="x"><i>at above-average salaries</i>／<i>are above average</i>（問2②）</td></tr>
+<tr data-k="A-salary"><td class="ck"><button class="cb" data-k="A-salary" aria-label="覚えた"></button></td><td class="w">salary</td><td class="m ans">給料</td><td class="x"><i>salaries for people working in the industry</i>（問2②）</td></tr>
+<tr data-k="A-growth"><td class="ck"><button class="cb" data-k="A-growth" aria-label="覚えた"></button></td><td class="w">growth</td><td class="m ans">成長</td><td class="x"><i>economic growth</i>（経済成長）※grow（成長する）</td></tr>
+<tr data-k="A-firm"><td class="ck"><button class="cb" data-k="A-firm" aria-label="覚えた"></button></td><td class="w">firm</td><td class="m ans">会社</td><td class="x"><i>more private firms</i>　※形容詞「堅い、しっかりした」も（多義語）</td></tr>
+<tr data-k="A-global-worldwide"><td class="ck"><button class="cb" data-k="A-global-worldwide" aria-label="覚えた"></button></td><td class="w">global / worldwide</td><td class="m ans">世界的な／世界中の・で</td><td class="x"><i>global cooperation</i>（問2④）／<i>Government investment worldwide</i>（グラフ）</td></tr>
+<tr data-k="A-amount"><td class="ck"><button class="cb" data-k="A-amount" aria-label="覚えた"></button></td><td class="w">amount</td><td class="m ans">量、額</td><td class="x"><i>the total amount of money</i>　※不可算名詞に使う</td></tr>
+<tr data-k="A-address"><td class="ck"><button class="cb" data-k="A-address" aria-label="覚えた"></button></td><td class="w">address</td><td class="m ans">（問題）に取り組む、対処する</td><td class="x"><i>required to address some of the world’s most important issues</i>／<i>must be addressed</i>（問3③）　※名詞「住所；演説」も</td></tr>
+<tr data-k="A-issue"><td class="ck"><button class="cb" data-k="A-issue" aria-label="覚えた"></button></td><td class="w">issue</td><td class="m ans">問題、課題</td><td class="x"><i>the world’s most important issues</i>　※動詞「～を発行する」も</td></tr>
+<tr data-k="A-hunger"><td class="ck"><button class="cb" data-k="A-hunger" aria-label="覚えた"></button></td><td class="w">hunger</td><td class="m ans">飢え、飢餓</td><td class="x"><i>relieving hunger</i>（グラフ）／<i>reduce hunger</i>（問5①）</td></tr>
+<tr data-k="A-relieve"><td class="ck"><button class="cb" data-k="A-relieve" aria-label="覚えた"></button></td><td class="w">relieve</td><td class="m ans">（苦痛など）を和らげる</td><td class="x"><i>relieving hunger</i>（グラフ）　※relief（安心；救済）</td></tr>
+<tr data-k="A-inequality"><td class="ck"><button class="cb" data-k="A-inequality" aria-label="覚えた"></button></td><td class="w">inequality</td><td class="m ans">不平等、格差</td><td class="x"><i>educational inequality</i>（問5③）⇔ equality</td></tr>
+<tr data-k="A-damage"><td class="ck"><button class="cb" data-k="A-damage" aria-label="覚えた"></button></td><td class="w">damage</td><td class="m ans">～に損害を与える；損害</td><td class="x"><i>space exploration is damaging the thermosphere</i>／<i>damaging outer space</i>（問4①）</td></tr>
+<tr data-k="A-pose"><td class="ck"><button class="cb" data-k="A-pose" aria-label="覚えた"></button></td><td class="w">pose</td><td class="m ans">（危険・問題など）をもたらす</td><td class="x"><i>This poses a risk to future spaceflight</i>／<i>Space debris poses risks to humans</i>（問4③）</td></tr>
+<tr data-k="A-update"><td class="ck"><button class="cb" data-k="A-update" aria-label="覚えた"></button></td><td class="w">update</td><td class="m ans">～を新しくする、更新する</td><td class="x"><i>update spacecraft with new engines</i>（問4②）</td></tr>
+<tr data-k="A-observation"><td class="ck"><button class="cb" data-k="A-observation" aria-label="覚えた"></button></td><td class="w">observation</td><td class="m ans">観測、観察</td><td class="x"><i>astronomical observation</i>（天体観測）※observe（～を観察する）</td></tr>
+<tr data-k="A-critical"><td class="ck"><button class="cb" data-k="A-critical" aria-label="覚えた"></button></td><td class="w">critical</td><td class="m ans">きわめて重要な、重大な</td><td class="x"><i>Caution is critical.</i>（問1①）　※「批判的な」も（多義語）</td></tr>
+<tr data-k="A-outline"><td class="ck"><button class="cb" data-k="A-outline" aria-label="覚えた"></button></td><td class="w">outline</td><td class="m ans">概要、アウトライン</td><td class="x"><i>Create an outline of your essay</i>／<i>Essay outline</i></td></tr>
+<tr data-k="A-greenhouse-effect"><td class="ck"><button class="cb" data-k="A-greenhouse-effect" aria-label="覚えた"></button></td><td class="w">greenhouse effect</td><td class="m ans">温室効果</td><td class="x"><i>The contribution to the greenhouse effect</i></td></tr>
+</tbody></table>
+
+<h3>B　シス単の語の「仲間」<small>元の語を知っていれば意味が推測できる</small></h3>
+<table class="colB"><thead><tr><th></th><th>本文の語</th><th>意味</th><th>元になるシス単の語</th></tr></thead><tbody>
+<tr data-k="B-exploration"><td class="ck"><button class="cb" data-k="B-exploration" aria-label="覚えた"></button></td><td class="w">exploration</td><td class="m ans">探検、探査</td><td class="x"><i>explore</i>（～を探検する）No.382　<i>space exploration</i>（宇宙開発・宇宙探査）</td></tr>
+<tr data-k="B-invention"><td class="ck"><button class="cb" data-k="B-invention" aria-label="覚えた"></button></td><td class="w">invention</td><td class="m ans">発明（品）</td><td class="x"><i>invent</i>（～を発明する）No.360　<i>many new inventions</i></td></tr>
+<tr data-k="B-existence"><td class="ck"><button class="cb" data-k="B-existence" aria-label="覚えた"></button></td><td class="w">existence</td><td class="m ans">存在</td><td class="x"><i>exist</i>（存在する）No.335　<i>evidence of the existence of humans</i></td></tr>
+<tr data-k="B-survival"><td class="ck"><button class="cb" data-k="B-survival" aria-label="覚えた"></button></td><td class="w">survival</td><td class="m ans">生存</td><td class="x"><i>survive</i>（生き残る）No.67　<i>too low for human survival</i></td></tr>
+<tr data-k="B-cooperation"><td class="ck"><button class="cb" data-k="B-cooperation" aria-label="覚えた"></button></td><td class="w">cooperation</td><td class="m ans">協力</td><td class="x"><i>cooperate</i>（協力する）No.895　<i>international cooperation</i></td></tr>
+<tr data-k="B-coordination"><td class="ck"><button class="cb" data-k="B-coordination" aria-label="覚えた"></button></td><td class="w">coordination</td><td class="m ans">調整、連携</td><td class="x"><i>coordinate</i>（合わせる）No.1438　<i>coordination among countries</i>（問2③）</td></tr>
+<tr data-k="B-commercial"><td class="ck"><button class="cb" data-k="B-commercial" aria-label="覚えた"></button></td><td class="w">commercial</td><td class="m ans">商業の、営利目的の</td><td class="x"><i>commerce</i>（商業）No.1539　<i>for commercial reasons</i></td></tr>
+<tr data-k="B-economic"><td class="ck"><button class="cb" data-k="B-economic" aria-label="覚えた"></button></td><td class="w">economic</td><td class="m ans">経済の</td><td class="x"><i>economy</i>（経済）No.197　<i>economic growth</i>　※economical は「節約になる、安い」</td></tr>
+<tr data-k="B-colonize-colonization"><td class="ck"><button class="cb" data-k="B-colonize-colonization" aria-label="覚えた"></button></td><td class="w">colonize / colonization</td><td class="m ans">～を植民地化する／植民（地化）</td><td class="x"><i>colony</i>（植民地）No.963　<i>colonize parts of the moon or Mars</i></td></tr>
+<tr data-k="B-threat"><td class="ck"><button class="cb" data-k="B-threat" aria-label="覚えた"></button></td><td class="w">threat</td><td class="m ans">脅威</td><td class="x"><i>threaten</i>（～を脅迫する）No.615　<i>the greatest threat</i>　※こちらは動詞が見出し語</td></tr>
+<tr data-k="B-likelihood"><td class="ck"><button class="cb" data-k="B-likelihood" aria-label="覚えた"></button></td><td class="w">likelihood</td><td class="m ans">可能性、見込み</td><td class="x"><i>likely</i>（ありそうな）No.256　<i>the greater the likelihood</i></td></tr>
+<tr data-k="B-invasion"><td class="ck"><button class="cb" data-k="B-invasion" aria-label="覚えた"></button></td><td class="w">invasion</td><td class="m ans">侵略、侵入</td><td class="x"><i>invade</i>（～に侵入する）No.902　<i>alien invasion</i>（問3③）</td></tr>
+<tr data-k="B-emit"><td class="ck"><button class="cb" data-k="B-emit" aria-label="覚えた"></button></td><td class="w">emit</td><td class="m ans">～を排出する、出す</td><td class="x"><i>emission</i>（排出）No.1102　<i>emits 200-300 tons of CO₂</i>　※こちらは名詞が見出し語</td></tr>
+<tr data-k="B-pollute"><td class="ck"><button class="cb" data-k="B-pollute" aria-label="覚えた"></button></td><td class="w">pollute</td><td class="m ans">～を汚染する</td><td class="x"><i>pollution</i>（汚染）No.469　<i>is polluting the environment</i>（問4④）※名詞が見出し語</td></tr>
+<tr data-k="B-improper"><td class="ck"><button class="cb" data-k="B-improper" aria-label="覚えた"></button></td><td class="w">improper</td><td class="m ans">不適切な</td><td class="x"><i>proper</i>（適切な）No.275　<i>improper commercial or military use</i></td></tr>
+<tr data-k="B-insignificant"><td class="ck"><button class="cb" data-k="B-insignificant" aria-label="覚えた"></button></td><td class="w">insignificant</td><td class="m ans">取るに足らない、わずかな</td><td class="x"><i>significant</i>（重要な）No.280　<i>are not insignificant</i>（無視できない）</td></tr>
+<tr data-k="B-invaluable"><td class="ck"><button class="cb" data-k="B-invaluable" aria-label="覚えた"></button></td><td class="w">invaluable</td><td class="m ans">非常に価値がある</td><td class="x"><i>value</i>（価値）No.179　<i>Invention is invaluable.</i>（問1②）※「価値がない」ではない！</td></tr>
+<tr data-k="B-prioritize"><td class="ck"><button class="cb" data-k="B-prioritize" aria-label="覚えた"></button></td><td class="w">prioritize</td><td class="m ans">～を優先する</td><td class="x"><i>priority</i>（優先）No.1001　<i>prioritize other things over exploring space</i></td></tr>
+<tr data-k="B-costly"><td class="ck"><button class="cb" data-k="B-costly" aria-label="覚えた"></button></td><td class="w">costly</td><td class="m ans">費用のかかる</td><td class="x"><i>cost</i>（～を要する）No.20　<i>getting more and more costly</i>　※-ly でも形容詞</td></tr>
+<tr data-k="B-primary"><td class="ck"><button class="cb" data-k="B-primary" aria-label="覚えた"></button></td><td class="w">primary</td><td class="m ans">初等の；主要な</td><td class="x"><i>prime</i>（最も重要な、主要な）No.811　<i>primary education</i>（初等教育）（問5①）</td></tr>
+</tbody></table>
+
+<h3>C　覚えなくてよい語<small>専門用語・この文章だけの語。読むときに意味がわかれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">laser eye surgery</b> <span class="j ans">レーザーによる目の手術（視力矯正）</span></div>
+<div class="gi"><b class="e">freeze-dried food</b> <span class="j ans">フリーズドライ食品</span></div>
+<div class="gi"><b class="e">wireless headset</b> <span class="j ans">ワイヤレスヘッドセット</span></div>
+<div class="gi"><b class="e">computer mouse</b> <span class="j ans">（パソコンの）マウス</span></div>
+<div class="gi"><b class="e">NASA</b> <span class="j ans">アメリカ航空宇宙局</span></div>
+<div class="gi"><b class="e">the International Space Station</b> <span class="j ans">国際宇宙ステーション（ISS）</span></div>
+<div class="gi"><b class="e">CEO</b> <span class="j ans">最高経営責任者（社長）</span></div>
+<div class="gi"><b class="e">Stephen Hawking</b> <span class="j ans">スティーヴン・ホーキング（英国の物理学者）</span></div>
+<div class="gi"><b class="e">Mars</b> <span class="j ans">火星</span></div>
+<div class="gi"><b class="e">militarization</b> <span class="j ans">軍事化</span></div>
+<div class="gi"><b class="e">thermosphere</b> <span class="j ans">熱圏（地球に近い宇宙空間）</span></div>
+<div class="gi"><b class="e">CO₂</b> <span class="j ans">二酸化炭素</span></div>
+<div class="gi"><b class="e">spaceflight</b> <span class="j ans">宇宙飛行</span></div>
+<div class="gi"><b class="e">softball</b> <span class="j ans">ソフトボール（の球）</span></div>
+<div class="gi"><b class="e">km/h</b> <span class="j ans">時速～キロ（kilometers per hour）</span></div>
+</div>
+
+<h2><span class="n">2</span>熟語</h2>
+<h3>①　入試標準の熟語<small>覚えるべき</small></h3>
+<table class="colP"><thead><tr><th></th><th>熟語</th><th>意味</th><th>本文での形</th></tr></thead><tbody>
+<tr data-k="P-work-on"><td class="ck"><button class="cb" data-k="P-work-on" aria-label="覚えた"></button></td><td class="w">work on ～</td><td class="m ans">～に取り組む</td><td class="x"><i>You are working on an essay about space exploration.</i>（指示文）</td></tr>
+<tr data-k="P-a-range-of"><td class="ck"><button class="cb" data-k="P-a-range-of" aria-label="覚えた"></button></td><td class="w">a range of ～</td><td class="m ans">さまざまな～</td><td class="x"><i>Read a range of opinions</i></td></tr>
+<tr data-k="P-take-a-position-on"><td class="ck"><button class="cb" data-k="P-take-a-position-on" aria-label="覚えた"></button></td><td class="w">take a position on ～</td><td class="m ans">～について立場を決める</td><td class="x"><i>Take a position on space exploration.</i></td></tr>
+<tr data-k="P-lead-to"><td class="ck"><button class="cb" data-k="P-lead-to" aria-label="覚えた"></button></td><td class="w">lead to ～</td><td class="m ans">～につながる、～をもたらす</td><td class="x"><i>All this research has led to many new inventions</i></td></tr>
+<tr data-k="P-come-out-of"><td class="ck"><button class="cb" data-k="P-come-out-of" aria-label="覚えた"></button></td><td class="w">come out of ～</td><td class="m ans">～から生まれる</td><td class="x"><i>examples that have come out of space research</i></td></tr>
+<tr data-k="P-prove-to-be-c"><td class="ck"><button class="cb" data-k="P-prove-to-be-c" aria-label="覚えた"></button></td><td class="w">prove (to be) C</td><td class="m ans">Cだとわかる、判明する</td><td class="x"><i>the invention that has proven the most useful</i></td></tr>
+<tr data-k="P-rely-on"><td class="ck"><button class="cb" data-k="P-rely-on" aria-label="覚えた"></button></td><td class="w">rely on ～</td><td class="m ans">～に頼る、依存する</td><td class="x"><i>Much space exploration relies on international cooperation</i></td></tr>
+<tr data-k="P-being"><td class="ck"><button class="cb" data-k="P-being" aria-label="覚えた"></button></td><td class="w">名詞＋being ～</td><td class="m ans">（名詞）は～であるが（独立分詞構文）</td><td class="x"><i>a good example being the International Space Station</i>（その好例が国際宇宙ステーションである）</td></tr>
+<tr data-k="P-involved"><td class="ck"><button class="cb" data-k="P-involved" aria-label="覚えた"></button></td><td class="w">名詞＋involved</td><td class="m ans">関係する～、伴う～（後ろから修飾）</td><td class="x"><i>to share the huge costs involved</i>（かかる莫大な費用を分担する）</td></tr>
+<tr data-k="P-be-anything-like"><td class="ck"><button class="cb" data-k="P-be-anything-like" aria-label="覚えた"></button></td><td class="w">be anything like ～</td><td class="m ans">少しでも～に似ている</td><td class="x"><i>If our nearest intelligent aliens are anything like us</i>　※not anything like ～＝全く～に似ていない</td></tr>
+<tr data-k="P-be-associated-with"><td class="ck"><button class="cb" data-k="P-be-associated-with" aria-label="覚えた"></button></td><td class="w">be associated with ～</td><td class="m ans">～と関連している</td><td class="x"><i>the greatest threat associated with space exploration</i></td></tr>
+<tr data-k="P-the-the"><td class="ck"><button class="cb" data-k="P-the-the" aria-label="覚えた"></button></td><td class="w">the 比較級 ～, the 比較級 …</td><td class="m ans">～すればするほど、ますます…</td><td class="x"><i>The deeper into space we travel, the greater the likelihood …</i></td></tr>
+<tr data-k="P-a-if-not-b"><td class="ck"><button class="cb" data-k="P-a-if-not-b" aria-label="覚えた"></button></td><td class="w">A, if not B</td><td class="m ans">Bとは言わないまでもA</td><td class="x"><i>space is no different, if not worse</i>（悪いとは言わないまでも全く同じ）</td></tr>
+<tr data-k="P-or-so"><td class="ck"><button class="cb" data-k="P-or-so" aria-label="覚えた"></button></td><td class="w">～ or so</td><td class="m ans">～かそこら、～くらい</td><td class="x"><i>just 10,000 meters or so above the surface of the Earth</i></td></tr>
+<tr data-k="P-on-the-job"><td class="ck"><button class="cb" data-k="P-on-the-job" aria-label="覚えた"></button></td><td class="w">on the job</td><td class="m ans">仕事中に、勤務中に</td><td class="x"><i>19 of 652 astronauts have died on the job</i></td></tr>
+<tr data-k="P-contribute-to"><td class="ck"><button class="cb" data-k="P-contribute-to" aria-label="覚えた"></button></td><td class="w">contribute to ～</td><td class="m ans">① ～に貢献する ② ～の一因となる</td><td class="x"><i>contributed hugely to economic growth</i>／<i>The contribution to the greenhouse effect</i></td></tr>
+<tr data-k="P-it-is-estimated-that-s-v"><td class="ck"><button class="cb" data-k="P-it-is-estimated-that-s-v" aria-label="覚えた"></button></td><td class="w">It is estimated that S V</td><td class="m ans">～と推定されている</td><td class="x"><i>it is estimated that it has contributed $7.7 billion in taxes</i></td></tr>
+<tr data-k="P-outer-space"><td class="ck"><button class="cb" data-k="P-outer-space" aria-label="覚えた"></button></td><td class="w">outer space</td><td class="m ans">宇宙空間</td><td class="x"><i>exploring outer space</i>／<i>military use of outer space</i></td></tr>
+<tr data-k="P-make-a-connection-between-a-and-b"><td class="ck"><button class="cb" data-k="P-make-a-connection-between-a-and-b" aria-label="覚えた"></button></td><td class="w">make a connection between A and B</td><td class="m ans">AとBを結びつける</td><td class="x"><i>make a direct connection between space exploration and environmental problems</i></td></tr>
+<tr data-k="P-cause-o-to-do"><td class="ck"><button class="cb" data-k="P-cause-o-to-do" aria-label="覚えた"></button></td><td class="w">cause O to <i>do</i></td><td class="m ans">Oに～させる（原因となる）</td><td class="x"><i>is causing the Earth’s temperature to rise</i></td></tr>
+<tr data-k="P-on-the-rise"><td class="ck"><button class="cb" data-k="P-on-the-rise" aria-label="覚えた"></button></td><td class="w">on the rise</td><td class="m ans">増加して</td><td class="x"><i>The quantity of space debris … is on the rise.</i></td></tr>
+<tr data-k="P-pose-a-risk-to"><td class="ck"><button class="cb" data-k="P-pose-a-risk-to" aria-label="覚えた"></button></td><td class="w">pose a risk to ～</td><td class="m ans">～に危険をもたらす</td><td class="x"><i>This poses a risk to future spaceflight</i></td></tr>
+<tr data-k="P-up-to"><td class="ck"><button class="cb" data-k="P-up-to" aria-label="覚えた"></button></td><td class="w">up to ～</td><td class="m ans">最大～まで</td><td class="x"><i>travel at speeds of up to 28,000 km/h</i></td></tr>
+<tr data-k="P-expose-a-to-b"><td class="ck"><button class="cb" data-k="P-expose-a-to-b" aria-label="覚えた"></button></td><td class="w">expose A to B</td><td class="m ans">AをBにさらす</td><td class="x"><i>exposes people to a lot of danger</i>（問3②）</td></tr>
+<tr data-k="P-compare-a-with-b-compared-with"><td class="ck"><button class="cb" data-k="P-compare-a-with-b-compared-with" aria-label="覚えた"></button></td><td class="w">compare A with B / compared with ～</td><td class="m ans">AをBと比べる／～と比べて</td><td class="x"><i>compares this cost with the annual budgets</i>／<i>compared with other jobs</i>（問3④）</td></tr>
+<tr data-k="P-now-that-s-v"><td class="ck"><button class="cb" data-k="P-now-that-s-v" aria-label="覚えた"></button></td><td class="w">now that S V</td><td class="m ans">今や～なので</td><td class="x"><i>Now that you have understood the various opinions</i>（問3）</td></tr>
+<tr data-k="P-the-order-does-not-matter"><td class="ck"><button class="cb" data-k="P-the-order-does-not-matter" aria-label="覚えた"></button></td><td class="w">The order does not matter.</td><td class="m ans">順序は問わない</td><td class="x"><i>(the order does not matter)</i>（問3）　※matter＝動詞「重要である」</td></tr>
+<tr data-k="P-without-doubt"><td class="ck"><button class="cb" data-k="P-without-doubt" aria-label="覚えた"></button></td><td class="w">without doubt</td><td class="m ans">疑いなく、間違いなく</td><td class="x"><i>Space exploration is without doubt on the frontline of science</i></td></tr>
+<tr data-k="P-prioritize-a-over-b"><td class="ck"><button class="cb" data-k="P-prioritize-a-over-b" aria-label="覚えた"></button></td><td class="w">prioritize A over B</td><td class="m ans">BよりAを優先する</td><td class="x"><i>prioritize other things over exploring space</i></td></tr>
+<tr data-k="P-upon-consideration-of"><td class="ck"><button class="cb" data-k="P-upon-consideration-of" aria-label="覚えた"></button></td><td class="w">upon consideration of ～</td><td class="m ans">～をよく考えたうえで</td><td class="x"><i>Upon consideration of all its aspects</i></td></tr>
+<tr data-k="P-due-to"><td class="ck"><button class="cb" data-k="P-due-to" aria-label="覚えた"></button></td><td class="w">due to ～</td><td class="m ans">～のために、～が原因で</td><td class="x"><i>due to potential collision with airplanes</i>（問4③）</td></tr>
+<tr data-k="P-gain-popularity"><td class="ck"><button class="cb" data-k="P-gain-popularity" aria-label="覚えた"></button></td><td class="w">gain popularity</td><td class="m ans">人気が高まる</td><td class="x"><i>is gaining popularity</i>（問2②）</td></tr>
+<tr data-k="P-not-only-a-but-also-b"><td class="ck"><button class="cb" data-k="P-not-only-a-but-also-b" aria-label="覚えた"></button></td><td class="w">not only A but also B</td><td class="m ans">AだけでなくBも</td><td class="x"><i>could not only reduce hunger but also make primary education available</i>（問5①）</td></tr>
+<tr data-k="P-make-a-available"><td class="ck"><button class="cb" data-k="P-make-a-available" aria-label="覚えた"></button></td><td class="w">make A available</td><td class="m ans">Aを利用できるようにする</td><td class="x"><i>make primary education available in developing countries</i>（問5①）</td></tr>
+<tr data-k="P-developing-countries"><td class="ck"><button class="cb" data-k="P-developing-countries" aria-label="覚えた"></button></td><td class="w">developing countries</td><td class="m ans">発展途上国</td><td class="x"><i>Potential annual budgets in developing countries</i>（グラフ）／<i>the developing world</i>（問5③）</td></tr>
+</tbody></table>
+
+<h3>②　難しい表現<small>覚えなくてよい。文脈から意味がとれれば十分</small></h3>
+<div class="grid">
+<div class="gi"><b class="e">national prestige</b> <span class="j ans">国家の威信</span></div>
+<div class="gi"><b class="e">improper commercial or military use of outer space</b> <span class="j ans">宇宙の不適切な商業利用や軍事利用</span></div>
+<div class="gi"><b class="e">broadcast into deep space evidence of ～</b> <span class="j ans">～の証拠を宇宙の奥深くへ発信する（目的語 evidence が後ろに回っている）</span></div>
+<div class="gi"><b class="e">Why should the space industry?</b> <span class="j ans">なぜ宇宙産業だけが（そんな危険を許されるのか）（後ろに tolerate … が省略）</span></div>
+<div class="gi"><b class="e">jobs working at sea</b> <span class="j ans">海で働く仕事</span></div>
+<div class="gi"><b class="e">at above-average salaries</b> <span class="j ans">平均以上の給料で</span></div>
+<div class="gi"><b class="e">the space race</b> <span class="j ans">宇宙開発競争</span></div>
+<div class="gi"><b class="e">be on the frontline of science</b> <span class="j ans">科学の最前線にある</span></div>
+<div class="gi"><b class="e">be not insignificant</b> <span class="j ans">決して少なくない、無視できない（二重否定）</span></div>
+<div class="gi"><b class="e">…, which is damaging for the Earth</b> <span class="j ans">そしてそのことが地球に害を与えている（which は前の文全体を受ける）</span></div>
+<div class="gi"><b class="e">the junked parts of spacecraft</b> <span class="j ans">宇宙船の廃棄された部品</span></div>
+<div class="gi"><b class="e">astronomical observation</b> <span class="j ans">天体観測</span></div>
+<div class="gi"><b class="e">a potential obstacle to ～</b> <span class="j ans">～の妨げになりうるもの</span></div>
+<div class="gi"><b class="e">Caution is critical.</b> <span class="j ans">用心が肝心だ（問1①）</span></div>
+<div class="gi"><b class="e">educational inequality in the developing world</b> <span class="j ans">発展途上の国々における教育格差（問5③）</span></div>
+</div>
+
+<div class="warn">
+<h3>⚠ 単語の補足：シス単に載っているけど、本文では別の意味の語</h3>
+<table class="colW"><thead><tr><th></th><th>単語</th><th>シス単の訳</th><th>本文での意味</th></tr></thead><tbody>
+<tr data-k="W-cell"><td class="ck"><button class="cb" data-k="W-cell" aria-label="覚えた"></button></td><td class="w">cell <span class="no">No.522</span></td><td class="m">細胞</td><td class="x"><b class="ans">電池</b>　<i>solar cells</i>（太陽電池）</td></tr>
+<tr data-k="W-alien"><td class="ck"><button class="cb" data-k="W-alien" aria-label="覚えた"></button></td><td class="w">alien <span class="no">No.826</span></td><td class="m">外国の、異質な</td><td class="x"><b class="ans">宇宙人、異星人（名詞）</b>　<i>intelligent aliens</i>／<i>an aggressive alien civilization</i>（宇宙人の文明）</td></tr>
+<tr data-k="W-craft"><td class="ck"><button class="cb" data-k="W-craft" aria-label="覚えた"></button></td><td class="w">craft <span class="no">No.780</span></td><td class="m">工芸、技術、巧みに作る</td><td class="x"><b class="ans">宇宙船、乗り物（単複同形）</b>　<i>these craft’s CO₂ emissions</i>　※spacecraft の言い換え</td></tr>
+<tr data-k="W-complete"><td class="ck"><button class="cb" data-k="W-complete" aria-label="覚えた"></button></td><td class="w">complete <span class="no">No.530</span></td><td class="m">完全な</td><td class="x"><b class="ans">～を完成させる、（空所）を埋める（動詞）</b>　<i>Choose the best options to complete</i>（問3）</td></tr>
+<tr data-k="W-likely"><td class="ck"><button class="cb" data-k="W-likely" aria-label="覚えた"></button></td><td class="w">likely <span class="no">No.256</span></td><td class="m">ありそうな、～する可能性が高い</td><td class="x"><b class="ans">おそらく（副詞）</b>　<i>jobs working at sea were likely the least safe</i></td></tr>
+<tr data-k="W-industry"><td class="ck"><button class="cb" data-k="W-industry" aria-label="覚えた"></button></td><td class="w">industry <span class="no">No.190</span></td><td class="m">工業</td><td class="x"><b class="ans">産業、業界</b>　<i>the space industry</i>／<i>people working in the industry</i>（問2②）</td></tr>
+<tr data-k="W-option"><td class="ck"><button class="cb" data-k="W-option" aria-label="覚えた"></button></td><td class="w">option <span class="no">No.1032</span></td><td class="m">選択の自由</td><td class="x"><b class="ans">選択肢</b>　<i>Choose the best options</i>／<i>Options for 42</i>（問3）</td></tr>
+<tr data-k="W-source"><td class="ck"><button class="cb" data-k="W-source" aria-label="覚えた"></button></td><td class="w">source <span class="no">No.413</span></td><td class="m">源</td><td class="x"><b class="ans">資料、情報源</b>　<i>using additional sources</i>／<i>Source A</i>／<i>Source B</i></td></tr>
+<tr data-k="W-seek"><td class="ck"><button class="cb" data-k="W-seek" aria-label="覚えた"></button></td><td class="w">seek <span class="no">No.54</span></td><td class="m">～を求める</td><td class="x"><b class="ans">seek to <i>do</i>：～しようとする</b>　<i>they will seek to conquer Earth and humanity</i></td></tr>
+<tr data-k="W-operate"><td class="ck"><button class="cb" data-k="W-operate" aria-label="覚えた"></button></td><td class="w">operate <span class="no">No.109</span></td><td class="m">作動する、～を操作する、手術する</td><td class="x"><b class="ans">～を運営する、運用する</b>　<i>to operate the International Space Station successfully</i>（問2④）</td></tr>
+<tr data-k="W-broadcast"><td class="ck"><button class="cb" data-k="W-broadcast" aria-label="覚えた"></button></td><td class="w">broadcast <span class="no">No.874</span></td><td class="m">～を放送する</td><td class="x"><b class="ans">（電波で）～を発信する</b>　<i>broadcast into deep space evidence of …</i></td></tr>
+<tr data-k="W-cost"><td class="ck"><button class="cb" data-k="W-cost" aria-label="覚えた"></button></td><td class="w">cost <span class="no">No.20</span></td><td class="m">～を要する</td><td class="x"><b class="ans">費用（名詞）</b>　<i>the huge costs involved</i>／<i>The cost of space exploration is high</i>（問5）</td></tr>
+<tr data-k="W-trust"><td class="ck"><button class="cb" data-k="W-trust" aria-label="覚えた"></button></td><td class="w">trust <span class="no">No.369</span></td><td class="m">～を信用する</td><td class="x"><b class="ans">信頼（名詞）</b>　<i>Trust is treasure.</i>（問1④）</td></tr>
+<tr data-k="W-junk"><td class="ck"><button class="cb" data-k="W-junk" aria-label="覚えた"></button></td><td class="w">junk <span class="no">No.1320</span></td><td class="m">くず、がらくた</td><td class="x"><b class="ans">junked：廃棄された（動詞の過去分詞）</b>　<i>the junked parts of spacecraft</i></td></tr>
+<tr data-k="W-mine"><td class="ck"><button class="cb" data-k="W-mine" aria-label="覚えた"></button></td><td class="w">mine <span class="no">No.779</span></td><td class="m">鉱山</td><td class="x"><b class="ans">mining：採掘（動詞 mine「採掘する」から）</b>　<i>space mining</i>（宇宙での資源採掘）</td></tr>
+</tbody></table>
+</div>
+
+<p class="foot">シス単に載っている語：この問題全体（本文・設問）で 113 語。<br>出典：令和7年度 大学入学共通テスト 本試験 英語（リーディング）第8問。</p>
+</div>
+
+<script>
+(function () {
+  var KEY = "kyotsu-r7-q8-vocab-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".cb"));
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function update() {
+    var n = 0;
+    boxes.forEach(function (b) {
+      var on = !!saved[b.dataset.k];
+      b.closest("tr").classList.toggle("done", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) n++;
+    });
+    document.getElementById("cnt").textContent = n;
+    document.getElementById("tot").textContent = boxes.length;
+    document.getElementById("met").style.width = (boxes.length ? 100 * n / boxes.length : 0) + "%";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var k = b.dataset.k;
+      if (saved[k]) delete saved[k]; else saved[k] = 1;
+      save(); update();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!confirm("チェックをすべて外しますか？")) return;
+    saved = {}; save(); update();
+  });
+  var q = document.getElementById("quiz");
+  q.addEventListener("click", function () {
+    var on = !document.body.classList.contains("quiz");
+    document.body.classList.toggle("quiz", on);
+    q.setAttribute("aria-pressed", on ? "true" : "false");
+    q.textContent = on ? "意味を表示" : "意味を隠す";
+    document.querySelectorAll(".show").forEach(function (e) { e.classList.remove("show"); });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!document.body.classList.contains("quiz")) return;
+    var a = ev.target.closest(".ans");
+    if (a) a.classList.toggle("show");
+  });
+  update();
+})();
+</script>
+</body>
+</html>
