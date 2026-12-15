@@ -83,8 +83,17 @@
   .stepn{display:inline-block; font-size:.72rem; letter-spacing:.06em; color:#fff; background:var(--sub); border-radius:5px; padding:0 7px; margin-right:8px; vertical-align:2px;}
   .opts{display:flex; gap:8px; flex-wrap:wrap;}
   .opt{cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:7px 14px; font-size:.95rem; color:var(--ink); font-family:inherit; text-align:left; transition:all .12s; display:flex; gap:8px; align-items:baseline;}
-  .opt b{font-weight:900}
-  .opt .ot{font-size:.86rem; color:var(--sub); font-weight:600}
+  .opt .lt{font-weight:900; display:none}
+  .card:not(.pending) .opt .lt{display:inline}
+  .opt .ot{font-weight:700}
+  /* 答える前は A/B の文字と色を隠す（「いつも B」で覚えられないように） */
+  .card.pending .sp{color:var(--ink); border-bottom-color:#9aa7b4}
+  .card.pending .sp sup{display:none}
+  .card.pending:not(.hint) .f{display:none}
+  .hintbtn{cursor:pointer; border:1px dashed #b6c2ce; background:#fff; color:var(--sub); border-radius:999px; padding:0 12px; font-size:.8rem; font-family:inherit;}
+  .hintbtn:hover{color:var(--ink); border-color:var(--sub)}
+  .card:not(.pending) .hintbtn, .card.hint .hintbtn{display:none}
+  .card.pending .trrow{display:none}
   .opt:hover:not(:disabled){border-color:var(--core); background:#eef3f8}
   .opt:disabled{cursor:default}
   .opt.correct{background:var(--goodbg); border-color:var(--good); color:#046c4e}
@@ -101,9 +110,7 @@
   .fb .rl{margin-top:6px; font-weight:700;}
   .fb .why{margin-top:4px; color:var(--ink);}
 
-  textarea.tr{width:100%; border:1.5px solid var(--line); border-radius:10px; padding:8px 12px; font-size:.98rem; font-family:inherit; line-height:1.6; resize:vertical; background:#fff; color:var(--ink);}
-  textarea.tr:focus{outline:none; border-color:var(--core)}
-  .trrow{display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap;}
+  .trrow{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap;}
   .revealbtn{cursor:pointer; border:1.5px solid var(--core); color:var(--core); background:#fff; font-weight:800; border-radius:9px; padding:5px 16px; font-size:.88rem; font-family:inherit;}
   .revealbtn:hover{background:#eef3f8}
   .model{display:none; margin-top:8px; background:#fbfaf6; border:1px solid #ece6d6; border-radius:10px; padding:10px 14px;}
@@ -133,7 +140,7 @@
 
 <header>
   <h1>どっちが主役？ 対比構文トレーナー<small>not A but B からクジラ構文まで 40問</small></h1>
-  <p class="lead">英文が複雑になると、A と B（ときには C）のどちらを筆者が言いたいのか分からなくなります。下の3つのルールで「主役」を選び、そのあと例文を自分で訳してみましょう。</p>
+  <p class="lead">英文が複雑になると、A と B（ときには C）のどちらを筆者が言いたいのか分からなくなります。下の3つのルールで「主役」を選び、答えたあとに訳例で意味を確かめましょう。</p>
 
   <div class="rules">
     <div class="rule r1"><div class="h"><span class="n">ルール1</span>否定がかかっている側は脇役</div>
@@ -144,7 +151,7 @@
       <div class="w"><code>It is true … but</code><code>Of course … but</code><code>While</code><code>Just as … so</code><code>what C is to D</code> の反対側に主張がある</div></div>
     <div class="prio"><b>ルール1とルール2がぶつかったら、ルール1が優先。</b> 例：less A than B は than の後ろの B が主役。</div>
   </div>
-  <p class="how">使い方：STEP 1 で主役を選ぶと、答え・使ったルール・解説が出ます。STEP 2 で例文を訳して「訳例を見る」で確かめます。🔊 で英文の音声が聞けます。答えと訳はこの端末に保存されます。</p>
+  <p class="how">使い方：英文の下線部のうち、筆者が言いたい「主役」を選びます。選択肢の順番は毎回入れかわります。形（not A but B など）が分からないときは「ヒント」で表示できます。答えると、A・B の記号、使ったルール、解説が出て、「訳例を見る」で日本語訳を確認できます。🔊 で英文の音声が聞けます。「🔀 ランダム順」にすると、グループに関係なく問題がまざります。答えはこの端末に保存されます。</p>
 </header>
 
 <div class="bar">
@@ -252,7 +259,7 @@ const ITEMS = [
    jp:"植物に水が必要なように、<b>子どもには愛情が必要</b>だ。",
    why:"A は誰でも分かる「たとえ」。so の後ろの B が言いたいこと。"},
   {g:3, f:"A is to B what C is to D", s:"[A:Reading] is to [B:the mind] what [C:exercise] is to [D:the body].", ans:"AB", r:3,
-   opts:[{k:"AB", l:"A と B の関係", t:"reading と the mind"}, {k:"CD", l:"C と D の関係", t:"exercise と the body"}],
+   opts:[{k:"AB", lt:"A・B", t:"Reading と the mind の関係"}, {k:"CD", lt:"C・D", t:"exercise と the body の関係"}],
    main:["A","B"],
    jp:"<b>読書と精神の関係</b>は、運動と身体の関係と同じだ。",
    why:"C と D は誰でも知っている「たとえ」。言いたいのは A と B の関係。What C is to D, A is to B. と語順が逆になっても同じ。"},
@@ -268,19 +275,19 @@ const ITEMS = [
 
   // ④ than の後ろが主役になる逆転形
   {g:4, f:"Nothing is more ～ than A", s:"[N:Nothing] is more precious than [A:time].", ans:"A", r:1,
-   lab:{N:"否定"}, opts:[{k:"N", l:"主語の Nothing", t:"ほかのもの"}, "A"],
+   lab:{N:"否定"}, opts:[{k:"N", lt:"主語", t:"Nothing（ほかのもの）"}, "A"],
    jp:"<b>時間ほど</b>貴重なものはない。",
    why:"否定の Nothing が主語 → 主語の側が脇役（ルール1）。than の後ろの A が「いちばん」。ルール2とは逆になるので注意。"},
   {g:4, f:"No other ～ is as … as A", s:"[N:No other mountain in Japan] is as high as [A:Mt. Fuji].", ans:"A", r:1,
-   lab:{N:"否定"}, opts:[{k:"N", l:"主語の No other ～", t:"ほかの山"}, "A"],
+   lab:{N:"否定"}, opts:[{k:"N", lt:"主語"}, "A"],
    jp:"日本で<b>富士山ほど</b>高い山はない。",
    why:"No other ～ が否定 → 脇役。as … as の後ろの A が「いちばん」。一つ前の Nothing と同じ考え方。"},
   {g:4, f:"A is no more B than C is（クジラ構文）", s:"[A:A whale] is no more [B:a fish] than [C:a horse] is.", ans:"A", r:2,
-   q:"A と C、主張の中心はどっち？", opts:["A","C"], neutral:["B"],
+   q:"主張の中心（何についての話か）はどっち？", opts:["A","C"], neutral:["B"],
    jp:"<b>クジラが魚でないのは</b>、馬が魚でないのと同じだ。",
    why:"言いたいのは「A（クジラ）は B（魚）ではない」。C（馬）は「誰が見ても魚ではない」と分かる例で、than の後ろなので脇役。"},
   {g:4, f:"A is no less B than C is", s:"[A:She] is no less [B:talented] than [C:her sister] is.", ans:"A", r:2,
-   q:"A と C、主張の中心はどっち？", opts:["A","C"], neutral:["B"],
+   q:"主張の中心（何についての話か）はどっち？", opts:["A","C"], neutral:["B"],
    jp:"<b>彼女は</b>姉に劣らず才能がある。",
    why:"「C に劣らず B だ」と A について言っている。than の後ろの C は比べる基準で脇役。"},
 
@@ -299,11 +306,11 @@ const ITEMS = [
    why:"less は否定の仲間。less がかかる A が脇役になり、主役は than の後ろの B に入れ替わる。一つ前の more の問題と比べよう。"},
   {g:5, f:"not so much as ～（別物）", s:"He did not so much as say goodbye.", ans:"y", r:0,
    q:"この not so much as はどっちの意味？",
-   opts:[{k:"x", l:"not so much A as B", t:"A というより B"}, {k:"y", l:"not so much as ～", t:"～さえしない"}],
+   opts:[{k:"x", lt:"not so much A as B", t:"A というより B"}, {k:"y", lt:"not so much as ～", t:"～さえしない"}],
    jp:"彼は<b>さよならさえ</b>言わなかった。",
    why:"not so much as の直後が動詞の原形 → 「～さえしない」。not so much A as B は so much と as の間に A が入る。例：He is not so much a teacher as a friend.（彼は先生というより友だちだ）"},
-  {g:5, f:"this ＝ 後者／that ＝ 前者", s:"[A:Work] and [B:play] are both necessary; this gives us rest, and that gives us energy.", ans:"B", r:0,
-   q:"this が指すのは A・B のどっち？",
+  {g:5, f:"this / that（前者・後者）", s:"[A:Work] and [B:play] are both necessary; this gives us rest, and that gives us energy.", ans:"B", r:0,
+   q:"this が指すのはどっち？",
    jp:"仕事も遊びもどちらも必要だ。<b>遊び（後者）</b>は休息を、仕事（前者）は活力を与えてくれる。",
    why:"this は近い方＝後者（B: play）、that は遠い方＝前者（A: work）。the former（前者）／the latter（後者）でも同じことが問われる。"}
 ];
@@ -312,7 +319,7 @@ const GROUPS = {
   1:{t:"① 否定・比較で片方を消す", d:"not や less などの否定がかかった方を消し、残った方が主役になる基本の形。"},
   2:{t:"② 強調構文の発展形", d:"It is ～ that の間に対比が入った形。It is と that を外すと①の形に戻る。"},
   3:{t:"③ 譲歩・たとえ・付け足し", d:"長文で筆者の主張を取り違えやすい形。主張は譲歩やたとえの反対側にある。"},
-  4:{t:"④ than の後ろが主役になる逆転形", d:"than / as の後ろなのに主役になる形。否定がどこにかかっているかを見る。"},
+  4:{t:"④ 否定＋比較の特殊な形", d:"否定と比較が組み合わさった形（最上級の意味・クジラ構文など）。否定がどこにかかっているかを見る。"},
   5:{t:"⑤ 引っかけ注意", d:"語順・動詞の一致・似た形で引っかける問題。"}
 };
 const RULES = {
@@ -326,8 +333,8 @@ const SPAN_RE = /\[([A-Z]):([^\]]+)\]/g;
 
 /* ---------- 保存 ---------- */
 const KEY = "taihi-shuyaku-v1";
-let state = {ans:{}, tr:{}};
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) state = {ans:s.ans, tr:s.tr || {}}; } catch(e) {}
+let state = {ans:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) state = {ans:s.ans}; } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
 
 /* ---------- 音声 ---------- */
@@ -348,23 +355,26 @@ function say(text){
 
 /* ---------- 表示 ---------- */
 function fmt(f){ return f.replace(/\b([ABCD])\b/g, '<span class="fl k-$1">$1</span>'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* 選択肢は英文の語句そのもの（{k, t, lt}）。lt = 答えたあとに出す記号 */
 function optsOf(it){
   const spans = {};
   it.s.replace(SPAN_RE, (m, k, t) => { spans[k] = t; return m; });
   let opts = it.opts || Object.keys(spans).filter(k => "ABCD".includes(k)).sort();
   return opts.map(o => {
-    const x = typeof o === "string" ? {k:o, l:o} : Object.assign({}, o);
+    const x = typeof o === "string" ? {k:o} : Object.assign({}, o);
     if (x.t === undefined && spans[x.k]) x.t = spans[x.k];
+    if (x.lt === undefined) x.lt = x.k;
     return x;
   });
 }
 function ansLabel(it){
   const o = optsOf(it).find(o => o.k === it.ans);
-  return o ? (o.l + (o.t ? "（" + o.t + "）" : "")) : it.ans;
+  return o ? (o.lt ? o.lt + "（" + o.t + "）" : o.t) : it.ans;
 }
 
 const list = document.getElementById("list");
-const cards = [];
+const cards = [], nodes = [];
 let curG = null;
 ITEMS.forEach((it, i) => {
   it.id = i + 1;
@@ -373,42 +383,39 @@ ITEMS.forEach((it, i) => {
     const h = document.createElement("div");
     h.className = "ghead"; h.dataset.g = it.g;
     h.innerHTML = `<h2>${GROUPS[it.g].t}</h2><p>${GROUPS[it.g].d}</p>`;
-    list.appendChild(h);
+    list.appendChild(h); nodes.push(h);
   }
   const html = it.s.replace(SPAN_RE, (m, k, t) => `<span class="sp k-${k}" data-k="${k}">${t}<sup>${(it.lab && it.lab[k]) || k}</sup></span>`);
   const plain = it.s.replace(SPAN_RE, "$2");
   const card = document.createElement("div");
-  card.className = "card"; card.dataset.g = it.g; card.dataset.id = it.id;
+  card.className = "card pending"; card.dataset.g = it.g; card.dataset.id = it.id;
   card.innerHTML = `
-    <div class="chead"><span class="no">${String(it.id).padStart(2,"0")}</span><span class="f">${fmt(it.f)}</span></div>
+    <div class="chead"><span class="no">${String(it.id).padStart(2,"0")}</span><span class="f">${fmt(it.f)}</span><button class="hintbtn">ヒント：形を見る</button></div>
     <div class="sent"><span class="stxt">${html}</span><button class="spk" title="英文を聞く" aria-label="英文を聞く">🔊</button></div>
-    <div class="step"><span class="stepn">STEP 1</span>${it.q || "筆者が言いたい「主役」はどれ？"}</div>
-    <div class="opts">${optsOf(it).map(o => `<button class="opt" data-k="${o.k}"><b>${o.l}</b>${o.t ? `<span class="ot">${o.t}</span>` : ""}</button>`).join("")}</div>
+    <div class="step">${it.q || "筆者が言いたい「主役」はどれ？"}</div>
+    <div class="opts">${shuffle(optsOf(it)).map(o => `<button class="opt" data-k="${o.k}"><b class="lt">${o.lt}</b><span class="ot">${o.t}</span></button>`).join("")}</div>
     <div class="fb"></div>
-    <div class="step"><span class="stepn">STEP 2</span>例文を訳してみよう</div>
-    <textarea class="tr" rows="2" placeholder="ここに自分の訳を書く（頭の中で訳すだけでもOK）"></textarea>
     <div class="trrow"><button class="revealbtn">訳例を見る</button></div>
-    <div class="model"><div class="mjp">${it.jp}</div><div class="mchk">チェック：黄色の部分（主役）が、訳の中心になっていますか？</div></div>`;
+    <div class="model"><div class="mjp">${it.jp}</div><div class="mchk">黄色の部分が主役にあたるところ。</div></div>`;
   card.querySelector(".spk").addEventListener("click", () => say(plain));
+  card.querySelector(".hintbtn").addEventListener("click", () => card.classList.add("hint"));
   card.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
     if (state.ans[it.id]) return;
     state.ans[it.id] = b.dataset.k; save(); showAnswer(card, it); update();
   }));
-  const ta = card.querySelector("textarea");
-  ta.value = state.tr[it.id] || "";
-  ta.addEventListener("input", () => { state.tr[it.id] = ta.value; save(); });
   const rb = card.querySelector(".revealbtn"), model = card.querySelector(".model");
   rb.addEventListener("click", () => {
     const on = model.classList.toggle("show");
     rb.textContent = on ? "訳例を隠す" : "訳例を見る";
   });
-  list.appendChild(card);
+  list.appendChild(card); nodes.push(card);
   cards.push({card, it});
   if (state.ans[it.id]) showAnswer(card, it);
 });
 
 function showAnswer(card, it){
   const k = state.ans[it.id], ok = k === it.ans;
+  card.classList.remove("pending");
   card.querySelectorAll(".opt").forEach(b => {
     b.disabled = true;
     if (b.dataset.k === it.ans) b.classList.add("correct");
@@ -427,19 +434,27 @@ function showAnswer(card, it){
     <div class="why">${it.why}</div>`;
 }
 
-/* ---------- 絞り込み・得点 ---------- */
+/* ---------- 絞り込み・並び順・得点 ---------- */
 const FILTERS = [
   {k:"all", l:"すべて"}, {k:"1", l:"①否定"}, {k:"2", l:"②強調構文"}, {k:"3", l:"③譲歩・たとえ"},
-  {k:"4", l:"④逆転"}, {k:"5", l:"⑤引っかけ"}, {k:"todo", l:"未解答"}, {k:"miss", l:"✗まちがえた"}
+  {k:"4", l:"④否定＋比較"}, {k:"5", l:"⑤引っかけ"}, {k:"todo", l:"未解答"}, {k:"miss", l:"✗まちがえた"}
 ];
-let filter = "all";
+let filter = "all", random = false;
 const chips = document.getElementById("chips");
 FILTERS.forEach(f => {
   const b = document.createElement("button");
   b.className = "chip" + (f.k === filter ? " on" : ""); b.dataset.k = f.k; b.textContent = f.l;
-  b.addEventListener("click", () => { filter = f.k; chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); applyFilter(); });
+  b.addEventListener("click", () => { filter = f.k; chips.querySelectorAll(".chip:not(.tog)").forEach(c => c.classList.toggle("on", c === b)); applyFilter(); });
   chips.appendChild(b);
 });
+const tog = document.createElement("button");
+tog.className = "chip tog"; tog.textContent = "🔀 ランダム順";
+tog.addEventListener("click", () => {
+  random = !random; tog.classList.toggle("on", random);
+  (random ? shuffle(cards.map(c => c.card)) : nodes).forEach(n => list.appendChild(n));
+  applyFilter();
+});
+chips.appendChild(tog);
 function visible(it){
   const a = state.ans[it.id];
   if (filter === "all") return true;
@@ -451,7 +466,7 @@ function applyFilter(){
   let n = 0;
   cards.forEach(({card, it}) => { const v = visible(it); card.style.display = v ? "" : "none"; if (v) n++; });
   list.querySelectorAll(".ghead").forEach(h => {
-    h.style.display = (filter === "all" || filter === h.dataset.g) ? "" : "none";
+    h.style.display = (!random && (filter === "all" || filter === h.dataset.g)) ? "" : "none";
   });
   document.getElementById("empty").style.display = n ? "none" : "block";
 }
@@ -463,8 +478,8 @@ function update(){
   if (filter === "todo" || filter === "miss") applyFilter();
 }
 document.getElementById("reset").addEventListener("click", () => {
-  if (!confirm("答えと自分の訳をすべて消して、最初からやり直しますか？")) return;
-  state = {ans:{}, tr:{}}; save(); location.reload();
+  if (!confirm("答えをすべて消して、最初からやり直しますか？")) return;
+  state = {ans:{}}; save(); location.reload();
 });
 
 /* ---------- 一覧表 ---------- */
