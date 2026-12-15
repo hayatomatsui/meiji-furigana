@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>more than ～ ― 多義熟語 インタラクティブ英語プリント</title>
+<style>
+  :root{
+    --ink:#22303c; --sub:#5b6b78; --line:#e2e8f0; --bg:#f5f7fa; --card:#ffffff;
+    --c1:#2563eb; --c1bg:#eaf1fe; --c2:#7c3aed; --c2bg:#f1ebfc;
+    --c3:#0d9488; --c3bg:#e4f6f3;
+    --core:#0f2a43; --tip:#f1f4f7; --good:#059669; --goodbg:#e7f6ef;
+    --bad:#dc2626; --badbg:#fdecec; --warn:#b45309; --warnbg:#fbf1e3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",
+      Meiryo,"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:26px 18px 70px;}
+  header{margin-bottom:10px;}
+  .word{font-size:2.5rem; font-weight:800; letter-spacing:.5px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .badge{font-size:.95rem; font-weight:700; color:var(--sub); background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 12px;}
+  .spk{
+    border:none; cursor:pointer; background:var(--c1); color:#fff; width:38px; height:38px;
+    border-radius:50%; font-size:1rem; display:inline-flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 6px rgba(37,99,235,.35); transition:transform .1s;
+  }
+  .spk:hover{transform:scale(1.08)} .spk:active{transform:scale(.94)}
+  .meta{color:var(--sub); font-size:.95rem; margin-top:10px;}
+  .meta b{color:var(--ink)}
+
+  /* ===== 3つの意味 ===== */
+  .top3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 4px;}
+  .m3box{border-radius:14px; padding:14px 10px 12px; text-align:center; color:#fff;}
+  .m3box.k1{background:var(--c1)} .m3box.k2{background:var(--c2)} .m3box.k3{background:var(--c3)}
+  .m3box .n{font-size:1.1rem; font-weight:800; opacity:.85; line-height:1.2}
+  .m3box .ja{font-size:1.45rem; font-weight:800; line-height:1.3; margin:2px 0 4px; letter-spacing:.5px;}
+  .m3box .eqn{font-size:.9rem; font-weight:700; opacity:.9; margin-bottom:6px;}
+  .m3box .form{font-size:.85rem; font-weight:600; background:rgba(255,255,255,.18); border-radius:7px; padding:2px 8px; display:inline-block;}
+  @media(max-width:620px){
+    .top3{grid-template-columns:1fr; gap:7px;}
+    .m3box{display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; row-gap:3px; text-align:left; padding:10px 14px;}
+    .m3box .ja{font-size:1.25rem; margin:0; white-space:nowrap;}
+    .m3box .eqn{margin:0; flex:1 1 auto; white-space:nowrap;}
+    .m3box .form{font-size:.78rem; flex:none;}
+  }
+  .keyline{background:#fff; border:2px solid var(--core); border-radius:12px; padding:10px 14px; margin:12px 0 0; font-size:.95rem;}
+  .keyline b{color:var(--core)}
+
+  /* ===== section ===== */
+  .section-title{font-size:1.4rem; font-weight:800; margin:34px 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .snum{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--core); color:#fff; font-size:1rem;}
+  .scorepill{font-size:.85rem; font-weight:700; background:var(--c1bg); color:var(--c1); padding:3px 12px; border-radius:999px;}
+  .lead{margin:2px 0 6px; color:var(--sub); font-size:.95rem;}
+
+  /* ===== drill ===== */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0;}
+  .qtext{font-size:1.04rem; margin-bottom:10px; font-weight:600;}
+  .qnum{color:var(--sub); font-weight:800; margin-right:6px;}
+  .mt{font-weight:800; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;}
+  .opts{display:flex; gap:8px; flex-wrap:wrap;}
+  .opt{cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:9px;
+    padding:8px 14px; font-size:.95rem; font-weight:700; color:var(--ink); transition:all .12s; font-family:inherit;}
+  .opt:hover:not(:disabled){border-color:var(--c1); background:var(--c1bg)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:var(--goodbg); border-color:var(--good); color:var(--good)}
+  .opt.wrong{background:var(--badbg); border-color:var(--bad); color:var(--bad)}
+  .fb{margin-top:10px; font-size:.92rem; padding:10px 12px; border-radius:8px; display:none;}
+  .fb.show{display:block}
+  .fb.ok{background:var(--goodbg); color:#046c4e}
+  .fb.ng{background:var(--badbg); color:#8f1d1d}
+  .fb .row{margin-top:4px}
+  .fb .x{display:block; margin-top:6px; padding:6px 10px; background:#fff; border-radius:6px; color:#8f1d1d; font-size:.88rem;}
+  .fb .cueb{font-weight:800}
+  .mini{border:none; background:transparent; cursor:pointer; color:var(--sub); font-size:.95rem; padding:0 2px; flex:none;}
+  .mini:hover{color:var(--c1)}
+  .result{display:none; margin-top:14px; background:#fff; border:2px solid var(--good); border-radius:12px; padding:12px 16px; font-size:.95rem;}
+  .result.show{display:block}
+  .result b{color:var(--good)}
+  .resetbar{margin-top:14px; text-align:center;}
+  .reset{cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 20px; color:var(--sub); font-size:.9rem; font-family:inherit;}
+  .reset:hover{border-color:#c3ccd6; color:var(--ink)}
+
+  /* ===== explanation ===== */
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0 6px;}
+  .toggle{display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.9rem;}
+  .toggle input{accent-color:var(--c1); width:16px; height:16px}
+  .hint{font-size:.82rem; color:var(--sub);}
+  .story{background:#fff; border:2px solid var(--core); border-radius:16px; padding:14px 16px 16px; margin:12px 0 22px;}
+  .story h3{margin:0 0 8px; font-size:1.08rem; color:var(--core);}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; color:#fff; border-radius:6px; padding:1px 8px; margin-right:6px; vertical-align:1px;}
+  .t1{background:var(--c1)} .t2{background:var(--c2)} .t3{background:var(--c3)} .tg{background:#64748b} .tm{background:var(--warn)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:22px; box-shadow:0 1px 2px rgba(20,40,60,.04);}
+  .bar{color:#fff; padding:12px 18px; font-weight:700; font-size:1.12rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;}
+  .bar .eq{font-size:.92rem; font-weight:600; opacity:.92}
+  .c1 .bar{background:var(--c1)} .c2 .bar{background:var(--c2)} .c3 .bar{background:var(--c3)}
+  .body{padding:14px 18px 18px;}
+  .sig{background:var(--tip); border-radius:10px; padding:10px 14px; font-size:.93rem; margin-bottom:6px;}
+  .sig b{color:var(--ink)}
+  .ex{padding:10px 0; border-bottom:1px dashed var(--line);}
+  .ex:last-child{border-bottom:none}
+  .en{display:flex; gap:9px; align-items:flex-start; font-weight:700; font-size:1.02rem;}
+  .en .mini{margin-left:auto}
+  .tri{font-weight:800; flex:none; margin-top:1px;}
+  .c1 .tri{color:var(--c1)} .c2 .tri{color:var(--c2)} .c3 .tri{color:var(--c3)}
+  .jp{color:var(--sub); font-size:.95rem; margin:4px 0 0 25px;}
+  body.hide-jp .jp{background:#e9edf2; color:transparent; border-radius:6px; cursor:pointer; user-select:none;}
+  body.hide-jp .jp::after{content:"訳を表示"; color:#9aa6b2; font-size:.8rem;}
+  body.hide-jp .jp.reveal{background:transparent; color:var(--sub); cursor:default;}
+  body.hide-jp .jp.reveal::after{content:""}
+  .pz{margin:2px 0;}
+  .pz .lab{font-size:.74rem; font-weight:800; border-radius:5px; padding:0 6px; margin-right:6px; vertical-align:1px; white-space:nowrap;}
+  .lab.gen{background:#e2e8f0; color:#475569}
+  .lab.claim{background:var(--c3bg); color:var(--c3)}
+  .pz.claimline{background:var(--c3bg); border-radius:6px; padding:2px 6px; margin-left:-6px;}
+  .tip{background:var(--tip); border-radius:10px; padding:10px 14px; margin-top:12px; font-size:.9rem;}
+  .tip b{color:var(--ink)}
+  .aha{background:var(--warnbg); border:1px solid #f0dcc0; border-radius:10px; padding:10px 14px; margin-top:12px; font-size:.92rem;}
+  .aha .h{font-weight:800; color:var(--warn); display:block; margin-bottom:2px;}
+  .aha .en2{font-weight:700}
+  .qb{border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0;}
+  .qb .words{color:var(--c2); font-weight:700; font-size:.92rem; margin-top:2px}
+  .revealbtn{cursor:pointer; border:1.5px solid var(--c2); color:var(--c2); background:#fff; font-weight:700;
+    border-radius:9px; padding:5px 14px; font-size:.88rem; margin-top:8px; font-family:inherit;}
+  .revealbtn:hover{background:var(--c2bg)}
+  .answer{display:none; margin-top:8px; padding:8px 12px; background:var(--c2bg); border-radius:9px; font-weight:700;}
+  .answer.show{display:flex; gap:8px; align-items:center;}
+  .answer .mini{margin-left:auto}
+  h3.sub{font-size:1.02rem; margin:18px 0 6px; color:var(--c2);}
+  .sort{width:100%; border-collapse:collapse; font-size:.9rem; background:#fff; border-radius:12px; overflow:hidden;}
+  .sort th{background:var(--core); color:#fff; padding:7px 9px; text-align:left; font-size:.85rem;}
+  .sort td{border-bottom:1px solid var(--line); padding:9px; vertical-align:top;}
+  .sort td small{color:var(--sub); display:block; margin-top:3px; line-height:1.5}
+  .sort .m1{color:var(--c1); font-weight:800} .sort .m2{color:var(--c2); font-weight:800} .sort .m3{color:var(--c3); font-weight:800}
+  .sort .exen{font-weight:700}
+  .note{font-size:.85rem; color:var(--sub); margin-top:10px;}
+  /* passage */
+  .passage{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0;}
+  .sl{display:flex; gap:9px; padding:6px 0; border-bottom:1px dashed var(--line); align-items:flex-start;}
+  .sl:last-child{border-bottom:none}
+  .sl .no{flex:none; width:1.8em; font-weight:800; color:var(--sub);}
+  .sl .s{font-weight:600}
+  .sl .mini{margin-left:auto}
+  .sl.hit{background:var(--c3bg); border-radius:8px; padding:6px 8px; margin:0 -8px;}
+  .sl .sjp{display:none; color:var(--sub); font-size:.92rem; font-weight:400; margin-top:2px;}
+  .passage.trans .sjp{display:block}
+  .pq{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0;}
+  footer{margin-top:40px; padding-top:14px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem; text-align:center;}
+  @media(max-width:520px){ .word{font-size:2rem} .wrap{padding:20px 13px 60px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== 1. 3つの意味 ===================== -->
+  <header>
+    <div class="word">more than ～
+      <button class="spk" title="発音を聞く" data-say="more than">🔊</button>
+      <span class="badge">多義熟語 11</span>
+    </div>
+    <div class="top3" aria-label="more than の3つの意味">
+      <div class="m3box k1"><span class="n">①</span><div class="ja">～より多い</div><div class="eqn">～を超える・～以上</div><span class="form">more than ＋ 数・量</span></div>
+      <div class="m3box k2"><span class="n">②</span><div class="ja">～でない</div><div class="eqn">＝ not（～できない）</div><span class="form">more than S can V</span></div>
+      <div class="m3box k3"><span class="n">③</span><div class="ja">～だけでない</div><div class="eqn">＝ not only</div><span class="form">more than (simply) ～</span></div>
+    </div>
+    <div class="keyline">見分け方：<b>more than のすぐ後ろ</b>を見る。数・量なら①、「S＋can / could＋V」なら②、名詞や ～ing なら③。長文の③では、<b>次の文に筆者の主張</b>が来る。</div>
+  </header>
+
+  <!-- ===================== 2. 判別ドリル ===================== -->
+  <div class="section-title"><span class="snum">1</span>判別ドリル <span class="scorepill" id="score">0 / 10</span></div>
+  <p class="lead">全部「以上」で訳せる？ ①②③のどれかを選ぼう。選ぶとすぐに答えと手がかりが出ます。</p>
+  <div id="drill"></div>
+  <div class="result" id="result"></div>
+  <div class="resetbar"><button class="reset" id="resetDrill">↺ ドリルをやり直す</button></div>
+
+  <!-- ===================== 3. 解説 ===================== -->
+  <div class="section-title"><span class="snum">2</span>解説</div>
+  <div class="toolbar">
+    <label class="toggle"><input type="checkbox" id="hideJp">日本語訳を隠して自分でテスト</label>
+    <span class="hint">🔊 = 英語の音声。訳を隠したときは灰色の帯をクリックで表示。</span>
+  </div>
+
+  <div class="story">
+    <h3>1つの話に3つ全部 ― 部活の話</h3>
+    <div class="ex">
+      <div class="en"><span class="tag t1">①</span><span><span class="mt">More than</span> 50 students joined the soccer club this year.</span><button class="mini" data-say="More than 50 students joined the soccer club this year.">🔊</button></div>
+      <div class="jp">今年は50人を超える生徒がサッカー部に入った。</div>
+    </div>
+    <div class="ex">
+      <div class="en"><span class="tag t2">②</span><span>The training was <span class="mt">more than</span> I could stand.</span><button class="mini" data-say="The training was more than I could stand.">🔊</button></div>
+      <div class="jp">練習は私には耐えられなかった。</div>
+    </div>
+    <div class="ex">
+      <div class="en"><span class="tag t3">③</span><span>Playing on a team is <span class="mt">more than</span> simply winning games. It also means supporting each other when things go wrong.</span><button class="mini" data-say="Playing on a team is more than simply winning games. It also means supporting each other when things go wrong.">🔊</button></div>
+      <div class="jp">チームでプレーするとは、ただ試合に勝つことではない。うまくいかないときに支え合うことでもある。</div>
+    </div>
+    <p class="note">全部「以上」で訳すと、②は「練習は私が耐えられる以上だった」という不自然な日本語になり、「耐えられない」という否定の意味に気づけない。</p>
+  </div>
+
+  <!-- ① -->
+  <div class="card c1">
+    <div class="bar">① ～より多い・～を超える <span class="eq">more than ＋ 数・量</span></div>
+    <div class="body">
+      <div class="sig"><b>手がかり</b>　more than のすぐ後ろに<b>数や量</b>（ten, 300, one, half など）。</div>
+      <div data-ex="1"></div>
+      <div class="aha"><span class="h">意外なポイント1</span><b>more than ten</b> は厳密には「10を含まない」＝11以上。日本語の「10以上」は10を含むので、正確に訳すなら「<b>10を超える</b>」。<br><a href="以上以下未満_数量表現ハンドブック.html">→ 以上・以下・未満 数量表現ハンドブック</a></div>
+      <div class="aha"><span class="h">意外なポイント2</span><span class="en2">More than one student <u>was</u> absent.</span>（2人以上が欠席した）<br>意味は複数なのに、one に引っぱられて動詞は<b>単数</b>。</div>
+      <div class="aha"><span class="h">ひっかけ</span><span class="en2">That's more than I expected.</span>（予想以上だ）<br>後ろに S＋V があっても <b>can / could がない</b>ので②ではない。「予想した量を上回った」＝①の仲間。</div>
+      <div class="tip"><b>強調の使い方</b>　<b>I'd be more than happy to help.</b>（喜んでお手伝いします）。more than ＋ 形容詞は「～どころではない」＝「とても～」。①を延ばした使い方。</div>
+    </div>
+  </div>
+
+  <!-- ② -->
+  <div class="card c2">
+    <div class="bar">② ～できない（＝ not） <span class="eq">more than S can stand[bear]</span></div>
+    <div class="body">
+      <div class="sig"><b>手がかり</b>　more than の後ろに <b>S ＋ can / could ＋ V</b>。<br><b>仕組み</b>　「S が～できる範囲」を超えている → <b>S には～できない</b>。stand / bear は「我慢する」。</div>
+      <div data-ex="2"></div>
+      <div class="tip"><b>よく組む動詞</b>　stand / bear（我慢する）、handle（対処する）、afford（お金を出せる）、express / describe（言い表す）。主語は人でなくても OK（words could express）。</div>
+      <h3 class="sub">英作文ドリル ― 語群の語句を順番どおり使って</h3>
+      <div id="compose"></div>
+    </div>
+  </div>
+
+  <!-- ③ -->
+  <div class="card c3">
+    <div class="bar">③ ～だけでない（＝ not only） <span class="eq">more than (simply) ＋ 名詞・～ing</span></div>
+    <div class="body">
+      <div class="sig"><b>手がかり</b>　more than のすぐ後ろに <b>simply / just / merely</b>（＝ only の言いかえ）、次の文に <b>also</b>。<br>→ <b>not only A but also B</b> の but が消えた形。「A だけではない。B でもある」。</div>
+      <div class="sig"><b>長文での役割</b>　1文目で「みんなが思っていること（一般論）」を否定し、<b>2文目で筆者の主張</b>を出す。試験で問われるのは2文目。</div>
+      <div data-ex="3"></div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <h3 style="margin:26px 0 8px; font-size:1.1rem;">見分け方のまとめ ― more than の「すぐ後ろ」を見る</h3>
+  <table class="sort">
+    <tr><th>すぐ後ろに来るもの</th><th>意味</th><th>例</th></tr>
+    <tr><td>数・量<small>ten, 300, one, half</small></td><td><span class="m1">① ～より多い</span><small>more than one ＋ 単数動詞に注意</small></td><td class="exen">more than ten years</td></tr>
+    <tr><td>S ＋ can / could ＋ V<small>stand, bear, handle, afford, express</small></td><td><span class="m2">② ～できない</span><small>can / could がなければ②ではない</small></td><td class="exen">more than I can stand</td></tr>
+    <tr><td>名詞・～ing<small>simply / just / merely が付きやすい。次の文に also</small></td><td><span class="m3">③ ～だけでない</span><small>次の文が筆者の主張</small></td><td class="exen">more than simply having fun</td></tr>
+  </table>
+  <p class="note">※ 手がかりは「たいていそうなる」という目安。迷ったら①②③の訳を順に当てはめて、意味が通るものを選ぼう。</p>
+
+  <!-- 仕上げ -->
+  <div class="section-title"><span class="snum">3</span>仕上げ ― 短い長文で判別</div>
+  <p class="lead">1つの文章に more than が2回。どちらの意味か、そして筆者の主張はどこか。</p>
+  <div class="passage" id="passage"></div>
+  <div class="pq" data-pq="p1">
+    <div class="qtext"><span class="qnum">問1</span>1つ目の more than（1文目）は①②③のどれ？</div>
+    <div class="opts"><button class="opt" data-v="1">①</button><button class="opt" data-v="2">②</button><button class="opt" data-v="3">③</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="pq" data-pq="p2">
+    <div class="qtext"><span class="qnum">問2</span>2つ目の more than（4文目）は①②③のどれ？</div>
+    <div class="opts"><button class="opt" data-v="1">①</button><button class="opt" data-v="2">②</button><button class="opt" data-v="3">③</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="pq" data-pq="p3">
+    <div class="qtext"><span class="qnum">問3</span>筆者の主張が最初に出てくるのは何文目？</div>
+    <div class="opts"><button class="opt" data-v="1">1文目</button><button class="opt" data-v="2">2文目</button><button class="opt" data-v="3">3文目</button><button class="opt" data-v="4">4文目</button><button class="opt" data-v="5">5文目</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="resetbar"><button class="reset" id="showTrans">全訳を表示</button></div>
+
+  <footer>英語プリント ― 多義熟語 more than ～ ／ インタラクティブ版</footer>
+</div>
+
+<script>
+"use strict";
+function speak(t){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang="en-US"; u.rate=0.94;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function mark(s){return esc(s).replace(/more than/gi,function(m){return '<span class="mt">'+m+'</span>';});}
+var NUM=["","①","②","③"];
+
+/* ========== 判別ドリル ========== */
+var DRILL=[
+  {en:"More than 3,000 people visited the museum yesterday.", ans:1,
+   cue:"後ろが数（3,000）", jp:"昨日は3,000人を超える人が博物館を訪れた。"},
+  {en:"The noise from the construction site was more than I could bear.", ans:2,
+   cue:"後ろが I could bear（S＋could＋V）", jp:"工事現場の騒音には耐えられなかった。",
+   x:"工事現場の騒音は、私が耐えられる以上だった。"},
+  {en:"For her, music is more than a hobby. It is the reason she gets up every morning.", ans:3,
+   cue:"後ろが名詞（a hobby）。次の文で「では何なのか」を説明している", jp:"彼女にとって音楽はただの趣味ではない。毎朝起きる理由そのものだ。",
+   x:"彼女にとって音楽は趣味より多い。"},
+  {en:"The result was more than I expected.", ans:1,
+   cue:"ひっかけ！ S＋V はあるが can / could がない。「予想した量」を上回った", jp:"結果は予想以上だった。"},
+  {en:"The concert ticket was more than I could afford.", ans:2,
+   cue:"後ろが I could afford（S＋could＋V）", jp:"コンサートのチケットは高すぎて、私には買えなかった。",
+   x:"コンサートのチケットは、私が買える以上だった。"},
+  {en:"Kindness is more than simply being polite. It also means caring about how others feel.", ans:3,
+   cue:"simply ＋ 次の文の also ＝ not only A but also B", jp:"優しさとは、ただ礼儀正しくすることではない。他人の気持ちを思いやることでもある。",
+   x:"優しさとは、単に礼儀正しくあるより多い。"},
+  {en:"More than one person has asked me the same question.", ans:1,
+   cue:"後ろが数（one）。意味は複数でも動詞は単数の has", jp:"複数の人から同じ質問をされた。"},
+  {en:"This homework is more than I can handle.", ans:2,
+   cue:"後ろが I can handle（S＋can＋V）", jp:"この宿題は私の手に負えない。",
+   x:"この宿題は、私が扱える以上だ。"},
+  {en:"A part-time job is more than just a way to earn money. It also teaches you how society works.", ans:3,
+   cue:"just ＋ 次の文の also", jp:"アルバイトは、お金を稼ぐ手段だけではない。社会の仕組みも教えてくれる。",
+   x:"アルバイトは、お金を稼ぐ手段より多い。"},
+  {en:"The beauty of the view was more than words could express.", ans:2,
+   cue:"後ろが words could express（S＋could＋V）。主語は人でなくてもよい", jp:"その景色の美しさは、言葉では言い表せなかった。",
+   x:"その景色の美しさは、言葉が表せる以上だった。"}
+];
+var LABEL=["","① より多い","② でない","③ だけでない"];
+var state=[];
+function buildDrill(){
+  var box=document.getElementById("drill"); box.innerHTML="";
+  state=DRILL.map(function(){return 0;});
+  DRILL.forEach(function(q,i){
+    var d=document.createElement("div"); d.className="q";
+    d.innerHTML='<div class="qtext"><span class="qnum">'+(i+1)+'.</span>'+mark(q.en)+
+      ' <button class="mini" title="音声">🔊</button></div>'+
+      '<div class="opts">'+[1,2,3].map(function(n){return '<button class="opt" data-n="'+n+'">'+LABEL[n]+'</button>';}).join("")+'</div>'+
+      '<div class="fb"></div>';
+    d.querySelector(".mini").addEventListener("click",function(){speak(q.en);});
+    var fb=d.querySelector(".fb"), opts=d.querySelectorAll(".opt");
+    opts.forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(state[i]) return;
+        var n=+btn.getAttribute("data-n"), ok=(n===q.ans);
+        state[i]=ok?1:-1;
+        opts.forEach(function(o){o.disabled=true;});
+        opts[q.ans-1].classList.add("correct");
+        if(!ok) btn.classList.add("wrong");
+        var html=(ok?"正解！":"おしい！ 正解は "+NUM[q.ans])+
+          '<div class="row"><span class="cueb">手がかり：</span>'+esc(q.cue)+'</div>'+
+          '<div class="row"><span class="tag t'+q.ans+'">'+NUM[q.ans]+'</span>'+esc(q.jp)+'</div>';
+        if(q.x) html+='<span class="x">×「以上」で訳すと… '+esc(q.x)+'</span>';
+        fb.className="fb show "+(ok?"ok":"ng"); fb.innerHTML=html;
+        updateScore();
+      });
+    });
+    box.appendChild(d);
+  });
+  updateScore();
+}
+function updateScore(){
+  var right=0, done=0;
+  state.forEach(function(s){ if(s){done++; if(s>0) right++;} });
+  document.getElementById("score").textContent=right+" / "+DRILL.length;
+  var r=document.getElementById("result");
+  if(done===DRILL.length){
+    var miss={1:0,2:0,3:0};
+    state.forEach(function(s,i){ if(s<0) miss[DRILL[i].ans]++; });
+    var msg;
+    if(right===DRILL.length) msg="<b>全問正解！</b> 「以上」だけでは訳せない more than を見抜けています。下の解説で例文を確認しよう。";
+    else{
+      var weak=[1,2,3].filter(function(k){return miss[k]>0;}).map(function(k){return NUM[k];}).join("・");
+      msg="<b>"+right+" / "+DRILL.length+" 問正解。</b> 間違えたのは "+weak+"。下の解説の "+weak+" を読んでから、もう一度やってみよう。";
+    }
+    r.innerHTML=msg; r.classList.add("show");
+  }else r.classList.remove("show");
+}
+document.getElementById("resetDrill").addEventListener("click",function(){
+  buildDrill(); document.getElementById("drill").scrollIntoView({behavior:"smooth", block:"start"});
+});
+buildDrill();
+
+/* ========== 解説の例文 ========== */
+var EX={
+  1:[
+    ["More than 300 students took the exam.","300人を超える生徒が受験した。"],
+    ["I have lived in this town for more than ten years.","この町に10年以上住んでいる。"]
+  ],
+  2:[
+    ["This heat is more than I can stand.","この暑さにはもう耐えられない。"],
+    ["The noise from upstairs was more than I could bear.","上の階の騒音には我慢できなかった。"],
+    ["The pain was more than he could bear, so he called an ambulance.","痛みに耐えきれず、彼は救急車を呼んだ。"],
+    ["The cost of the trip was more than we could afford.","その旅行の費用は、私たちには出せなかった。"]
+  ],
+  3:[
+    ["Reading a novel is more than simply following a story.","It also lets you live another person's life for a while.",
+     "小説を読むとは、ただ物語を追うことではない。","しばらくのあいだ、別の人の人生を生きることでもある。"],
+    ["Studying abroad is more than merely learning a foreign language.","It also teaches you to see your own country from the outside.",
+     "留学とは、単に外国語を学ぶことではない。","自分の国を外から見る目も養ってくれる。"],
+    ["Learning history is more than just memorizing dates.","It also helps us understand why the world is the way it is today.",
+     "歴史を学ぶとは、年号を暗記することだけではない。","世界がなぜ今の姿なのかを理解する助けにもなる。"],
+    ["Being a good leader is much more than giving orders.","A good leader also listens to the people around them.",
+     "良いリーダーであるとは、命令を出すことだけでは到底ない。","良いリーダーは周りの声にも耳を傾ける。"]
+  ]
+};
+function jpEl(text){
+  var j=document.createElement("div"); j.className="jp"; j.textContent=text;
+  j.addEventListener("click",function(){ if(document.body.classList.contains("hide-jp")) j.classList.add("reveal"); });
+  return j;
+}
+document.querySelectorAll("[data-ex]").forEach(function(box){
+  var k=box.getAttribute("data-ex");
+  EX[k].forEach(function(e){
+    var row=document.createElement("div"); row.className="ex";
+    if(k==="3"){
+      var full=e[0]+" "+e[1];
+      row.innerHTML='<div class="en"><span class="tri">▸</span><span>'+
+        '<div class="pz"><span class="lab gen">一般論の否定</span>'+mark(e[0])+'</div>'+
+        '<div class="pz claimline"><span class="lab claim">主張</span>'+mark(e[1]).replace(/\balso\b/,"<u>also</u>")+'</div>'+
+        '</span><button class="mini" title="音声">🔊</button></div>';
+      row.querySelector(".mini").addEventListener("click",function(){speak(full);});
+      row.appendChild(jpEl(e[2]+e[3]));
+    }else{
+      row.innerHTML='<div class="en"><span class="tri">▸</span><span>'+mark(e[0])+
+        '</span><button class="mini" title="音声">🔊</button></div>';
+      row.querySelector(".mini").addEventListener("click",function(){speak(e[0]);});
+      row.appendChild(jpEl(e[1]));
+    }
+    box.appendChild(row);
+  });
+});
+document.querySelectorAll(".story .jp").forEach(function(j){
+  j.addEventListener("click",function(){ if(document.body.classList.contains("hide-jp")) j.classList.add("reveal"); });
+});
+document.getElementById("hideJp").addEventListener("change",function(){
+  document.body.classList.toggle("hide-jp", this.checked);
+  if(!this.checked) document.querySelectorAll(".jp.reveal").forEach(function(e){e.classList.remove("reveal");});
+});
+
+/* ========== 英作文ドリル ========== */
+var COMPOSE=[
+  {jp:"もう彼のわがままには我慢できない。", w:"［His / more / stand］（8語）", en:"His selfishness is more than I can stand."},
+  {jp:"この問題は私には解けない。", w:"［This / more / solve］（7語）", en:"This problem is more than I can solve."},
+  {jp:"その喜びは言葉にならなかった。", w:"［The / more / express］（8語）", en:"The joy was more than words could express."}
+];
+(function(){
+  var box=document.getElementById("compose");
+  COMPOSE.forEach(function(q,i){
+    var d=document.createElement("div"); d.className="qb";
+    d.innerHTML='<div><span class="qnum">'+(i+1)+'.</span>'+esc(q.jp)+'</div><div class="words">'+esc(q.w)+'</div>'+
+      '<button class="revealbtn">解答を見る</button>'+
+      '<div class="answer"><span>'+mark(q.en)+'</span><button class="mini" title="音声">🔊</button></div>';
+    var a=d.querySelector(".answer"), b=d.querySelector(".revealbtn");
+    b.addEventListener("click",function(){ var o=a.classList.toggle("show"); b.textContent=o?"解答を隠す":"解答を見る"; });
+    d.querySelector(".answer .mini").addEventListener("click",function(){speak(q.en);});
+    box.appendChild(d);
+  });
+})();
+
+/* ========== 仕上げの長文 ========== */
+var PASSAGE=[
+  ["School is more than simply a place to study math and English.","学校とは、ただ数学や英語を勉強する場所ではない。"],
+  ["It is also a place where we learn to live with people who think differently from us.","自分と違う考え方をする人とともに生きることを学ぶ場所でもある。"],
+  ["This is not always easy.","それはいつも簡単とは限らない。"],
+  ["Some days, the stress of dealing with others feels like more than we can bear.","人と関わるストレスに耐えられないと感じる日もある。"],
+  ["Yet it is these hard days that teach us the most.","だが、私たちに最も多くを教えてくれるのは、まさにそうしたつらい日々なのだ。"]
+];
+(function(){
+  var p=document.getElementById("passage");
+  PASSAGE.forEach(function(s,i){
+    var d=document.createElement("div"); d.className="sl"; d.id="sl"+(i+1);
+    d.innerHTML='<span class="no">'+(i+1)+'</span><div><div class="s">'+mark(s[0])+'</div><div class="sjp">'+esc(s[1])+'</div></div>'+
+      '<button class="mini" title="音声">🔊</button>';
+    d.querySelector(".mini").addEventListener("click",function(){speak(s[0]);});
+    p.appendChild(d);
+  });
+  var full=PASSAGE.map(function(s){return s[0];}).join(" ");
+  var t=document.createElement("div"); t.style.textAlign="right";
+  t.innerHTML='<button class="mini" title="全文を聞く">🔊 全文</button>';
+  t.querySelector(".mini").addEventListener("click",function(){speak(full);});
+  p.appendChild(t);
+})();
+var PQ={
+  p1:{ans:"3", ok:"1文目の more than のすぐ後ろは simply ＋ 名詞。次の文に also がある → ③「ただ～の場所ではない」。"},
+  p2:{ans:"2", ok:"4文目は more than <b>we can bear</b>（S＋can＋V）→ ②「耐えられない」。"},
+  p3:{ans:"2", ok:"1文目は「学校＝勉強の場所」という一般論の否定。主張は also のある<b>2文目</b>「違う考え方の人とともに生きることを学ぶ場所でもある」。", hit:2}
+};
+document.querySelectorAll("[data-pq]").forEach(function(box){
+  var key=box.getAttribute("data-pq"), q=PQ[key], fb=box.querySelector(".fb"), opts=box.querySelectorAll(".opt"), done=false;
+  opts.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(done) return; done=true;
+      var ok=btn.getAttribute("data-v")===q.ans;
+      opts.forEach(function(o){ o.disabled=true; if(o.getAttribute("data-v")===q.ans) o.classList.add("correct"); });
+      if(!ok) btn.classList.add("wrong");
+      fb.className="fb show "+(ok?"ok":"ng");
+      fb.innerHTML=(ok?"正解！　":"おしい！　")+q.ok;
+      if(q.hit) document.getElementById("sl"+q.hit).classList.add("hit");
+    });
+  });
+});
+document.getElementById("showTrans").addEventListener("click",function(){
+  var p=document.getElementById("passage"), on=p.classList.toggle("trans");
+  this.textContent=on?"全訳を隠す":"全訳を表示";
+});
+
+/* 共通：data-say */
+document.addEventListener("click",function(e){
+  var s=e.target.closest("[data-say]"); if(s) speak(s.getAttribute("data-say"));
+});
+</script>
+</body>
+</html>
