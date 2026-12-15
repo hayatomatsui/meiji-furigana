@@ -103,6 +103,19 @@
   .done{text-align:center; font-weight:800; color:var(--good); margin-top:12px; font-size:1.1rem; display:none;}
   footer{margin-top:40px; padding-top:14px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem; text-align:center;}
   @media(max-width:520px){ .word{font-size:2rem} .wrap{padding:20px 13px 60px} }
+  /* ===== 3つの意味（早見） ===== */
+  .top3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 4px;}
+  .m3box{border-radius:14px; padding:14px 10px 12px; text-align:center; color:#fff;}
+  .m3box.k1{background:var(--c1)} .m3box.k2{background:var(--c2)} .m3box.k3{background:var(--c3)}
+  .m3box .n{font-size:1.1rem; font-weight:800; opacity:.85; line-height:1.2}
+  .m3box .ja{font-size:1.5rem; font-weight:800; line-height:1.3; margin:2px 0 6px; letter-spacing:.5px;}
+  .m3box .form{font-size:.85rem; font-weight:600; background:rgba(255,255,255,.18); border-radius:7px; padding:2px 8px; display:inline-block;}
+  @media(max-width:620px){
+    .top3{grid-template-columns:1fr; gap:7px;}
+    .m3box{display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; row-gap:3px; text-align:left; padding:10px 14px;}
+    .m3box .ja{font-size:1.3rem; margin:0; flex:1; white-space:nowrap;}
+    .m3box .form{font-size:.78rem; flex:none;}
+  }
   /* ===== aha section ===== */
   .aha{background:#fff; border:2px solid var(--core); border-radius:16px; padding:18px 18px 22px; margin:8px 0 28px;}
   .aha h2{margin:0 0 4px; font-size:1.3rem;}
@@ -157,6 +170,11 @@
     <div class="word">otherwise
       <span class="ipa">/ˈʌðərwaɪz/</span>
       <button class="spk" title="発音を聞く" onclick="speak('otherwise')">🔊</button>
+    </div>
+    <div class="top3" aria-label="otherwise の3つの意味">
+      <div class="m3box k1"><span class="n">①</span><div class="ja">そうでなければ</div><span class="form">命令文, otherwise ～</span></div>
+      <div class="m3box k2"><span class="n">②</span><div class="ja">違ったふうに</div><span class="form">say / think otherwise</span></div>
+      <div class="m3box k3"><span class="n">③</span><div class="ja">その他の点では</div><span class="form">..., but otherwise ～</span></div>
     </div>
     <div class="meta">副詞（比較変化なし）　・　発音：アザーワイズ（第1音節「<b>ア</b>」にアクセント）　・　語源：other（別の）＋ wise（やり方・方向）</div>
   </header>
