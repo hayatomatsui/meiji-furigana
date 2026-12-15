@@ -116,6 +116,24 @@
     .m3box .ja{font-size:1.3rem; margin:0; flex:1; white-space:nowrap;}
     .m3box .form{font-size:.78rem; flex:none;}
   }
+  /* ===== 判別ドリル ===== */
+  .drill{background:#fff; border:2px solid var(--c1); border-radius:16px; padding:18px 18px 20px; margin:18px 0 10px;}
+  .drill h2{margin:0 0 4px; font-size:1.3rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .drill .lead{margin:0 0 4px; color:var(--sub); font-size:.93rem;}
+  .dq{border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:12px 0;}
+  .dq .tri{color:var(--sub)}
+  .dopts{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0 25px;}
+  .dopts .opt{font-size:.92rem; padding:7px 12px;}
+  .dexp{display:none; margin:10px 0 0 25px; padding:10px 12px; border-radius:9px; background:var(--tip); font-size:.93rem; line-height:1.75;}
+  .dexp.show{display:block}
+  .dexp .res{font-weight:800; margin-bottom:3px;}
+  .dexp .res.ok{color:var(--good)} .dexp .res.ng{color:var(--bad)}
+  .dexp .lab{display:inline-block; font-size:.78rem; font-weight:800; color:var(--sub); border:1px solid #cfd8e3; border-radius:5px; padding:0 6px; margin-right:6px; background:#fff;}
+  .drill-end{display:none; margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--c1bg); color:var(--core); text-align:center;}
+  .drill-end .big{font-size:1.2rem; font-weight:800;}
+  .drill-end .btns{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+  .kaisetsu-head{margin:34px 0 4px; padding:12px 16px; background:var(--core); color:#fff; border-radius:12px; font-weight:800; font-size:1.2rem;}
+  .kaisetsu-head small{display:block; font-weight:500; opacity:.85; font-size:.86rem; margin-top:2px;}
   /* ===== aha section ===== */
   .aha{background:#fff; border:2px solid var(--core); border-radius:16px; padding:18px 18px 22px; margin:8px 0 28px;}
   .aha h2{margin:0 0 4px; font-size:1.3rem;}
@@ -179,10 +197,45 @@
     <div class="meta">副詞（比較変化なし）　・　発音：アザーワイズ（第1音節「<b>ア</b>」にアクセント）　・　語源：other（別の）＋ wise（やり方・方向）</div>
   </header>
 
+  <!-- ===== 判別ドリル ===== -->
+  <section class="drill" id="drill">
+    <h2>判別ドリル ― ①②③ のどれ？ <span class="scorepill" id="drillScore">0 / 12</span></h2>
+    <p class="lead">選ぶ前に、①②③ の訳を1つずつ当てはめてみよう。意味が通るのはどれか、じっくり考えてからボタンを押すこと。答えると、その下に訳と「なぜ？」が出ます。</p>
+    <div id="drillList"></div>
+    <div class="drill-end" id="drillEnd"></div>
+  </section>
+
+  <div class="kaisetsu-head">解説 ― ドリルのあとで、じっくり読もう<small>解説1 見分け方 → 解説2「そうでなければ」だけでは訳せない例 → 解説3 3つの意味をくわしく</small></div>
+
+  <!-- ===== 解説1 見分け方 ===== -->
+  <section class="aha">
+    <h2>解説1　見分け方 ― otherwise が「どこにいるか」を見る</h2>
+    <p class="lead">ドリルの「なぜ？」は、すべてこの表の考え方です。</p>
+    <table class="sort">
+      <tr><th>どこにいる？</th><th>意味</th><th>例</th></tr>
+      <tr>
+        <td>文と文のつなぎ目<small>命令文, otherwise ／ ; otherwise ／ 文頭の Otherwise,</small></td>
+        <td><span class="m1">① そうでなければ</span><small>後ろは will / would など「まだ起きていない・現実とは逆」の話</small></td>
+        <td class="exen">Set an alarm; otherwise, you'll oversleep.</td>
+      </tr>
+      <tr>
+        <td>動詞の後ろ・決まり文句<small>think / say / know otherwise ／ unless otherwise ～ ／ otherwise known as</small></td>
+        <td><span class="m2">② 違ったふうに</span><small>「そうではないと」「別の名で」と言い換えられる</small></td>
+        <td class="exen">I know otherwise.</td>
+      </tr>
+      <tr>
+        <td>but の直後・形容詞の前<small>..., but otherwise ～ ／ an otherwise ＋形容詞＋名詞</small></td>
+        <td><span class="m3">③ その他の点では</span><small>前に「欠点が1つ」書いてある</small></td>
+        <td class="exen">an otherwise perfect day</td>
+      </tr>
+    </table>
+    <p class="note">※ 目印は「たいていそうなる」という目安。迷ったら ①②③ の訳を順に当てはめて、意味が通るものを選ぼう。</p>
+  </section>
+
   <!-- ===== ハッとする例文 ===== -->
   <section class="aha">
-    <h2>まず試そう ―「そうでなければ」だけで訳せる？</h2>
-    <p class="lead">otherwise ＝「そうでなければ」とだけ覚えていると、どうなるか。下の例文で試してみよう。</p>
+    <h2>解説2　「そうでなければ」だけでは訳せない</h2>
+    <p class="lead">otherwise ＝「そうでなければ」とだけ覚えていると、どこで間違えるのか。例文で確かめよう。</p>
 
     <h3>STEP 1　ほぼ同じ英文なのに、結論が正反対</h3>
     <div data-box id="pairQ">
@@ -284,27 +337,9 @@
       </div>
     </div>
 
-    <h3>STEP 4　見分け方 ― otherwise が「どこにいるか」を見る</h3>
-    <table class="sort">
-      <tr><th>どこにいる？</th><th>意味</th><th>例</th></tr>
-      <tr>
-        <td>文と文のつなぎ目<small>命令文, otherwise ／ ; otherwise ／ 文頭の Otherwise,</small></td>
-        <td><span class="m1">① さもなければ</span><small>後ろは will / would など「まだ起きていない・現実とは逆」の話</small></td>
-        <td class="exen">Set an alarm; otherwise, you'll oversleep.</td>
-      </tr>
-      <tr>
-        <td>動詞の後ろ・決まり文句<small>think / say / know otherwise ／ unless otherwise ～ ／ otherwise known as</small></td>
-        <td><span class="m2">② 違ったふうに</span><small>「そうではないと」「別の名で」と言い換えられる</small></td>
-        <td class="exen">I know otherwise.</td>
-      </tr>
-      <tr>
-        <td>but の直後・形容詞の前<small>..., but otherwise ～ ／ an otherwise ＋形容詞＋名詞</small></td>
-        <td><span class="m3">③ その他の点では</span><small>前に「欠点が1つ」書いてある</small></td>
-        <td class="exen">an otherwise perfect day</td>
-      </tr>
-    </table>
-    <p class="note">※ 目印は「たいていそうなる」という目安。迷ったら ①②③ の訳を順に当てはめて、意味が通るものを選ぼう。</p>
   </section>
+
+  <div class="section-title">解説3　3つの意味をくわしく</div>
 
   <div class="toolbar">
     <label class="toggle"><input type="checkbox" id="hideJp" onchange="toggleJp(this)">日本語訳を隠して自分でテスト</label>
@@ -349,18 +384,10 @@
     <div class="body" data-ex></div>
   </div>
 
-  <!-- Quiz A -->
-  <div class="section-title">練習① 空所に otherwise <span class="scorepill" id="scoreA">0 / 5</span></div>
-  <p class="hint" style="margin:2px 0 4px">意味が ①②③ のどれになるか、ボタンで選ぼう。</p>
-  <div id="quizA"></div>
-
   <!-- Quiz B -->
-  <div class="section-title">練習② otherwise を使って英作文</div>
+  <div class="section-title">仕上げ　otherwise を使って英作文</div>
   <p class="hint" style="margin:2px 0 4px">日本語を英語にしてから「解答を見る」で答え合わせ。</p>
   <div id="quizB"></div>
-
-  <div class="resetbar"><button class="reset" onclick="resetAll()">↺ 最初からやり直す</button></div>
-  <div class="done" id="doneMsg">全問正解！よくできました 🎉</div>
 
   <footer>英語語彙プリント ― otherwise ／ インタラクティブ版</footer>
 </div>
@@ -412,56 +439,6 @@ function toggleJp(cb){
   document.body.classList.toggle("hide-jp", cb.checked);
   if(!cb.checked){ document.querySelectorAll(".jp.reveal").forEach(function(e){e.classList.remove("reveal");}); }
 }
-// ---------- Quiz A ----------
-var QA=[
-  {en:["Write in pen. ","","otherwise",", your answer won't be accepted."], ans:1, why:"「さもなければ受理されない」＝よくない結果 → ①"},
-  {en:["He says he's happy, but his eyes tell me ","","otherwise","."], ans:2, why:"「目は違うことを語る」＝そうではない → ②"},
-  {en:["The room was tiny, but ","","otherwise"," the hotel was great."], ans:3, why:"「狭かったが、その他の点では良かった」→ ③"},
-  {en:["Save your work now, ","","otherwise"," you'll lose it."], ans:1, why:"「今保存を。さもないと失う」→ ①"},
-  {en:["All meetings are on Monday unless ","","otherwise"," stated."], ans:2, why:"unless otherwise stated「特記なき限り」＝決まり文句 → ②"}
-];
-var answered=new Array(QA.length).fill(false);
-function buildA(){
-  var box=document.getElementById("quizA"); box.innerHTML="";
-  QA.forEach(function(q,idx){
-    var full=q.en[0]+q.en[2]+q.en[3];
-    var d=document.createElement("div"); d.className="q";
-    var sentence='<span class="qnum">'+(idx+1)+'.</span>'+esc(q.en[0])+'<span class="blank">&nbsp;</span>'+esc(q.en[3])+
-      ' <button class="mini" title="音声" data-full="1">🔊</button>';
-    d.innerHTML='<div class="qtext">'+sentence+'</div>'+
-      '<div class="opts">'+[1,2,3].map(function(n){return '<button class="opt" data-n="'+n+'">'+["","①","②","③"][n]+'</button>';}).join("")+'</div>'+
-      '<div class="fb"></div>';
-    d.querySelector('[data-full]').addEventListener("click",function(){speak(full);});
-    var fb=d.querySelector(".fb");
-    d.querySelectorAll(".opt").forEach(function(btn){
-      btn.addEventListener("click",function(){
-        if(answered[idx]) return;
-        answered[idx]=true;
-        var n=parseInt(btn.getAttribute("data-n"),10);
-        var opts=d.querySelectorAll(".opt");
-        opts.forEach(function(o){o.disabled=true;});
-        if(n===q.ans){
-          btn.classList.add("correct");
-          fb.className="fb show ok"; fb.innerHTML="正解！　"+esc(q.why);
-        }else{
-          btn.classList.add("wrong");
-          opts[q.ans-1].classList.add("correct");
-          fb.className="fb show ng"; fb.innerHTML="おしい！　正解は "+["","①","②","③"][q.ans]+"　―　"+esc(q.why);
-        }
-        updateScore();
-      });
-    });
-    box.appendChild(d);
-  });
-}
-function updateScore(){
-  var correct=0, done=0;
-  document.querySelectorAll("#quizA .q").forEach(function(q,i){
-    if(answered[i]){ done++; if(q.querySelector(".opt.correct") && !q.querySelector(".opt.wrong")) correct++; }
-  });
-  document.getElementById("scoreA").textContent=correct+" / "+QA.length;
-  document.getElementById("doneMsg").style.display=(done===QA.length && correct===QA.length)?"block":"none";
-}
 // ---------- Quiz B ----------
 var QB=[
   {jp:"急ぎなさい、さもないとバスに乗り遅れるよ。", en:"Hurry up, otherwise you'll miss the bus."},
@@ -471,7 +448,7 @@ function buildB(){
   var box=document.getElementById("quizB"); box.innerHTML="";
   QB.forEach(function(q,idx){
     var d=document.createElement("div"); d.className="qb";
-    d.innerHTML='<div class="qtext"><span class="qnum">'+(idx+6)+'.</span>'+esc(q.jp)+'</div>'+
+    d.innerHTML='<div class="qtext"><span class="qnum">'+(idx+1)+'.</span>'+esc(q.jp)+'</div>'+
       '<button class="revealbtn">解答を見る</button>'+
       '<div class="answer"><div class="en2"><span class="tri" style="color:var(--c3)">▸</span><span>'+esc(q.en)+
         '</span><button class="mini" title="音声">🔊</button></div></div>';
@@ -484,14 +461,7 @@ function buildB(){
     box.appendChild(d);
   });
 }
-function resetAll(){
-  answered=new Array(QA.length).fill(false);
-  buildA(); buildB();
-  document.getElementById("scoreA").textContent="0 / "+QA.length;
-  document.getElementById("doneMsg").style.display="none";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-buildA(); buildB();
+buildB();
 
 // ---------- ハッとする例文 ----------
 document.addEventListener("click",function(e){
@@ -520,6 +490,101 @@ document.addEventListener("click",function(e){
       fb.innerHTML=(ok?"正解！　":"ハッとした？　正解は A さん。　")+why;
     });
   });
+})();
+// ---------- 判別ドリル ----------
+(function(){
+  var DR=[
+    {en:"The room was tiny, but otherwise the hotel was great.", a:3,
+     jp:"部屋は狭かったけど、<b>それ以外は</b>ホテルは最高だった。",
+     why:"<b>but otherwise</b> の形。前に欠点（部屋が狭い）が1つ → 「それ以外は」。「そうでなければ」で訳すと「狭くなければ最高だった」になり、実際は最高だったのに意味が逆になる。"},
+    {en:"Write in pen. Otherwise, your answer won't be accepted.", a:1,
+     jp:"ペンで書きなさい。<b>そうでなければ</b>（さもないと）解答は受け付けられません。",
+     why:"命令文のあと、文と文のつなぎ目にいる。後ろは won't（まだ起きていない、よくない結果）。"},
+    {en:"He says he's happy, but his eyes tell me otherwise.", a:2,
+     jp:"彼は幸せだと言うけど、目は<b>違うこと</b>を語っている（＝そうじゃないと分かる）。",
+     why:"<b>tell me otherwise</b> ＝ 動詞のすぐ後ろ。「違ったふうに言う」→「そうではないと語る」。"},
+    {en:"Apart from a slight cough, she is otherwise healthy.", a:3,
+     jp:"軽いせきを除けば、彼女は<b>その他の点では</b>健康だ。",
+     why:"but がなくても、<b>Apart from</b>（～を除けば）で欠点が1つ挙がっている。otherwise は形容詞 healthy の前。"},
+    {en:"I'm glad you called me; otherwise, I would have forgotten the meeting.", a:1,
+     jp:"電話してくれてよかった。<b>そうでなければ</b>会議を忘れていただろう。",
+     why:"セミコロンのあと＋ <b>would have</b>（現実とは逆の話）。実際は電話があったので、忘れなかった。"},
+    {en:"I thought the test would be easy, but it turned out otherwise.", a:2,
+     jp:"テストは簡単だと思ったけど、<b>そうではなかった</b>。",
+     why:"<b>turn out otherwise</b> ＝「違ったふうになる」。動詞の後ろ、文末の otherwise。but があっても後ろに形容詞はない。"},
+    {en:"He made one careless mistake in an otherwise excellent essay.", a:3,
+     jp:"彼の作文は<b>その他の点では</b>素晴らしかったが、1か所だけうっかりミスをした。",
+     why:"<b>an otherwise ＋ 形容詞 ＋ 名詞</b>（an otherwise excellent essay）。冠詞と形容詞の間の otherwise は ③。"},
+    {en:"All meetings are held on Monday unless otherwise stated.", a:2,
+     jp:"<b>特に記載がない限り</b>、会議はすべて月曜に行われる。",
+     why:"<b>unless otherwise stated</b> ＝「別のやり方で述べられない限り」。決まり文句として覚える。"},
+    {en:"Save your work now, otherwise you'll lose it.", a:1,
+     jp:"今すぐ保存して。<b>そうでなければ</b>（さもないと）消えちゃうよ。",
+     why:"<b>命令文, otherwise ＋ will</b>。前の命令を守らなかったときの、よくない結果。"},
+    {en:"The soup was a little too salty but otherwise delicious.", a:3,
+     jp:"スープは少し塩辛かったけど、<b>それ以外は</b>おいしかった。",
+     why:"<b>but otherwise ＋ 形容詞</b>（delicious）。欠点1つ → それ以外は。"},
+    {en:"You can do great things. Don't let anyone tell you otherwise.", a:2,
+     jp:"君はすごいことができる。<b>そうじゃない</b>なんて、誰にも言わせるな。",
+     why:"<b>tell ～ otherwise</b> ＝「違ったふうに言う」。3 の tell me otherwise と同じ形。"},
+    {en:"We have to leave by seven; otherwise, we'll get stuck in traffic.", a:1,
+     jp:"7時までに出ないと。<b>そうでなければ</b>渋滞にはまるよ。",
+     why:"セミコロンのあと＋ <b>will</b>。「そうでなければ」がそのまま通じるのは ① だけ。"}
+  ];
+  var LABEL=["","① そうでなければ","② 違ったふうに","③ その他の点では"];
+  var list=document.getElementById("drillList"), pill=document.getElementById("drillScore"),
+      end=document.getElementById("drillEnd"), sec=document.getElementById("drill");
+  if(!list) return;
+  var round=[], res={};
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function mark(t){ return esc(t).replace(/\b(otherwise|Otherwise)\b/,'<span class="ow">$1</span>'); }
+  function tally(){ var c=0,d=0; round.forEach(function(k){ if(k in res){ d++; if(res[k]) c++; } }); pill.textContent=c+" / "+round.length; return {c:c,d:d}; }
+  function finish(c){
+    var wrong=round.filter(function(k){ return !res[k]; });
+    var msg = wrong.length===0
+      ? "全問正解！ 下の解説で理由をもう一度確かめて、記憶に定着させよう。"
+      : "間違えた問題の「なぜ？」を読み直してから、もう一度挑戦しよう。";
+    end.innerHTML='<div class="big">'+round.length+'問中 '+c+'問正解</div><div>'+msg+'</div><div class="btns">'+
+      (wrong.length ? '<button class="opt" data-again="wrong">間違えた '+wrong.length+'問だけもう一度</button>' : '')+
+      '<button class="opt" data-again="all">順番を変えて全部もう一度</button></div>';
+    end.style.display="block";
+    end.querySelectorAll("[data-again]").forEach(function(b){
+      b.addEventListener("click",function(){
+        build(b.getAttribute("data-again")==="wrong" ? shuffle(wrong.slice()) : shuffle(DR.map(function(_,i){return i;})));
+        sec.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+  }
+  function build(order){
+    round=order; res={}; list.innerHTML=""; end.style.display="none"; end.innerHTML="";
+    order.forEach(function(k,n){
+      var q=DR[k];
+      var d=document.createElement("div"); d.className="dq";
+      d.innerHTML='<div class="en"><span class="tri">'+(n+1)+'</span><span>'+mark(q.en)+'</span>'+
+        '<button class="mini" title="音声" data-say="'+esc(q.en)+'">🔊</button></div>'+
+        '<div class="dopts">'+[1,2,3].map(function(m){ return '<button class="opt" data-m="'+m+'">'+LABEL[m]+'</button>'; }).join("")+'</div>'+
+        '<div class="dexp"></div>';
+      var btns=d.querySelectorAll(".opt"), exp=d.querySelector(".dexp");
+      btns.forEach(function(btn){
+        btn.addEventListener("click",function(){
+          if(k in res) return;
+          var m=parseInt(btn.getAttribute("data-m"),10), ok=(m===q.a);
+          res[k]=ok;
+          btns.forEach(function(b){ b.disabled=true; });
+          if(ok){ btn.classList.add("correct"); }
+          else { btn.classList.add("wrong"); d.querySelector('[data-m="'+q.a+'"]').classList.add("correct"); }
+          exp.innerHTML='<div class="res '+(ok?'ok':'ng')+'">'+(ok?'正解！　':'おしい！　正解は ')+LABEL[q.a]+'</div>'+
+            '<div><span class="lab">訳</span>'+q.jp+'</div>'+
+            '<div><span class="lab">なぜ？</span>'+q.why+'</div>';
+          exp.classList.add("show");
+          var t=tally(); if(t.d===round.length) finish(t.c);
+        });
+      });
+      list.appendChild(d);
+    });
+    tally();
+  }
+  build(DR.map(function(_,i){ return i; }));
 })();
 </script>
 </body>
