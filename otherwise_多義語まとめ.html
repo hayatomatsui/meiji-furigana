@@ -103,6 +103,51 @@
   .done{text-align:center; font-weight:800; color:var(--good); margin-top:12px; font-size:1.1rem; display:none;}
   footer{margin-top:40px; padding-top:14px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem; text-align:center;}
   @media(max-width:520px){ .word{font-size:2rem} .wrap{padding:20px 13px 60px} }
+  /* ===== aha section ===== */
+  .aha{background:#fff; border:2px solid var(--core); border-radius:16px; padding:18px 18px 22px; margin:8px 0 28px;}
+  .aha h2{margin:0 0 4px; font-size:1.3rem;}
+  .aha .lead{margin:0 0 6px; color:var(--sub); font-size:.95rem;}
+  .aha h3{font-size:1.05rem; margin:24px 0 8px; color:var(--core); padding-left:10px; border-left:4px solid var(--core);}
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  @media(max-width:620px){ .pair{grid-template-columns:1fr} }
+  .pcard{border:1.5px solid var(--line); border-radius:12px; padding:12px 14px;}
+  .plabel{font-weight:800; color:var(--sub); font-size:.85rem;}
+  .pen{font-weight:700; margin:4px 0;}
+  .pjp{display:none; font-size:.92rem; color:var(--sub); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);}
+  .pjp.show{display:block}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; color:#fff; border-radius:6px; padding:1px 8px; margin-right:6px; vertical-align:1px;}
+  .t1{background:var(--c1)} .t2{background:var(--c2)} .t3{background:var(--c3)}
+  .trap{border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0;}
+  .trap .tri{color:var(--sub)}
+  .steps{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0 25px;}
+  .sbtn{cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:9px; padding:5px 12px; font-size:.88rem; font-weight:700; color:var(--ink); transition:all .12s;}
+  .sbtn.trapbtn{border-color:#f1b4b4; color:var(--bad)} .sbtn.trapbtn:hover{background:var(--badbg)}
+  .sbtn.okbtn{border-color:#9fd9c0; color:var(--good)} .sbtn.okbtn:hover{background:var(--goodbg)}
+  .sbtn:disabled{opacity:.4; cursor:default; background:#fff}
+  .wrongjp,.rightjp,.sjp{display:none; margin:8px 0 0 25px; padding:8px 12px; border-radius:8px; font-size:.93rem;}
+  .wrongjp{background:var(--badbg); color:#8f1d1d}
+  .wrongjp.works{background:var(--c1bg); color:var(--core)}
+  .rightjp{background:var(--goodbg); color:#04543c}
+  .wrongjp.show,.rightjp.show,.sjp.show{display:block}
+  .wrongjp small,.rightjp small{display:block; margin-top:3px; font-size:.84rem; opacity:.9}
+  .ow{font-weight:800; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;}
+  .story{border:1px solid var(--line); border-radius:12px; padding:4px 14px;}
+  .sline{padding:9px 0; border-bottom:1px dashed var(--line);}
+  .sline:last-child{border-bottom:none}
+  .sline .en{font-weight:600}
+  .who{flex:none; width:2.6em; font-weight:800; color:var(--sub); font-size:.88rem; padding-top:2px;}
+  .owbtn{cursor:pointer; border:none; background:#fde68a; font:inherit; font-weight:800; padding:0 5px; border-radius:5px; color:var(--ink);}
+  .owbtn:hover{background:#fcd34d}
+  .owbtn.done1{background:var(--c1bg); color:var(--c1)} .owbtn.done2{background:var(--c2bg); color:var(--c2)} .owbtn.done3{background:var(--c3bg); color:var(--c3)}
+  .sjp.plain{display:block; color:var(--sub); padding:0 12px; margin-top:2px; background:none}
+  .sjp{margin-left:calc(2.6em + 9px); background:var(--tip)}
+  .sort{width:100%; border-collapse:collapse; font-size:.9rem;}
+  .sort th{background:var(--core); color:#fff; padding:7px 9px; text-align:left; font-size:.85rem;}
+  .sort td{border-bottom:1px solid var(--line); padding:9px; vertical-align:top;}
+  .sort td small{color:var(--sub); display:block; margin-top:3px; line-height:1.5}
+  .sort .m1{color:var(--c1); font-weight:800} .sort .m2{color:var(--c2); font-weight:800} .sort .m3{color:var(--c3); font-weight:800}
+  .sort .exen{font-weight:700}
+  .note{font-size:.85rem; color:var(--sub); margin-top:10px;}
 </style>
 </head>
 <body>
@@ -115,6 +160,133 @@
     </div>
     <div class="meta">副詞（比較変化なし）　・　発音：アザーワイズ（第1音節「<b>ア</b>」にアクセント）　・　語源：other（別の）＋ wise（やり方・方向）</div>
   </header>
+
+  <!-- ===== ハッとする例文 ===== -->
+  <section class="aha">
+    <h2>まず試そう ―「そうでなければ」だけで訳せる？</h2>
+    <p class="lead">otherwise ＝「そうでなければ」とだけ覚えていると、どうなるか。下の例文で試してみよう。</p>
+
+    <h3>STEP 1　ほぼ同じ英文なのに、結論が正反対</h3>
+    <div data-box id="pairQ">
+      <div class="pair">
+        <div class="pcard">
+          <div class="plabel">A さん</div>
+          <div class="pen">The movie was a bit too long, but <span class="ow">otherwise</span> I loved it.
+            <button class="mini" data-say="The movie was a bit too long, but otherwise I loved it.">🔊</button></div>
+          <div class="pjp"><span class="tag t3">③</span>映画はちょっと長すぎたけど、<b>それ以外は</b>最高だった。<br>→ 実際に<b>気に入った</b></div>
+        </div>
+        <div class="pcard">
+          <div class="plabel">B さん</div>
+          <div class="pen">The movie was a bit too long; <span class="ow">otherwise</span>, I would have loved it.
+            <button class="mini" data-say="The movie was a bit too long; otherwise, I would have loved it.">🔊</button></div>
+          <div class="pjp"><span class="tag t1">①</span>映画はちょっと長すぎた。<b>そうでなければ</b>大好きになっていただろうに。<br>→ 実際は<b>気に入らなかった</b></div>
+        </div>
+      </div>
+      <div class="qtext"><span class="qnum">Q.</span>この映画を<b>気に入った</b>のは、どっちの人？</div>
+      <div class="opts">
+        <button class="opt" data-pick="A">A さん</button>
+        <button class="opt" data-pick="B">B さん</button>
+        <button class="opt" data-pick="AB">両方</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <h3>STEP 2　「そうでなければ」で訳してみよう</h3>
+    <p class="lead">まず自分で訳す → 赤いボタンで「そうでなければ」訳を見る → 緑のボタンで正解。</p>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">1</span><span>My dad is strict about my curfew, but <span class="ow">otherwise</span> he lets me do whatever I want.</span>
+        <button class="mini" data-say="My dad is strict about my curfew, but otherwise he lets me do whatever I want.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp">× 父は門限に厳しいけど、そうでなければ好きにさせてくれる。<small>→ 何が「そうでなければ」なのか分からない。</small></div>
+      <div class="rightjp"><span class="tag t3">③ その他の点では</span>父は門限には厳しいけど、<b>それ以外は</b>好きにさせてくれる。<small>目印：<b>but otherwise</b> ＝ 欠点を1つ言ってから「あとは〜」</small></div>
+    </div>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">2</span><span>Everyone says he's cold, but I know <span class="ow">otherwise</span>.</span>
+        <button class="mini" data-say="Everyone says he's cold, but I know otherwise.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp">× みんな彼は冷たいと言うけど、私はそうでなければ知っている。<small>→ 日本語になっていない。</small></div>
+      <div class="rightjp"><span class="tag t2">② 違ったふうに</span>みんな彼は冷たいと言うけど、私は<b>そうじゃないって</b>知ってる。<small>目印：<b>know otherwise</b> ＝ 動詞のすぐ後ろ。「違ったふうに知っている」</small></div>
+    </div>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">3</span><span>Set an alarm; <span class="ow">otherwise</span>, you'll oversleep tomorrow.</span>
+        <button class="mini" data-say="Set an alarm; otherwise, you'll oversleep tomorrow.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp works">◎ 目覚ましをかけておきなさい。そうでなければ明日寝坊するよ。<small>→ これは通じる！ 「そうでなければ」が使えるのは ① のときだけ。</small></div>
+      <div class="rightjp"><span class="tag t1">① さもなければ</span>目覚ましをかけておきなさい。<b>さもないと</b>明日寝坊するよ。<small>目印：文と文のつなぎ目＋後ろに <b>will</b>（まだ起きていない話）</small></div>
+    </div>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">4</span><span>A sudden shower ruined an <span class="ow">otherwise</span> perfect day.</span>
+        <button class="mini" data-say="A sudden shower ruined an otherwise perfect day.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp">× にわか雨が、そうでなければ完璧な日を台無しにした。<small>→ 意味が通らない。</small></div>
+      <div class="rightjp"><span class="tag t3">③ その他の点では</span><b>それ以外は</b>完璧な一日だったのに、にわか雨で台無しになった。<small>目印：<b>an otherwise ＋ 形容詞 ＋ 名詞</b>。a と perfect の間にいる otherwise は ③</small></div>
+    </div>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">5</span><span>Unless <span class="ow">otherwise</span> instructed, write your answers in English.</span>
+        <button class="mini" data-say="Unless otherwise instructed, write your answers in English.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp">× そうでなければ指示されない限り、英語で答えを書きなさい。<small>→ 何を言っているのか分からない。</small></div>
+      <div class="rightjp"><span class="tag t2">② 違ったふうに</span><b>特に指示がない限り</b>、解答は英語で書きなさい。<small>目印：<b>unless otherwise ～</b> ＝「別のやり方で～されない限り」。試験の注意書きの定番</small></div>
+    </div>
+
+    <div class="trap" data-box>
+      <div class="en"><span class="tri">6</span><span>Hirai Taro, <span class="ow">otherwise</span> known as Edogawa Rampo, is often called the father of Japanese mystery fiction.</span>
+        <button class="mini" data-say="Hirai Taro, otherwise known as Edogawa Rampo, is often called the father of Japanese mystery fiction.">🔊</button></div>
+      <div class="steps"><button class="sbtn trapbtn" data-show=".wrongjp">「そうでなければ」で訳すと…</button><button class="sbtn okbtn" data-show=".rightjp">正しい訳</button></div>
+      <div class="wrongjp">× 平井太郎、そうでなければ江戸川乱歩として知られる人は……<small>→ 2人いることになってしまう！</small></div>
+      <div class="rightjp"><span class="tag t2">② 違ったふうに</span>平井太郎、<b>またの名を</b>江戸川乱歩は、日本の推理小説の父と呼ばれることが多い。<small>目印：<b>otherwise known as</b> ＝「別の名で知られる」＝別名。ちなみにペンネームの由来は作家エドガー・アラン・ポー</small></div>
+    </div>
+
+    <h3>STEP 3　1つの会話に3つ全部 ― 黄色の otherwise をクリック</h3>
+    <div class="story">
+      <div class="sline" data-box>
+        <div class="en"><span class="who">母</span><span>Take an umbrella. <button class="owbtn" data-show=".sjp" data-m="1">Otherwise</button>, you'll get soaked.</span>
+          <button class="mini" data-say="Take an umbrella. Otherwise, you'll get soaked.">🔊</button></div>
+        <div class="sjp"><span class="tag t1">①</span>傘を持って行きなさい。<b>さもないと</b>ずぶぬれになるよ。</div>
+      </div>
+      <div class="sline">
+        <div class="en"><span class="who">私</span><span>But the weather app says it'll be sunny all day.</span>
+          <button class="mini" data-say="But the weather app says it'll be sunny all day.">🔊</button></div>
+        <div class="sjp plain" style="margin-left:calc(2.6em + 9px)">でも天気アプリは一日中晴れって言ってるよ。</div>
+      </div>
+      <div class="sline" data-box>
+        <div class="en"><span class="who">母</span><span>Look out the window. The sky says <button class="owbtn" data-show=".sjp" data-m="2">otherwise</button>.</span>
+          <button class="mini" data-say="Look out the window. The sky says otherwise.">🔊</button></div>
+        <div class="sjp"><span class="tag t2">②</span>窓の外を見てごらん。空は<b>「そうじゃない」</b>って言ってるよ。</div>
+      </div>
+      <div class="sline" data-box>
+        <div class="en"><span class="who">私</span><span>（夜）I got a little wet on the way home, but <button class="owbtn" data-show=".sjp" data-m="3">otherwise</button> it was a great day.</span>
+          <button class="mini" data-say="I got a little wet on the way home, but otherwise it was a great day.">🔊</button></div>
+        <div class="sjp"><span class="tag t3">③</span>帰りにちょっと濡れたけど、<b>それ以外は</b>最高の一日だった。</div>
+      </div>
+    </div>
+
+    <h3>STEP 4　見分け方 ― otherwise が「どこにいるか」を見る</h3>
+    <table class="sort">
+      <tr><th>どこにいる？</th><th>意味</th><th>例</th></tr>
+      <tr>
+        <td>文と文のつなぎ目<small>命令文, otherwise ／ ; otherwise ／ 文頭の Otherwise,</small></td>
+        <td><span class="m1">① さもなければ</span><small>後ろは will / would など「まだ起きていない・現実とは逆」の話</small></td>
+        <td class="exen">Set an alarm; otherwise, you'll oversleep.</td>
+      </tr>
+      <tr>
+        <td>動詞の後ろ・決まり文句<small>think / say / know otherwise ／ unless otherwise ～ ／ otherwise known as</small></td>
+        <td><span class="m2">② 違ったふうに</span><small>「そうではないと」「別の名で」と言い換えられる</small></td>
+        <td class="exen">I know otherwise.</td>
+      </tr>
+      <tr>
+        <td>but の直後・形容詞の前<small>..., but otherwise ～ ／ an otherwise ＋形容詞＋名詞</small></td>
+        <td><span class="m3">③ その他の点では</span><small>前に「欠点が1つ」書いてある</small></td>
+        <td class="exen">an otherwise perfect day</td>
+      </tr>
+    </table>
+    <p class="note">※ 目印は「たいていそうなる」という目安。迷ったら ①②③ の訳を順に当てはめて、意味が通るものを選ぼう。</p>
+  </section>
 
   <div class="toolbar">
     <label class="toggle"><input type="checkbox" id="hideJp" onchange="toggleJp(this)">日本語訳を隠して自分でテスト</label>
@@ -302,6 +474,35 @@ function resetAll(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 buildA(); buildB();
+
+// ---------- ハッとする例文 ----------
+document.addEventListener("click",function(e){
+  var say=e.target.closest("[data-say]");
+  if(say){ speak(say.getAttribute("data-say")); return; }
+  var sh=e.target.closest("[data-show]");
+  if(sh){
+    var box=sh.closest("[data-box]"); if(!box) return;
+    var el=box.querySelector(sh.getAttribute("data-show")); if(el) el.classList.add("show");
+    if(sh.classList.contains("owbtn")) sh.classList.add("done"+sh.getAttribute("data-m"));
+    else sh.disabled=true;
+  }
+});
+(function(){
+  var box=document.getElementById("pairQ"); if(!box) return;
+  var fb=box.querySelector(".fb"), picked=false;
+  var why="単語はほとんど同じなのに、結論は正反対。A は「長いのが欠点、<b>それ以外は</b>最高」＝気に入った（③）。B は「長くなければ大好きになっていたのに」＝実際は気に入らなかった（①）。分かれ目は <b>but</b> と <b>would have</b>。";
+  box.querySelectorAll("[data-pick]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(picked) return; picked=true;
+      var ok=btn.getAttribute("data-pick")==="A";
+      box.querySelectorAll("[data-pick]").forEach(function(b){ b.disabled=true; if(b.getAttribute("data-pick")==="A") b.classList.add("correct"); });
+      if(!ok) btn.classList.add("wrong");
+      box.querySelectorAll(".pjp").forEach(function(p){ p.classList.add("show"); });
+      fb.className="fb show "+(ok?"ok":"ng");
+      fb.innerHTML=(ok?"正解！　":"ハッとした？　正解は A さん。　")+why;
+    });
+  });
+})();
 </script>
 </body>
 </html>
