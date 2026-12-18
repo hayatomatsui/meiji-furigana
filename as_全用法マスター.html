@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As Master — as の全用法を覚えよう</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f7fafc 0%, #edf2f7 50%, #e2e8f0 100%);
+    font-family: 'Noto Sans JP', -apple-system, sans-serif;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 520px; margin: 0 auto; padding: 24px 16px 0; }
+  .app-title {
+    text-align: center; margin-bottom: 20px;
+  }
+  .app-title h1 {
+    display: inline-block; font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+  }
+  .app-title p { font-size: 13px; color: #718096; margin-top: 4px; font-weight: 500; }
+  .tab-bar {
+    display: flex; gap: 4px; background: #fff; border-radius: 14px;
+    padding: 4px; box-shadow: 0 2px 8px #0001; margin-bottom: 20px;
+  }
+  .tab-btn {
+    flex: 1; padding: 10px 0; border-radius: 11px; border: none;
+    cursor: pointer; font-size: 14px; font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif; transition: all 0.25s;
+    background: transparent; color: #718096;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; box-shadow: 0 2px 10px #2563eb40;
+  }
+
+  /* Summary */
+  .section { border-radius: 16px; overflow: hidden; background: #fff; margin-bottom: 16px; }
+  .section-header {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border: none; cursor: pointer; transition: all 0.3s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .section-header .title { font-size: 17px; font-weight: 800; }
+  .section-header .sub { font-size: 12px; margin-top: 4px; }
+  .section-header .toggle {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; transition: transform 0.3s;
+  }
+  .section-body { padding: 12px 20px 20px; display: none; flex-direction: column; gap: 16px; }
+  .section-body.open { display: flex; }
+  .item-card { border-radius: 12px; padding: 14px 16px; }
+  .item-meaning { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .example-box {
+    padding: 8px 12px; border-radius: 8px; background: #fff;
+    margin-bottom: 8px; border: 1px solid #eee;
+  }
+  .example-box:last-child { margin-bottom: 0; }
+  .example-en { font-size: 14px; font-weight: 600; color: #1a202c; line-height: 1.6; font-family: Georgia, serif; }
+  .example-ja { font-size: 12px; color: #718096; margin-top: 2px; }
+  .tip-box {
+    border-radius: 12px; background: #fffbeb; border: 1.5px solid #f59e0b40;
+    padding: 16px 20px; margin-bottom: 16px;
+  }
+  .tip-title { font-size: 14px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+  .tip-text { font-size: 13px; color: #78350f; line-height: 1.8; }
+
+  /* Quiz */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; }
+  .quiz-num { font-size: 13px; font-weight: 700; color: #4a5568; }
+  .quiz-step {
+    font-size: 11px; padding: 3px 10px; border-radius: 99px;
+    font-weight: 700;
+  }
+  .progress-bar { height: 5px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin: 12px 0; }
+  .progress-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    transition: width 0.5s ease;
+  }
+  .question-card {
+    padding: 24px 20px; border-radius: 16px;
+    background: linear-gradient(135deg, #1a202c, #2d3748);
+    text-align: center; cursor: pointer; user-select: none;
+    margin-bottom: 16px;
+  }
+  .question-en {
+    font-size: 18px; font-weight: 600; color: #fff;
+    line-height: 1.7; font-family: Georgia, serif; letter-spacing: 0.5px;
+  }
+  .question-ja { font-size: 13px; color: #a0aec0; margin-top: 8px; display: none; }
+  .question-ja.show { display: block; }
+  .tap-hint {
+    margin-top: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .tap-hint span {
+    display: inline-block; padding: 3px 12px; border-radius: 99px;
+    background: #ffffff15; border: 1px solid #ffffff20;
+    color: #a0aec0; font-size: 11px; font-weight: 600;
+  }
+  .tap-hint.hide { display: none; }
+
+  .choices-label { font-size: 13px; font-weight: 700; color: #2d3748; margin-bottom: 8px; }
+  .choice-btn {
+    width: 100%; padding: 12px 16px; border-radius: 12px;
+    background: #fff; border: 2px solid #e2e8f0;
+    cursor: pointer; text-align: left; font-size: 14px; font-weight: 600;
+    color: #1a202c; font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .choice-btn:hover { border-color: #a0aec0; }
+  .choice-btn.correct { background: #f0fff4; border-color: #48bb78; color: #276749; }
+  .choice-btn.wrong { background: #fff5f5; border-color: #fc8181; color: #c53030; }
+  .choice-btn:disabled { cursor: default; }
+
+  /* Results */
+  .results-center { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; }
+  .result-emoji { font-size: 48px; }
+  .result-title { font-size: 20px; font-weight: 800; color: #1a202c; }
+  .score-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .score-card { padding: 16px 24px; border-radius: 16px; text-align: center; min-width: 120px; }
+  .score-label { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+  .score-value { font-size: 28px; font-weight: 800; }
+  .result-bar { width: 100%; max-width: 340px; height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+  .result-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+  .result-pct { font-size: 13px; color: #718096; }
+  .result-item {
+    display: flex; flex-direction: column;
+    border-radius: 10px; font-size: 12px; width: 100%;
+    cursor: pointer; user-select: none; overflow: hidden;
+  }
+  .result-item-header {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  }
+  .result-item-en { flex: 1; font-family: Georgia, serif; font-size: 13px; }
+  .result-marks { display: flex; gap: 4px; }
+  .result-mark { font-weight: 700; font-size: 11px; }
+  .result-detail {
+    display: none; padding: 0 14px 12px 44px; font-size: 12px; line-height: 2;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .result-detail.open { display: block; padding-top: 8px; }
+  .result-detail-ja { color: #4a5568; margin-bottom: 4px; font-family: 'Noto Sans JP', sans-serif; }
+  .result-detail-row { display: flex; gap: 4px; align-items: baseline; }
+  .result-detail-label { font-weight: 700; font-size: 11px; color: #718096; min-width: 52px; font-family: 'Noto Sans JP', sans-serif; }
+  .result-detail-val { font-weight: 700; font-size: 12px; font-family: 'Noto Sans JP', sans-serif; }
+  .result-detail-wrong { color: #dc2626; font-size: 11px; text-decoration: line-through; margin-left: 6px; font-family: 'Noto Sans JP', sans-serif; }
+  .result-chevron { font-size: 10px; color: #a0aec0; transition: transform 0.2s; margin-left: 4px; }
+  .result-chevron.open { transform: rotate(90deg); }
+  .result-tap-note { font-size: 10px; color: #a0aec0; text-align: center; margin-top: 2px; margin-bottom: 4px; }
+  .retry-btn {
+    margin-top: 12px; padding: 12px 32px; border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; border: none; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Noto Sans JP', sans-serif;
+    box-shadow: 0 4px 14px #2563eb40;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="app-title">
+    <h1>As Master</h1>
+    <p>as の全用法を覚えよう</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabSummary" onclick="switchTab('summary')">📖 まとめ</button>
+    <button class="tab-btn" id="tabQuiz" onclick="switchTab('quiz')">✏️ テスト</button>
+  </div>
+
+  <div id="summaryView"></div>
+  <div id="quizView" class="hidden"></div>
+</div>
+
+<script>
+const GRAMMAR_DATA = [
+  {
+    id: "prep", category: "前置詞", subtitle: "後ろに名詞", color: "#2563eb",
+    items: [
+      { meaning: "ーとして（＝イコール）", tag: "前置詞", examples: [
+        { en: "He works as a doctor.", ja: "彼は医者として働いている" },
+        { en: "She is famous as a singer.", ja: "彼女は歌手として有名だ" },
+      ]},
+      { meaning: "ーのように", tag: "前置詞", examples: [
+        { en: "Please use this room as your own.", ja: "この部屋を自分の部屋のように使ってください" },
+      ]},
+    ],
+  },
+  {
+    id: "adv", category: "副詞", subtitle: "as ― as の前の as", color: "#7c3aed",
+    items: [
+      { meaning: "同じくらい", tag: "副詞", examples: [
+        { en: "She is as tall as her mother.", ja: "彼女はお母さんと同じくらい背が高い", asAs: true },
+        { en: "He can run as fast as a professional athlete.", ja: "彼はプロの選手と同じくらい速く走れる", asAs: true },
+      ]},
+    ],
+  },
+  {
+    id: "conj-reason", category: "接続詞・時・理由系", subtitle: "後ろは完全な文（S+Vが揃っている）", color: "#059669",
+    items: [
+      { meaning: "ーのとき（= when）", tag: "接続詞・時・理由系", examples: [
+        { en: "As I left the house, it started to rain.", ja: "家を出たとき、雨が降り始めた" },
+      ]},
+      { meaning: "ーにつれて（変化＋変化）", tag: "接続詞・時・理由系", examples: [
+        { en: "As you grow older, you learn more.", ja: "年を取るにつれて、多くのことを学ぶ" },
+      ]},
+      { meaning: "ーなので（= because）", tag: "接続詞・時・理由系", examples: [
+        { en: "As it was Sunday, the shop was closed.", ja: "日曜日だったので、その店は閉まっていた" },
+      ]},
+      { meaning: "ーしながら（= while）", tag: "接続詞・時・理由系", examples: [
+        { en: "She sang as she walked.", ja: "彼女は歩きながら歌った" },
+      ]},
+    ],
+  },
+  {
+    id: "conj-manner", category: "接続詞・様態系", subtitle: "後ろは不完全な文（何かが欠けている）", color: "#d97706",
+    items: [
+      { meaning: "ーと同じく", tag: "接続詞・様態系", alsoCorrectMeanings: ["ーのように"], examples: [
+        { en: "Do as I do.", ja: "私がすると同じようにしなさい" },
+      ]},
+      { meaning: "ーのように", tag: "接続詞・様態系", examples: [
+        { en: "As you know, the test is tomorrow.", ja: "ご存知のように、テストは明日です" },
+      ]},
+      { meaning: "ーのような（such as）", tag: "接続詞・様態系", examples: [
+        { en: "I like sports such as soccer and tennis.", ja: "サッカーやテニスのようなスポーツが好きです" },
+      ]},
+      { meaning: "ーなのだが（関係代名詞的）", tag: "接続詞・様態系", examples: [
+        { en: "He was late, as is often the case.", ja: "彼は遅刻したが、それはよくあることだ" },
+      ]},
+    ],
+  },
+  {
+    id: "conj-conc", category: "接続詞・譲歩", subtitle: "倒置を伴う", color: "#dc2626",
+    items: [
+      { meaning: "ーだけれども", tag: "接続詞・譲歩", examples: [
+        { en: "Young as he is, he is very responsible.", ja: "若いけれども、彼はとても責任感がある" },
+        { en: "Hard as she tried, she could not solve the problem.", ja: "頑張ったけれども、彼女はその問題を解けなかった" },
+      ]},
+    ],
+  },
+];
+
+const ALL_ITEMS = GRAMMAR_DATA.flatMap(g => g.items);
+const ALL_EXAMPLES = ALL_ITEMS.flatMap(item => item.examples.map(ex => ({
+  ...ex, meaning: item.meaning, tag: item.tag,
+  alsoCorrectMeanings: item.alsoCorrectMeanings || [],
+})));
+const UNIQUE_TAGS = [...new Set(ALL_ITEMS.map(i => i.tag))];
+
+let currentTab = 'summary';
+let openSectionId = null;
+
+// Quiz state
+let questions = [];
+let currentQ = 0;
+let phase = 'tag';
+let selectedTag = null;
+let selectedMeaning = null;
+let showJa = false;
+let results = [];
+let finished = false;
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabSummary').className = tab === 'summary' ? 'tab-btn active' : 'tab-btn';
+  document.getElementById('tabQuiz').className = tab === 'quiz' ? 'tab-btn active' : 'tab-btn';
+  document.getElementById('summaryView').className = tab === 'summary' ? '' : 'hidden';
+  document.getElementById('quizView').className = tab === 'quiz' ? '' : 'hidden';
+  if (tab === 'quiz' && questions.length === 0) startQuiz();
+}
+
+// ===== SUMMARY =====
+function renderSummary() {
+  let html = '';
+  GRAMMAR_DATA.forEach(g => {
+    const isOpen = openSectionId === g.id;
+    html += `<div class="section" style="border:1.5px solid ${g.color}30;box-shadow:0 2px 12px ${g.color}10;">`;
+    html += `<button class="section-header" style="background:${isOpen ? g.color : g.color+'08'};" onclick="toggleSection('${g.id}')">`;
+    html += `<div style="text-align:left;"><div class="title" style="color:${isOpen?'#fff':g.color}">${g.category}</div>`;
+    html += `<div class="sub" style="color:${isOpen?'#ffffffcc':'#666'}">${g.subtitle}</div></div>`;
+    html += `<div class="toggle" style="background:${isOpen?'#ffffff30':g.color+'15'};color:${isOpen?'#fff':g.color};transform:rotate(${isOpen?45:0}deg)">+</div>`;
+    html += `</button>`;
+    html += `<div class="section-body ${isOpen?'open':''}">`;
+    g.items.forEach(item => {
+      html += `<div class="item-card" style="background:${g.color}06;border-left:4px solid ${g.color};">`;
+      html += `<div class="item-meaning" style="color:${g.color}">${item.meaning}</div>`;
+      item.examples.forEach(ex => {
+        html += `<div class="example-box"><div class="example-en">${ex.en}</div><div class="example-ja">${ex.ja}</div></div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `<div class="tip-box"><div class="tip-title">💡 見分けのポイント</div>`;
+  html += `<div class="tip-text">時・理由系 → 後ろは<strong>完全な文</strong>（S+V+O が揃っている）<br>様態系 → 後ろは<strong>不完全な文</strong>（何かが欠けている）</div></div>`;
+  document.getElementById('summaryView').innerHTML = html;
+}
+
+function toggleSection(id) {
+  openSectionId = openSectionId === id ? null : id;
+  renderSummary();
+}
+
+// ===== QUIZ =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function generateQuiz() {
+  return shuffle(ALL_EXAMPLES).slice(0, 10).map(ex => {
+    const wrongTags = shuffle(UNIQUE_TAGS.filter(t => t !== ex.tag)).slice(0, 3);
+    const tagChoices = shuffle([ex.tag, ...wrongTags]);
+    const allMeanings = [...new Set(ALL_ITEMS.map(i => i.meaning))];
+    const acceptedMeanings = [ex.meaning, ...ex.alsoCorrectMeanings];
+    const wrongMeanings = shuffle(allMeanings.filter(m => !acceptedMeanings.includes(m))).slice(0, 3);
+    const meaningChoices = shuffle([ex.meaning, ...wrongMeanings]);
+    return {
+      en: ex.en, ja: ex.ja, asAs: ex.asAs || false,
+      correctTag: ex.tag, correctMeaning: ex.meaning,
+      alsoCorrectMeanings: ex.alsoCorrectMeanings,
+      tagChoices, meaningChoices,
+    };
+  });
+}
+
+function startQuiz() {
+  questions = generateQuiz();
+  currentQ = 0; phase = 'tag'; selectedTag = null; selectedMeaning = null;
+  showJa = false; results = []; finished = false;
+  renderQuiz();
+}
+
+function toggleJa() {
+  showJa = !showJa;
+  const jaEl = document.getElementById('questionJa');
+  const hintEl = document.getElementById('tapHint');
+  if (jaEl) jaEl.className = showJa ? 'question-ja show' : 'question-ja';
+  if (hintEl) hintEl.className = showJa ? 'tap-hint hide' : 'tap-hint';
+}
+
+function selectTag(tag) {
+  if (selectedTag !== null) return;
+  selectedTag = tag;
+  renderChoices();
+  setTimeout(() => { phase = 'meaning'; showJa = false; renderQuiz(); }, 700);
+}
+
+function selectMeaning(meaning) {
+  if (selectedMeaning !== null) return;
+  selectedMeaning = meaning;
+  const q = questions[currentQ];
+  const acceptedMeanings = [q.correctMeaning, ...q.alsoCorrectMeanings];
+  results.push({
+    tagCorrect: selectedTag === q.correctTag,
+    meaningCorrect: acceptedMeanings.includes(meaning),
+    question: q, selectedTag, selectedMeaning: meaning,
+  });
+  renderChoices();
+  setTimeout(() => {
+    if (currentQ + 1 < questions.length) {
+      currentQ++; phase = 'tag'; selectedTag = null; selectedMeaning = null; showJa = false;
+      renderQuiz();
+    } else {
+      finished = true; renderQuiz();
+    }
+  }, 1000);
+}
+
+function renderQuiz() {
+  if (finished) { renderResults(); return; }
+  const q = questions[currentQ];
+  const pct = (currentQ / questions.length) * 100;
+  let html = '';
+  html += `<div class="quiz-header">`;
+  html += `<span class="quiz-num">第${currentQ+1}問 / ${questions.length}問</span>`;
+  html += `<span class="quiz-step" style="background:${phase==='tag'?'#ebf8ff':'#f0fff4'};color:${phase==='tag'?'#2563eb':'#059669'}">`;
+  html += `${phase==='tag'?'STEP 1: 品詞':'STEP 2: 意味'}</span></div>`;
+  html += `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+  html += `<div class="question-card" onclick="toggleJa()">`;
+  html += `<div class="question-en">${q.en}</div>`;
+  html += `<div class="question-ja" id="questionJa">${q.ja}</div>`;
+  html += `<div class="tap-hint" id="tapHint"><span>タップで日本語訳を表示</span></div>`;
+  html += `</div>`;
+  html += `<div id="choicesArea"></div>`;
+  document.getElementById('quizView').innerHTML = html;
+  renderChoices();
+}
+
+function renderChoices() {
+  const q = questions[currentQ];
+  let html = '';
+  if (phase === 'tag') {
+    const tagQuestion = q.asAs ? '前の as の品詞は？' : 'この as の品詞は？';
+    html += `<div class="choices-label">${tagQuestion}</div>`;
+    q.tagChoices.forEach(tag => {
+      const isCorrect = tag === q.correctTag;
+      const isSelected = selectedTag === tag;
+      const done = selectedTag !== null;
+      let cls = 'choice-btn';
+      if (done && isCorrect) cls += ' correct';
+      if (done && isSelected && !isCorrect) cls += ' wrong';
+      const icon = done ? (isCorrect ? '✅ ' : (isSelected ? '❌ ' : '')) : '';
+      html += `<button class="${cls}" onclick="selectTag('${tag.replace(/'/g,"\\'")}')" ${done?'disabled':''}>${icon}${tag}</button>`;
+    });
+  } else {
+    const meaningQuestion = q.asAs ? '前の as の意味は？' : 'この as の意味は？';
+    html += `<div class="choices-label">${meaningQuestion}</div>`;
+    const acceptedMeanings = [q.correctMeaning, ...q.alsoCorrectMeanings];
+    q.meaningChoices.forEach(meaning => {
+      const isCorrect = acceptedMeanings.includes(meaning);
+      const isSelected = selectedMeaning === meaning;
+      const done = selectedMeaning !== null;
+      let cls = 'choice-btn';
+      if (done && isCorrect) cls += ' correct';
+      if (done && isSelected && !isCorrect) cls += ' wrong';
+      const icon = done ? (isCorrect ? '✅ ' : (isSelected ? '❌ ' : '')) : '';
+      html += `<button class="${cls}" onclick="selectMeaning('${meaning.replace(/'/g,"\\'")}')" ${done?'disabled':''}>${icon}${meaning}</button>`;
+    });
+  }
+  document.getElementById('choicesArea').innerHTML = html;
+}
+
+function toggleResultDetail(idx) {
+  const el = document.getElementById('resultDetail' + idx);
+  const chevron = document.getElementById('resultChevron' + idx);
+  if (el) {
+    el.classList.toggle('open');
+    if (chevron) chevron.classList.toggle('open');
+  }
+}
+
+function renderResults() {
+  const tagScore = results.filter(r => r.tagCorrect).length;
+  const meaningScore = results.filter(r => r.meaningCorrect).length;
+  const total = results.length;
+  const pct = Math.round(((tagScore + meaningScore) / (total * 2)) * 100);
+  const emoji = pct >= 90 ? '🎉' : pct >= 70 ? '👏' : pct >= 50 ? '💪' : '📚';
+  const barColor = pct >= 70 ? 'linear-gradient(90deg,#059669,#34d399)' : 'linear-gradient(90deg,#d97706,#fbbf24)';
+  let html = `<div class="results-center">`;
+  html += `<div class="result-emoji">${emoji}</div>`;
+  html += `<div class="result-title">テスト結果</div>`;
+  html += `<div class="score-cards">`;
+  html += `<div class="score-card" style="background:linear-gradient(135deg,#ebf8ff,#bee3f8)">`;
+  html += `<div class="score-label" style="color:#2b6cb0">品詞の正答</div>`;
+  html += `<div class="score-value" style="color:#2563eb">${tagScore}/${total}</div></div>`;
+  html += `<div class="score-card" style="background:linear-gradient(135deg,#f0fff4,#c6f6d5)">`;
+  html += `<div class="score-label" style="color:#276749">意味の正答</div>`;
+  html += `<div class="score-value" style="color:#059669">${meaningScore}/${total}</div></div></div>`;
+  html += `<div class="result-bar"><div class="result-fill" style="width:${pct}%;background:${barColor}"></div></div>`;
+  html += `<div class="result-pct">総合正答率 ${pct}%</div>`;
+  html += `<div class="result-tap-note">▼ 各問をタップで解説表示</div>`;
+  html += `<div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px;">`;
+  results.forEach((r, i) => {
+    const ok = r.tagCorrect && r.meaningCorrect;
+    html += `<div class="result-item" style="background:${ok?'#f0fff4':'#fff5f5'};border:1px solid ${ok?'#c6f6d5':'#fed7d7'}" onclick="toggleResultDetail(${i})">`;
+    html += `<div class="result-item-header">`;
+    html += `<span style="font-size:16px">${ok?'✅':'❌'}</span>`;
+    html += `<div class="result-item-en">${r.question.en}</div>`;
+    html += `<div class="result-marks">`;
+    html += `<span class="result-mark" style="color:${r.tagCorrect?'#059669':'#dc2626'}">${r.tagCorrect?'○':'×'}品詞</span>`;
+    html += `<span class="result-mark" style="color:${r.meaningCorrect?'#059669':'#dc2626'}">${r.meaningCorrect?'○':'×'}意味</span>`;
+    html += `</div>`;
+    html += `<span class="result-chevron" id="resultChevron${i}">▶</span>`;
+    html += `</div>`;
+    // Detail panel
+    html += `<div class="result-detail" id="resultDetail${i}">`;
+    html += `<div class="result-detail-ja">💬 ${r.question.ja}</div>`;
+    // Tag row
+    html += `<div class="result-detail-row">`;
+    html += `<span class="result-detail-label">品詞：</span>`;
+    html += `<span class="result-detail-val" style="color:${r.tagCorrect?'#059669':'#059669'}">${r.question.correctTag}</span>`;
+    if (!r.tagCorrect) {
+      html += `<span class="result-detail-wrong">← ${r.selectedTag}</span>`;
+    }
+    html += `</div>`;
+    // Meaning row
+    html += `<div class="result-detail-row">`;
+    html += `<span class="result-detail-label">意味：</span>`;
+    html += `<span class="result-detail-val" style="color:#059669">${r.question.correctMeaning}</span>`;
+    if (r.question.alsoCorrectMeanings && r.question.alsoCorrectMeanings.length > 0) {
+      html += `<span style="font-size:11px;color:#718096;margin-left:4px;">（${r.question.alsoCorrectMeanings.join('・')} も正解）</span>`;
+    }
+    if (!r.meaningCorrect) {
+      html += `<span class="result-detail-wrong">← ${r.selectedMeaning}</span>`;
+    }
+    html += `</div>`;
+    html += `</div>`;
+    html += `</div>`;
+  });
+  html += `</div>`;
+  html += `<button class="retry-btn" onclick="startQuiz()">もう一度チャレンジ</button>`;
+  html += `</div>`;
+  document.getElementById('quizView').innerHTML = html;
+}
+
+// Init
+renderSummary();
+</script>
+</body>
+</html>
