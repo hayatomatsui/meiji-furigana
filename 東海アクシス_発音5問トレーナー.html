@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アクシス発音5問トレーナー</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#14213a,#eaf0fb);--sub:light-dark(#51607a,#a5b3cb);--main:light-dark(#1746b8,#2453c4);--soft:light-dark(#e9effd,#1b2741);--line:light-dark(#c3cfe6,#36466a);--mark:light-dark(#d62f4b,#ff8297);--ok:light-dark(#0b7a53,#5fd6a5);--okbg:light-dark(#e0f5ec,#12382c);--ng:light-dark(#b8232f,#ff9a9f);--ngbg:light-dark(#fde8ea,#431c24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif}
+header{background:var(--main);color:#fff;padding:18px 16px}
+header>div,main{max-width:680px;margin:0 auto}
+h1{font-size:23px;line-height:1.3;margin:0}
+header p{margin:4px 0 0;font-size:14px}
+main{padding:20px 16px 64px}
+h2{font-size:19px;line-height:1.4;margin:28px 0 8px}h2:first-child{margin-top:0}
+p{margin:6px 0}.sub{color:var(--sub);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;text-align:left}
+button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button:disabled{cursor:default}
+.go{background:var(--main);border-color:var(--main);color:#fff;font-weight:700;text-align:center;width:100%;margin-top:12px}
+.step{display:block;width:100%;margin-top:10px;padding:14px 16px}
+.step b{display:block;font-size:17px}.step span{font-size:14px;color:var(--sub)}
+.step.next{background:var(--soft);border-color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fam b{font-size:20px;font-family:Georgia,serif}.fam small{display:block;color:var(--sub);font-size:13px;line-height:1.4}
+.fam.done{border-color:var(--ok);background:var(--okbg)}
+.w{font-family:Georgia,"Times New Roman",serif;font-size:22px;white-space:nowrap}
+.w u{text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:5px}
+.big{text-align:center;padding:26px 0 18px}.big .w{font-size:42px}
+.opt{text-align:center;padding:14px 6px}
+.ok{border-color:var(--ok);background:var(--okbg)}.ng{border-color:var(--ng);background:var(--ngbg)}
+.res{border-radius:12px;padding:12px 14px;margin-top:14px}
+.res>b{font-size:18px}.res.ok>b{color:var(--ok)}.res.ng>b{color:var(--ng)}
+.row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.row .w{font-size:20px}.row>div{flex:1;line-height:1.4}.row small{color:var(--sub);font-size:13px}
+.row.odd .snd{color:var(--mark);font-weight:700}
+.snd{font-size:15px;text-align:right}
+.say{flex:none;width:48px;padding:0;text-align:center;font-size:13px;color:var(--main);color:light-dark(#1746b8,#9dbcff)}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--main)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.top button{min-height:44px;padding:6px 12px;color:var(--ink)}
+.tip{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0}
+.score{font-size:52px;font-weight:800;line-height:1.1;text-align:center;margin:12px 0}
+</style>
+</head>
+<body>
+<header><div><h1>アクシス発音5問トレーナー</h1><p id="days">下線部の音がちがう語を、理由つきで選ぶ</p></div></header>
+<main id="app"></main>
+<script>
+{
+// ===== 音 =====
+const S={
+ uL:['uː','ウー'],uS:['u','短いウ'],A:['ʌ','ア'],ou:['ou','オウ'],au:['au','アウ'],e:['e','エ'],iL:['iː','イー'],iS:['i','イ'],ei:['ei','エイ'],ai:['ai','アイ'],
+ ae:['æ','エに近いア'],aL:['ɑː','アー'],a:['ɑ','口を開けたア'],oL:['ɔː','オー'],ju:['juː','ユー'],
+ er:['əːr','口を開けないアー'],ar:['ɑːr','口を開けるアー'],or:['ɔːr','オー'],air:['eər','エア'],ir:['iər','イア'],jur:['juər','ユア'],
+ s:['s','ス'],z:['z','ズ'],zh:['ʒ','ジュ（舌をつけない）'],sh:['ʃ','シュ'],ch:['tʃ','チュ'],k:['k','ク'],t:['t','ト'],
+ th:['θ','舌をはさむス'],dh:['ð','舌をはさむズ'],f:['f','フ'],g:['g','グ'],dj:['dʒ','ヂュ'],ks:['ks','クス'],gz:['gz','グズ'],no:['—','読まない']};
+// ===== 語（[ ]が下線部。末尾 * は過去問の語） =====
+const F=[
+ {id:'oo',n:'oo',lv:1,tip:'基本は「ウー」。短い「ウ」の foot / wool / wood / good を覚える。「ア」は blood と flood。',g:{
+  uL:'f[oo]d:食べ物*,t[oo]l:道具*,c[oo]l:涼しい*,t[oo]th:歯*,l[oo]p:輪*,m[oo]d:気分,sm[oo]th:なめらかな,l[oo]se:ゆるい,sch[oo]l:学校',
+  uS:'f[oo]t:足*,w[oo]l:羊毛*,w[oo]d:木材,h[oo]d:フード,g[oo]d:よい,b[oo]k:本',A:'bl[oo]d:血,fl[oo]d:洪水'}},
+ {id:'ea',n:'ea',lv:1,tip:'「イー」が基本。「エ」の仲間（breath, meant, ahead）がよく問われる。「エイ」は great / break / steak。',g:{
+  e:'ah[ea]d:前方に*,m[ea]nt:meanの過去形*,br[ea]th:息*,br[ea]d:パン,br[ea]kfast:朝食,f[ea]ther:羽,w[ea]pon:武器,sw[ea]t:汗,thr[ea]t:おどし,pl[ea]sure:喜び',
+  iL:'t[ea]ch:教える*,br[ea]the:呼吸する,cr[ea]ture:生き物,wh[ea]t:小麦,c[ea]se:やめる,p[ea]ce:平和',ei:'gr[ea]t:すばらしい,br[ea]k:こわす,st[ea]k:ステーキ'}},
+ {id:'ou',n:'ou',lv:1,tip:'「アウ」が基本。country / cousin / touch は「ア」。soup / group / wound（傷）は「ウー」。',g:{
+  au:'al[ou]d:声に出して,d[ou]bt:疑う,p[ou]nd:ポンド,m[ou]th:口,s[ou]nd:音,cl[ou]d:雲',A:'c[ou]ntry:国,c[ou]sin:いとこ,s[ou]thern:南の,t[ou]ch:さわる,en[ou]gh:十分な,r[ou]gh:ざらざらの,t[ou]gh:かたい,c[ou]ple:一組',
+  uL:'s[ou]p:スープ,gr[ou]p:集団,w[ou]nd:傷,thr[ou]gh:〜を通って,y[ou]th:若さ',ou:'s[ou]l:魂,sh[ou]lder:肩,th[ou]gh:〜だけれども',oL:'b[ou]ght:buyの過去形,th[ou]ght:thinkの過去形,f[ou]ght:fightの過去形'}},
+ {id:'gh',n:'gh',lv:1,tip:'読まないのが基本。「フ」は laugh / enough / rough / tough / cough の5つを覚える。',g:{
+  no:'thou[gh]:〜だけれども*,tau[gh]t:teachの過去形*,throu[gh]:〜を通って*,wei[gh]t:重さ,hei[gh]t:高さ,drou[gh]t:干ばつ,bou[gh]t:buyの過去形,ei[gh]t:8',
+  f:'lau[gh]:笑う*,enou[gh]:十分な,rou[gh]:ざらざらの,tou[gh]:かたい,cou[gh]:せき',g:'[gh]ost:幽霊'}},
+ {id:'s',n:'s',lv:1,tip:'loose は「ス」、lose は「ズ」。-sure は「ジュ」が多いが、insure / sure は「シュ」。',g:{
+  z:'di[s]ease:病気*,lo[s]e:失う,ro[s]e:バラ,vi[s]it:訪れる,ea[s]y:簡単な,plea[s]ant:楽しい',s:'loo[s]e:ゆるい*,ba[s]e:土台*,mo[s]t:最も*,cea[s]e:やめる,increa[s]e:増える,ca[s]e:場合',
+  zh:'trea[s]ure:宝物*,lei[s]ure:余暇*,mea[s]ure:測る*,plea[s]ure:喜び,u[s]ual:いつもの',sh:'in[s]ure:保険をかける*,[s]ure:確かな,[s]ugar:砂糖',no:'i[s]land:島'}},
+ {id:'th',n:'th',lv:1,tip:'smooth は「ズ」。breath（息）は「ス」、breathe（呼吸する）は「ズ」。',pad:['t'],g:{
+  dh:'smoo[th]:なめらかな*,brea[th]e:呼吸する,sou[th]ern:南の,fea[th]er:羽,wor[th]y:価値がある,[th]ough:〜だけれども,mo[th]er:母',
+  th:'mou[th]:口*,[th]ought:thinkの過去形*,brea[th]:息*,my[th]:神話,[th]reat:おどし,ear[th]:地球,bo[th]:両方,too[th]:歯,heal[th]:健康'}},
+ {id:'o',n:'o',lv:2,tip:'「オウ」が基本。front / son / oven / stomach は「ア」。lose / prove / move は「ウー」。',g:{
+  ou:'n[o]tice:気づく*,[o]nly:ただ〜だけ*,prop[o]se:提案する*,m[o]st:最も,b[o]th:両方,gh[o]st:幽霊,p[o]st:郵便,gl[o]be:地球,c[o]mb:くし',
+  A:'fr[o]nt:前*,[o]ven:オーブン,s[o]n:息子,w[o]nder:不思議に思う,gl[o]ve:手袋,c[o]mfort:快適さ,st[o]mach:胃,t[o]ngue:舌,m[o]ther:母',uL:'l[o]se:失う,pr[o]ve:証明する,m[o]ve:動く,t[o]mb:墓'}},
+ {id:'u',n:'u',lv:2,tip:'「ア」が基本。truth は「ウー」、put / sugar は短い「ウ」。busy は「イ」、bury は「エ」。',g:{
+  A:'m[u]scle:筋肉*,p[u]blic:公共の*,s[u]ffer:苦しむ*,b[u]tton:ボタン,s[u]btle:かすかな,h[u]ngry:空腹の',uL:'tr[u]th:真実*,r[u]le:規則,fl[u]te:フルート',uS:'p[u]t:置く,p[u]sh:押す,s[u]gar:砂糖',ju:'h[u]man:人間の,m[u]sic:音楽,h[u]ge:巨大な',iS:'b[u]sy:いそがしい',e:'b[u]ry:埋める'}},
+ {id:'a',n:'a',lv:2,tip:'「エイ」と「エに近いア」の区別。ancient は「エイ」、ancestor は「エに近いア」。',g:{
+  ei:'f[a]mous:有名な*,f[a]te:運命*,f[a]vor:親切*,[a]ncient:古代の,ch[a]mber:部屋,b[a]se:土台,p[a]tient:患者',ae:'f[a]ctory:工場*,[a]ncestor:先祖,ch[a]racter:性格,h[a]mburger:ハンバーガー,h[a]bit:習慣,n[a]tural:自然の',e:'[a]ny:いくらかの,m[a]ny:多くの'}},
+ {id:'i',n:'i',lv:2,tip:'-ind / -ild は「アイ」（mind, child）。machine / police / fatigue は「イー」。',g:{
+  iS:'m[i]st:霧*,m[i]ster:〜さん*,m[i]llion:100万*,w[i]cked:意地悪な,exh[i]bit:展示する,cl[i]nic:診療所',ai:'m[i]nd:心*,ch[i]ld:子ども,cl[i]mb:登る,[i]sland:島,bl[i]nd:目の見えない,w[i]ld:野生の',iL:'mach[i]ne:機械,pol[i]ce:警察,fat[i]gue:疲労,rout[i]ne:決まった手順'}},
+ {id:'ur',n:'ur',lv:2,tip:'nurse / hurt は口を開けない「アー」。cure / pure は「ユア」。',pad:['ar'],g:{
+  er:'n[ur]se:看護師*,p[ur]pose:目的*,h[ur]t:傷つける*,b[ur]n:燃える,t[ur]n:回る,ch[ur]ch:教会,s[ur]gery:手術',jur:'c[ur]e:治す*,p[ur]e:純粋な,sec[ur]e:安全な'}},
+ {id:'g',n:'g',lv:2,tip:'ge- / gi- は「ヂュ」が多い。give / gift / get は「グ」。',pad:['zh'],g:{
+  g:'[g]iven:giveの過去分詞*,[g]ift:贈り物,[g]et:得る,for[g]et:忘れる,[g]irl:女の子',dj:'[g]eneral:一般的な*,[g]entle:やさしい*,[g]enius:天才*,[g]iant:巨人,[g]ene:遺伝子,ima[g]ine:想像する'}},
+ {id:'ti',n:'ti',lv:2,tip:'「シュ」が基本。前に s がある -stion は「チュ」（suggestion, question）。',pad:['t'],g:{
+  sh:'essen[t]ial:不可欠な*,informa[t]ion:情報*,pa[t]ience:忍耐*,na[t]ion:国家,ac[t]ion:行動,ini[t]ial:最初の',ch:'sugges[t]ion:提案*,ques[t]ion:質問,diges[t]ion:消化,exhaus[t]ion:極度の疲労'}},
+ {id:'x',n:'x',lv:2,tip:'x のすぐ後の母音を強く読むなら「グズ」（exíst）。それ以外は「クス」。exit は例外で「グズ」とも「クス」とも読むが、過去問では「グズ」が答え。',pad:['z'],g:{
+  ks:'a[x]is:軸*,mi[x]ture:混合*,e[x]hibition:展覧会*,e[x]ercise:運動,e[x]cuse:言い訳,e[x]pect:予想する,ta[x]i:タクシー',gz:'e[x]it:出口*,e[x]ist:存在する,e[x]act:正確な,e[x]ample:例,e[x]hibit:展示する,e[x]haust:疲れさせる'}},
+ {id:'ear',n:'ear',lv:3,tip:'4通りある。heart は「口を開けるアー」、earth / heard は「口を開けないアー」。',g:{
+  er:'[ear]th:地球,h[ear]d:hearの過去形,p[ear]l:真珠,l[ear]n:学ぶ,[ear]ly:早い',ar:'h[ear]t:心臓',ir:'b[ear]d:あごひげ,f[ear]:恐れ,d[ear]:親愛な,h[ear]:聞こえる',air:'b[ear]:クマ,w[ear]:着る,p[ear]:洋ナシ'}},
+ {id:'or',n:'or',lv:3,tip:'w の後の or は「口を開けないアー」（work, word, world）。sword は w を読まず「オー」。',pad:['ar'],g:{
+  er:'w[or]k:働く,w[or]d:語,w[or]ld:世界,w[or]m:虫,w[or]th:価値がある,w[or]se:より悪い',or:'n[or]th:北,f[or]k:フォーク,sh[or]t:短い,sw[or]d:剣,c[or]n:トウモロコシ'}},
+ {id:'arr',n:'ar',lv:3,tip:'w の後の ar は「オー」（war, warm, quarter）。',pad:['er'],g:{
+  ar:'h[ar]d:かたい,st[ar]:星,p[ar]k:公園,l[ar]ge:大きい,sm[ar]t:賢い',or:'w[ar]:戦争,w[ar]m:暖かい,qu[ar]ter:4分の1,rew[ar]d:報酬'}},
+ {id:'ow',n:'ow',lv:3,tip:'「アウ」と「オウ」に分かれる。knowledge だけは「ア」。',g:{
+  au:'all[ow]:許す,dr[ow]n:おぼれる,fr[ow]n:顔をしかめる,[ow]l:フクロウ,cr[ow]d:群衆,v[ow]:誓い',ou:'arr[ow]:矢,cr[ow]:カラス,b[ow]l:どんぶり,mead[ow]:牧草地,sl[ow]:遅い,gr[ow]:育つ',a:'kn[ow]ledge:知識'}},
+ {id:'oa',n:'oa',lv:3,tip:'「オウ」が基本。broad と abroad だけ「オー」。',pad:['au'],g:{
+  ou:'r[oa]d:道,c[oa]t:上着,c[oa]st:海岸,s[oa]p:せっけん,c[oa]l:石炭,b[oa]t:船,appr[oa]ch:近づく',oL:'br[oa]d:広い,abr[oa]d:外国に'}},
+ {id:'ei',n:'ei',lv:3,tip:'c の後の ei は「イー」（receive）。height だけは「アイ」。',g:{
+  ei:'w[ei]ght:重さ,fr[ei]ght:貨物,r[ei]gn:統治,[ei]ght:8,n[ei]ghbor:隣人',iL:'s[ei]ze:つかむ,c[ei]ling:天井,rec[ei]ve:受け取る,rec[ei]pt:領収書',ai:'h[ei]ght:高さ'}},
+ {id:'au',n:'au',lv:3,tip:'「オー」が基本。laugh と aunt は「エに近いア」、gauge は「エイ」。',g:{
+  oL:'c[au]se:原因,c[au]ght:catchの過去形,l[au]ndry:洗濯物,[au]thor:著者,t[au]ght:teachの過去形',ae:'l[au]gh:笑う,[au]nt:おば',ei:'g[au]ge:計器'}},
+ {id:'ch',n:'ch',lv:3,tip:'ache / stomach / character は「ク」。machine は「シュ」。',g:{
+  k:'a[ch]e:痛む,stoma[ch]:胃,[ch]aracter:性格,s[ch]ool:学校,heada[ch]e:頭痛',ch:'[ch]amber:部屋,tea[ch]:教える,approa[ch]:近づく,[ch]ild:子ども',sh:'ma[ch]ine:機械,musta[ch]e:口ひげ'}}
+];
+for(const f of F){f.words=[];for(const k in f.g)for(const x of f.g[k].split(',')){let [w,m]=x.split(':');const past=m.endsWith('*');f.words.push({f:f.id,w,m:past?m.slice(0,-1):m,s:k,past,id:f.id+'|'+w})}}
+const fam=id=>F.find(f=>f.id===id),W={};F.forEach(f=>f.words.forEach(w=>W[w.id]=w));
+// ===== 過去問15問 =====
+const P=[
+ ['o','n[o]tice [o]nly prop[o]se fr[o]nt'],['ti','essen[t]ial informa[t]ion pa[t]ience sugges[t]ion'],['ur','n[ur]se p[ur]pose c[ur]e h[ur]t'],['g','[g]iven [g]eneral [g]entle [g]enius'],['u','m[u]scle tr[u]th p[u]blic s[u]ffer'],
+ ['i','m[i]st m[i]ster m[i]llion m[i]nd'],['oo','f[oo]d w[oo]l c[oo]l t[oo]l'],['th','smoo[th] mou[th] [th]ought brea[th]'],['a','f[a]mous f[a]te f[a]vor f[a]ctory'],['s','trea[s]ure lei[s]ure in[s]ure mea[s]ure'],
+ ['ea','ah[ea]d m[ea]nt t[ea]ch br[ea]th'],['oo','f[oo]t f[oo]d t[oo]th l[oo]p'],['x','a[x]is e[x]it mi[x]ture e[x]hibition'],['s','di[s]ease loo[s]e ba[s]e mo[s]t'],['gh','thou[gh] tau[gh]t throu[gh] lau[gh]']
+].map(([f,s],i)=>({f,past:i,ws:s.split(' ').map(w=>W[f+'|'+w])}));
+// ===== 道具 =====
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='axis-hatsuon-v1';let D={past:{},fam:{},miss:{},mock:[]};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const wd=w=>`<span class="w">${w.w.replace('[','<u>').replace(']','</u>')}</span>`;
+const snd=k=>k==='no'?'読まない':`${S[k][1]} [${S[k][0]}]`;
+const plain=w=>w.w.replace(/[\[\]]/g,'');
+const canSay='speechSynthesis' in window;
+let voice=null;const pick=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en[-_]US/.test(v.lang));voice=v.find(x=>/Samantha|Ava|Allison|Google US/.test(x.name))||v[0]||null};
+if(canSay){pick();speechSynthesis.onvoiceschanged=pick}
+const say=t=>{if(!canSay)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)};
+const rows=(ws,odd)=>ws.map(w=>`<div class="row ${w===odd?'odd':''}">${canSay?`<button class="say" data-say="${plain(w)}" aria-label="${plain(w)}を聞く">聞く</button>`:''}<div>${wd(w)}<br><small>${w.m}${w.past?'・過去問の語':''}</small></div><span class="snd">${snd(w.s)}</span></div>`).join('');
+app.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
+const miss=w=>{D.miss[w.id]=2;save()};
+const oddOf=q=>q.ws.find(w=>q.ws.filter(x=>x.s===w.s).length===1);
+// 3語が同じ音・1語だけ別の音の問題をつくる。間違えた語を優先して出す
+function make(f){
+ const by={};f.words.forEach(w=>(by[w.s]??=[]).push(w));
+ const base=sh(Object.keys(by).filter(k=>by[k].filter(w=>w.w!=='e[x]it').length>2))[0];
+ const pr=a=>sh(a).sort((x,y)=>(D.miss[y.id]?1:0)-(D.miss[x.id]?1:0));
+ const o=sh(f.words.filter(w=>w.s!==base)),m=o.find(w=>D.miss[w.id]);
+ return{f:f.id,ws:[...pr(by[base].filter(w=>w.w!=='e[x]it')).slice(0,3),m||o[0]]};
+}
+function choices(f,must){const all=[...new Set([...Object.keys(f.g),...(f.pad||[])])];return sh([...new Set([...must,...sh(all)])].slice(0,Math.max(3,Math.min(4,all.length))))}
+// ===== ホーム =====
+const pastDone=()=>P.filter(q=>(D.past[q.past]||0)>=2).length;
+function home(){
+ const pd=pastDone(),fd=F.filter(f=>D.fam[f.id]).length,p1=F.filter(f=>f.lv===1),d1=p1.filter(f=>D.fam[f.id]).length,ms=Object.keys(D.miss).filter(k=>W[k]).length;
+ const nx=pd<15?1:d1<p1.length?2:3,last=D.mock.slice(-5);
+ const G=lv=>`<div class="grid">${F.filter(f=>f.lv===lv).map(f=>`<button class="fam ${D.fam[f.id]?'done':''}" data-f="${f.id}"><b>${f.n}</b><small>${D.fam[f.id]?'合格':f.words.length+'語'}</small></button>`).join('')}</div>`;
+ show(`<h2>この順番で進める</h2>
+ <button class="step ${nx===1?'next':''}" id="b1"><b>1. 過去問15問を完ぺきにする</b><span>${pd} / 15問　2回続けて正解で合格</span></button>
+ <button class="step ${nx===2?'next':''}" id="b2"><b>2. つづり別に広げる</b><span>最優先 ${d1} / ${p1.length}　全体 ${fd} / ${F.length}</span></button>
+ <button class="step ${nx===3?'next':''}" id="b3"><b>3. 本番形式の5問テスト</b><span>${last.length?'最近の点数　'+last.map(x=>x+'点').join('、'):'毎回ちがう問題が出る。目標は5問中5問'}</span></button>
+ ${ms?`<button class="step" id="b4"><b>苦手な語だけ復習</b><span>${ms}語　2回正解すると消える</span></button>`:''}
+ <h2 id="fams">最優先のつづり</h2>${G(1)}
+ <h2>過去問に出たつづり</h2>${G(2)}
+ <h2>余力があれば</h2>${G(3)}
+ <p class="sub" style="margin-top:24px">記録はこの端末に残ります。発音記号とカナは目安です。音声は端末の読み上げ機能なので、マナーモードを解除して聞いてください。</p>
+ <button id="rst">記録を消す</button>`);
+ on('b1',past);on('b2',()=>{const f=[...F].sort((a,b)=>a.lv-b.lv).find(f=>!D.fam[f.id]);f?family(f):$('fams').scrollIntoView()});on('b3',mock);on('b4',weak);
+ on('rst',()=>{if(confirm('これまでの記録をすべて消しますか？')){D={past:{},fam:{},miss:{},mock:[]};save();home()}});
+ app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>family(fam(b.dataset.f)));
+}
+const top_=(t,pct)=>`<div class="top"><span>${t}</span><button id="quit">やめる</button></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+// ===== 4択：語を選ぶ→音を選ぶ =====
+function ask(q,title,pct,done){
+ const ws=sh(q.ws),odd=oddOf(q),com=q.ws.find(w=>w!==odd).s,f=fam(q.f);
+ show(top_(title,pct)+`<h2>下線部の音がほかの3つとちがう語は？</h2><p class="sub">声に出してから選ぶ</p><div class="grid">${ws.map((w,i)=>`<button class="opt" data-i="${i}">${wd(w)}</button>`).join('')}</div><div id="r" aria-live="polite"></div>`);
+ on('quit',home);
+ const bs=[...app.querySelectorAll('.opt')];
+ const fin=(ok,head)=>{
+  if(!ok)miss(odd);
+  bs[ws.indexOf(odd)].classList.add('ok');
+  $('r').innerHTML=`<div class="res ${ok?'ok':'ng'}"><b>${head}</b><p>${plain(odd)} は「${snd(odd.s)}」、ほかの3語は「${snd(com)}」。</p></div>${rows(q.ws,odd)}<div class="tip">${f.tip}</div><button class="go" id="nx">次へ</button>`;
+  on('nx',()=>done(ok));$('nx').scrollIntoView({block:'nearest'});
+ };
+ bs.forEach((b,i)=>b.onclick=()=>{
+  bs.forEach(x=>x.disabled=true);
+  if(ws[i]!==odd){b.classList.add('ng');miss(ws[i]);return fin(false,'ちがいます')}
+  b.style.borderColor='var(--main)';
+  $('r').innerHTML=`<h2>理由は？　${wd(odd)} の下線部の音</h2><div class="grid">${choices(f,[odd.s,com]).map(k=>`<button class="snb" data-k="${k}">${snd(k)}</button>`).join('')}</div>`;
+  app.querySelectorAll('.snb').forEach(c=>c.onclick=()=>{const ok=c.dataset.k===odd.s;fin(ok,ok?'正解':'語は合っていますが、音がちがいます')});
+  $('r').scrollIntoView({block:'nearest'});
+ });
+}
+// 1. 過去問
+function past(){
+ if(pastDone()===15)D.past={};
+ let qs=sh(P.filter(q=>(D.past[q.past]||0)<2));
+ const step=()=>{
+  if(!qs.length)return show(`<h2>過去問15問、合格です</h2><p>15問とも、理由まで2回続けて正解しました。次は最優先のつづりに広げます。</p><button class="go" id="n">つづり別に進む</button><button class="step" id="h">最初の画面へ</button>`),on('n',()=>family(F.find(f=>!D.fam[f.id])||F[0])),on('h',home);
+  const q=qs.shift();
+  ask(q,`過去問　合格 ${pastDone()} / 15問`,pastDone()/15*100,ok=>{D.past[q.past]=ok?(D.past[q.past]||0)+1:0;save();if(D.past[q.past]<2)qs.splice(ok?Math.max(5,qs.length):3,0,q);step()});
+ };step();
+}
+// 2. つづり別
+function family(f){
+ show(`<div class="top"><span>つづり別</span><button id="quit">もどる</button></div><h2><span class="w" style="font-size:34px">${f.n}</span> の読み分け</h2><div class="tip">${f.tip}</div>
+ ${Object.keys(f.g).map(k=>`<h2>${snd(k)}</h2>${rows(f.words.filter(w=>w.s===k))}`).join('')}
+ <button class="go" id="s">仕分けドリルを始める</button><button class="step" id="q"><b>4択5問にすぐ挑戦</b><span>5問とも正解で、このつづりは合格</span></button>`);
+ on('quit',home);on('s',()=>sort(sh(f.words),`${f.n} の仕分け`,()=>five(f)));on('q',()=>five(f));
+}
+function sort(list,title,end,weakMode){
+ const total=list.length;let qs=[...list],ok1=0;
+ const step=()=>{
+  if(!qs.length)return end();
+  const w=qs.shift(),f=fam(w.f);
+  show(top_(`${title}　${ok1} / ${total}語`,ok1/total*100)+`<div class="big">${wd(w)}<p class="sub">${w.m}</p></div><h2>下線部の音は？</h2><div class="grid">${choices(f,[w.s]).map(k=>`<button class="snb" data-k="${k}">${snd(k)}</button>`).join('')}</div><div id="r" aria-live="polite"></div>`);
+  on('quit',home);const bs=[...app.querySelectorAll('.snb')];
+  bs.forEach(b=>b.onclick=()=>{
+   const ok=b.dataset.k===w.s;bs.forEach(x=>{x.disabled=true;if(x.dataset.k===w.s)x.classList.add('ok')});if(!ok)b.classList.add('ng');
+   say(plain(w));
+   if(ok){ok1++;if(weakMode&&D.miss[w.id]&&--D.miss[w.id]<1)delete D.miss[w.id];save()}else{miss(w);qs.splice(3,0,w)}
+   $('r').innerHTML=`<div class="res ${ok?'ok':'ng'}"><b>${ok?'正解':'ちがいます'}</b><p>${plain(w)} は「${snd(w.s)}」。${ok?'':f.tip}</p></div><button class="go" id="nx">次へ</button>`;
+   on('nx',step);$('nx').scrollIntoView({block:'nearest'});
+  });
+ };step();
+}
+function five(f){
+ let i=0,c=0;
+ const step=()=>{
+  if(i===5){const ok=c===5;if(ok){D.fam[f.id]=1;save()}const n=F.find(x=>!D.fam[x.id]);
+   show(`<h2>${f.n} の4択</h2><div class="score">${c} / 5</div><p>${ok?'合格です。':'5問とも正解で合格です。間違えた語は次に優先して出ます。'}</p><button class="go" id="a">${ok&&n?n.n+' に進む':'もう一度5問'}</button>${ok?'':'<button class="step" id="l">一覧を見直す</button>'}<button class="step" id="h">最初の画面へ</button>`);
+   on('a',()=>ok&&n?family(n):five(f));on('l',()=>family(f));on('h',home);return}
+  ask(make(f),`${f.n} の4択　${i+1} / 5問目`,i*20,ok=>{i++;if(ok)c++;step()});
+ };step();
+}
+// 3. 本番形式：最後まで正誤を見せない
+function mock(){
+ const fs=sh([...sh(F.filter(f=>f.lv===1)).slice(0,3),...sh(F.filter(f=>f.lv===2)).slice(0,2)]),qs=fs.map(make).map(q=>({...q,ws:sh(q.ws)})),an=Array(5).fill(-1);
+ show(`<div class="top"><span>本番形式　5問</span><button id="quit">やめる</button></div><h2>下線部の発音がほかの3つと異なる語を、1つずつ選ぶ</h2>
+ ${qs.map((q,i)=>`<h2>(${i+1})</h2><div class="grid" id="m${i}">${q.ws.map((w,j)=>`<button class="opt" data-j="${j}" aria-pressed="false">${wd(w)}</button>`).join('')}</div>`).join('')}<button class="go" id="g">採点する</button><p id="e" class="sub" role="status"></p>`);
+ on('quit',home);
+ qs.forEach((q,i)=>$('m'+i).querySelectorAll('button').forEach(b=>b.onclick=()=>{an[i]=+b.dataset.j;$('m'+i).querySelectorAll('button').forEach(x=>{const s=x===b;x.setAttribute('aria-pressed',s);x.style.background=s?'var(--soft)':'';x.style.borderColor=s?'var(--main)':''})}));
+ on('g',()=>{
+  if(an.includes(-1))return $('e').textContent=`(${an.indexOf(-1)+1}) がまだ選ばれていません。`;
+  let c=0;const h=qs.map((q,i)=>{const o=oddOf(q),p=q.ws[an[i]],ok=p===o;if(ok)c++;else{miss(o);miss(p)}
+   return`<div class="res ${ok?'ok':'ng'}"><b>(${i+1}) ${ok?'正解':'ちがいます'}</b><p>答えは ${plain(o)}${ok?'':'（選んだ語は '+plain(p)+'）'}</p></div>${rows(q.ws,o)}`}).join('');
+  D.mock.push(c);D.mock=D.mock.slice(-30);save();
+  show(`<div class="score">${c} / 5</div><p style="text-align:center">${c===5?'満点です。日を変えてもう一度取れれば本物です。':'間違えた語は「苦手な語だけ復習」に入りました。'}</p>${h}<button class="go" id="a">もう一度（別の問題）</button><button class="step" id="h">最初の画面へ</button>`);
+  on('a',mock);on('h',home);
+ });
+}
+function weak(){sort(sh(Object.keys(D.miss).filter(k=>W[k]).map(k=>W[k])),'苦手な語',home,true)}
+const t=new Date(),d=Math.round((new Date(2027,0,7)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+if(d>0)$('days').textContent=`一般入試 学科試験（1月7日）まで あと${d}日`;else if(d===0)$('days').textContent='今日が学科試験。間違えた語だけ見直そう';
+home();
+}
+</script>
+</body>
+</html>
